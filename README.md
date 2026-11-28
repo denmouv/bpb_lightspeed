@@ -29,7 +29,7 @@ VERSION.json          版本与清单指纹
 
 ## 快速开始
 
-在仓库根执行（Windows PowerShell／cmd 用 `set PYTHONPATH=code/python`，POSIX 用 `PYTHONPATH=code/python`）：
+在仓库根执行（POSIX 用 `export PYTHONPATH=code/python`，cmd 用 `set PYTHONPATH=code/python`）：
 
 ```powershell
 $env:PYTHONPATH = "code/python"
@@ -65,7 +65,7 @@ print(result.winner, result.player_hp, result.opponent_hp, result.n_events)
 输出：
 
 ```text
-胜方 1；余命 0.0／16.0；事件 81；时长 17.954 秒
+1 0 16.0 81
 ```
 
 `result.records` 为逐事件记录，字段下标固定：`seq`／`t`／`type`／`origin`／`side`／`target`／`amount`／`damage`／`damage_type`／`crit`／`fatigue`／`params`。事件类型编号沿用原版 `EventType`（43 型）。
@@ -91,7 +91,11 @@ outcome = engine.finish()
 
 ```python
 from sim.obs import project_shop_obs
+from sim.run_engine import FixedLayoutSource, RunConfig, RunEngine
 
+OPPONENT = [[68, 3, 2, 0], [21, 4, 3, 0], [11, 5, 4, 0]]
+engine = RunEngine(RunConfig(seed=1))
+engine.start_run(FixedLayoutSource(OPPONENT, health=25, stamina=5))
 obs = project_shop_obs(engine, seq=0)
 print(sorted(obs))
 # ['board', 'hp', 'mask', 'meta', 'opponent', 'placable_cells', 'seq', 'shop', 'storage', 'trade', 'ts', 'type']
@@ -126,7 +130,7 @@ print(sorted(obs))
 
 ## 已知缺陷
 
-以下四条已确认与原版机制不一致，本仓库代码尚未修复。D1～D3 改变战斗内的触发时机，D4 改变同帧的事件发射；与原版逐事件对照时表现为事件、帧号或数值差异。
+以下四条已确认与原版机制不一致，本仓库代码尚未修复。D1、D2 改变触发时机，D3 改变同优先级物品的处理序与注册序，D4 改变事件发射；与原版逐事件对照时表现为事件、帧号或数值差异。
 
 | 编号 | 缺陷 | 与原版的差异 |
 |---|---|---|
@@ -164,7 +168,7 @@ python tools/check_tree.py          # 校验文件清单指纹与禁用目录
 python tools/check_tree.py --write  # 重算并写回 VERSION.json
 ```
 
-`VERSION.json` 记录模拟器版本（1.995）、文件计数与清单指纹；`check_tree.py` 同时拒绝 `825/`、`web/`、`eval/` 目录与 `*.pck`、`decrypted*`、`extracted*` 文件。
+`VERSION.json` 记录模拟器版本（1.995）、文件计数与清单指纹；`check_tree.py` 同时拒绝禁用目录（内部治理面、网页与评测面）与游戏资源类文件。
 
 ## 数据来源与许可
 
