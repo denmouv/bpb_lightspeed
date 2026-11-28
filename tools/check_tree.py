@@ -21,7 +21,7 @@ SCHEMA = "bpb.public.tree.v1"
 
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", ".ruff_cache", ".venv"}
 SKIP_FILES = {"VERSION.json"}
-FORBIDDEN_DIRS = {"825", "web", "eval", "train", "tools_internal"}
+FORBIDDEN_DIRS = {"internal", "web", "eval", "train"}
 FORBIDDEN_GLOBS = ("*.pck", "decrypted*", "extracted*", "*.gde", "*.tscn", "*.import")
 
 
