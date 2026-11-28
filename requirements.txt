@@ -1,0 +1,4 @@
+# 战斗／商店／整局核只依赖标准库，无必需第三方包。
+# 下列为可选面与用例所需：
+numpy>=1.24   # 观测编码与动作面（sim/obs_encode*、sim/obs_tensor*、sim/action_face.py 等）
+pytest>=7     # 用例

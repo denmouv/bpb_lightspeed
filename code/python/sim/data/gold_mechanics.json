@@ -1,0 +1,906 @@
+{
+  "schema": "gold-mechanics-v1",
+  "title": "经济面 Δgold 机制清单（vanilla 1.1.9b 源 + sim 对照）",
+  "built_at": "2026-09-19",
+  "task": "S5.427",
+  "report": "825/报告/S5.420-5.429/S5.427-经济面Δgold机制清单.md",
+  "sources": {
+    "vanilla_src": "825/work/decrypted_src_vanilla_1.1.9b",
+    "csv": "data/catalogs/ItemData_e.csv",
+    "csv_md5_lf": "c1ba09f6fdfa58414355c35c6926c298",
+    "sim": "825/code/python/sim",
+    "scan_tool": "825/code/python/tools/scan_gold_mechanics.py"
+  },
+  "categories": {
+    "income": "金币收入（金增加）",
+    "spend": "金币支出（金减少）",
+    "convert": "金/价值转换（产宝石、生成物品、清算卖出、交易；多数不改现金但改「钱能买到的东西」）",
+    "offer_mod": "报价/供给修饰（不改金本身，改能买到什么/多贵）",
+    "storage": "存档与校验（金币存盘/反篡改；非对局经济机制）",
+    "validation": "数据校验面（用期望金币曲线反查对局合法性；公共数据面）"
+  },
+  "entries": [
+    {
+      "id": "income.round_table",
+      "category": "income",
+      "name": "每轮进店基础金币表",
+      "timing": "startRound（战斗后进店；fresh run 首店不触发——runState.incombat 门控）",
+      "amount": "goldGain[round-1]（19 项常量表：0,13,10,10,11,11,12,12,13,13,14,14,15,15,16,16,16,16,16；MAX_ROUNDS=18）",
+      "semantics": "每轮奖励金按固定表给；入账前 clamp ≥0（与 CustomRules bonus 同点）",
+      "anchors": [
+        {"ref": "Core/Game.gd:194-198", "expect": "const goldGain=["},
+        {"ref": "Core/Game.gd:917-928", "expect": "func getGoldGain(inRound):"},
+        {"ref": "Core/Game.gd:3563-3574", "expect": "if runState.get(\"incombat\",false):"},
+        {"ref": "Core/Game.gd:3606-3613", "expect": "func startRound():"}
+      ],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/run_rules.py:get_gold_gain", "note": "表/索引/判据逐值一致；首店不触发由 run_engine._open_round round>=2 门控"}
+    },
+    {
+      "id": "income.subclass_bonus",
+      "category": "income",
+      "name": "子职业轮 +10",
+      "timing": "round==SUBCLASS_ROUND(8)",
+      "amount": "+10",
+      "semantics": "getGoldGain 内无条件加",
+      "anchors": [{"ref": "Core/Game.gd:917-928", "expect": "if inRound==SUBCLASS_ROUND:"}],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/run_rules.py:get_gold_gain", "note": ""}
+    },
+    {
+      "id": "income.skill_bonus",
+      "category": "income",
+      "name": "技能轮 +5",
+      "timing": "round∈{SKILL_ROUND1(3),SKILL_ROUND2(10)} 且 SKILLS_ENABLED",
+      "amount": "+5",
+      "semantics": "两轮各 +5（SKILLS_ENABLED 为游戏常量 true）",
+      "anchors": [{"ref": "Core/Game.gd:917-928", "expect": "if inRound==SKILL_ROUND1 or inRound==SKILL_ROUND2:"}],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/run_rules.py:get_gold_gain", "note": ""}
+    },
+    {
+      "id": "income.bonus_gold_custom",
+      "category": "income",
+      "name": "CustomRules BonusGold",
+      "timing": "startRound 计算 curGoldGain 时",
+      "amount": "+= BonusGold（默认 0；范围 −10..10）",
+      "semantics": "自定义局设置；训练语境默认值 0（AIBridge 走 Unranked 且不设规则）",
+      "anchors": [
+        {"ref": "Core/Game.gd:3609-3611", "expect": "CustomRules.getBonusGold()"},
+        {"ref": "Utility/CustomRules.gd:203-214", "expect": "func setBonusGold(gold):"}
+      ],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/run_rules.py:get_gold_gain", "note": "参数化 bonus_gold（默认 0）"}
+    },
+    {
+      "id": "income.gain_round_order",
+      "category": "income",
+      "name": "入账序（HP 先、金后；SwitchMode 覆盖为重置）",
+      "timing": "startRound：PLAYER.shopEntered() 之前",
+      "amount": "gainGold(curGoldGain)；SwitchMode 下 setGold(curGoldGain)（每轮重置非累加）",
+      "semantics": "HP 轮增与金入账同点；SwitchMode（CustomRules）每轮金币重置——训练语境不适用",
+      "anchors": [{"ref": "Core/Game.gd:3703-3710", "expect": "func gainRoundGold(curGoldGain,curHealthGain):"}],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/run_engine.py:_open_round", "note": "SwitchMode 重置面 n/a（训练语境 SwitchMode=Off）"}
+    },
+    {
+      "id": "income.shop_entered_item_gold",
+      "category": "income",
+      "name": "进店物品产金（Piggybank 系 + Gold Armor + Investment Opportunity）",
+      "timing": "每轮进店 shopEntered（首店不触发）；按 getShopPriority 降序执行",
+      "amount": "Piggybank/Lucky Piggy +getP1()=1；Gold Armor +namedParam gold=3；Investment Opportunity +getP1()=1",
+      "semantics": "产金类 priority=Lowest（−10000）→ 在所有普通物品与花金类（Bag of Giving/Present）之后执行——**同轮花光金币类不会花掉产金类刚给的金**",
+      "anchors": [
+        {"ref": "Core/Game.gd:3666-3674", "expect": "item.shopEntered(craftOnShopEntered)"},
+        {"ref": "Items/Piggybank.gd:10-12", "expect": "giveGold(getP1())"},
+        {"ref": "Items/Exclusive/GoldArmor.gd:9-10", "expect": "giveGold(gold)"},
+        {"ref": "Items/Exclusive/InvestmentOpportunity.gd:7-8", "expect": "giveGold(getP1())"},
+        {"ref": "Items/Piggybank.gd:82-83", "expect": "Priority.Lowest"}
+      ],
+      "items": [9, 119, 511, 291],
+      "sim": {"status": "implemented", "where": "sim/families.py:PiggybankShopHook", "note": "优先级常量 SHOP_PRIORITY_LOWEST/LOW/LOW_PLUS1 与源码一致（run_engine._shop_entered_all 按 -priority 排序）"}
+    },
+    {
+      "id": "income.sell_item",
+      "category": "income",
+      "name": "卖物品得金",
+      "timing": "商店态拖入 SELLBOX（棋盘/储物箱/镶孔物均可卖；交易激活且同名 want → 走交易分支不走金）",
+      "amount": "ceil(price×0.5)（Cog 覆写 0）",
+      "semantics": "售价与 sale 报价同函数；镶孔宝石被推到储物箱（不随物品消失），宝石本身可再卖",
+      "anchors": [
+        {"ref": "Interface/Sellbox.gd:211-248", "expect": "func sellItem(item):"},
+        {"ref": "Items/ItemDescriptor.gd:236-243", "expect": "func getSellPrice():"},
+        {"ref": "Items/Exclusive/Cog.gd:22-23", "expect": "func getSellPrice():"},
+        {"ref": "Items/Item.gd:2680-2694", "expect": "result=DropResult.Sold"},
+        {"ref": "Items/Item.gd:3003-3008", "expect": "func pushGemsToStorage():"}
+      ],
+      "items": [444, 126],
+      "sim": {"status": "partial", "where": "sim/run_engine.py:sell", "note": "售价/交易分支/Cog=0 已实现；**镶孔宝石推储物箱未实现**（sim 卖出带宝石宿主时宝石不回流——影响经济面宝石再售价值，影响面见报告 §三）"}
+    },
+    {
+      "id": "income.start_gold",
+      "category": "income",
+      "name": "开局金币",
+      "timing": "initStartInventory（每局开局）",
+      "amount": "13（7 职业 tres 同值；CharacterClass.gd 默认 10 为编辑器默认，实机 tres=13）",
+      "semantics": "run 起始金=职业资源 gold；训练 sim 同值",
+      "anchors": [{"ref": "Core/Game.gd:2293-2303", "expect": "setGold(resource.gold)"}],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/classes_data.py:base_stats", "note": ""}
+    },
+    {
+      "id": "income.rich_achievement",
+      "category": "income",
+      "name": "Rich 成就（金≥30）",
+      "timing": "gainGold 后",
+      "amount": "≥30 触发成就（无经济效应）",
+      "semantics": "仅 Steam 成就反馈；不改金/不改报价",
+      "anchors": [{"ref": "Core/Game.gd:4106-4112", "expect": "SteamHelper.unlockAchievement(\"Rich\")"}],
+      "items": [],
+      "sim": {"status": "n/a", "where": "", "note": "Steam 面不在 sim 范围"}
+    },
+    {
+      "id": "spend.buy_offer",
+      "category": "spend",
+      "name": "购买商店报价",
+      "timing": "商店态买槽（含 reserved/freeze 槽；选一轮买一）",
+      "amount": "spendGold(price)；price=onSale?ceil(p×0.5):p",
+      "semantics": "buy 序：spendGold → Game.onItemBought → item.onBought → Shop.onItemBought（槽替换）",
+      "anchors": [
+        {"ref": "Interface/ShopOffer.gd:307-344", "expect": "Game.spendGold(price_decoded)"},
+        {"ref": "Interface/ShopOffer.gd:223-246", "expect": "func calcPrice():"},
+        {"ref": "Core/Shop.gd:625-637", "expect": "func setItem(slotIndex,item):"}
+      ],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/run_engine.py:buy", "note": "冻结槽可买（S5.163 修正）"}
+    },
+    {
+      "id": "spend.reroll",
+      "category": "spend",
+      "name": "刷新商店（reroll）",
+      "timing": "商店态每轮任意次（选一轮 reroll=放弃选择）",
+      "amount": "本轮 reroll 次数 <4 → 1 金；<9999999 → 2 金；否则 3 金（常量阈值 4 / 9999999）",
+      "semantics": "扣费后清所有非保留槽并重掷报价（记忆/补偿计数跨轮保留）",
+      "anchors": [
+        {"ref": "Core/Shop.gd:76-78", "expect": "const REROLL_THRESHOLD1=4"},
+        {"ref": "Core/Shop.gd:121-127", "expect": "func getRerollCost()->int:"},
+        {"ref": "Core/Shop.gd:714-752", "expect": "Game.spendGold(cost)"}
+      ],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/shop.py:reroll_cost", "note": ""}
+    },
+    {
+      "id": "spend.item_shop_hooks",
+      "category": "spend",
+      "name": "物品进店扣金（花金类）",
+      "timing": "每轮进店 shopEntered（首店不触发）",
+      "amount": "Chess Board onBought −getP(gold)=2（另有购买价）；Furcifer Prime −2；Fire Pit −1；Flame Badge −1（65% 过门）；Bag of Giving 花光；Present 花光",
+      "semantics": "花金类 priority：Present(Low+1=−999) → Bag of Giving(Low=−1000) → 产金类(Lowest)；Chess Board 走 onBought（购买时）而非 shopEntered",
+      "anchors": [
+        {"ref": "Items/Exclusive/ChessBoard.gd:30-37", "expect": "Game.spendGold(goldCost)"},
+        {"ref": "Items/Exclusive/FurciferPrime.gd:20-29", "expect": "Game.spendGold(goldCost)"},
+        {"ref": "Items/Exclusive/FirePit.gd:25-31", "expect": "Game.spendGold(1)"},
+        {"ref": "Items/Exclusive/FlameBadge.gd:13-19", "expect": "Game.spendGold(1)"},
+        {"ref": "Items/Exclusive/BagofGiving.gd:40-49", "expect": "Game.spendGold(g)"},
+        {"ref": "Items/Present.gd:31-53", "expect": "Game.spendGold(g)"},
+        {"ref": "Items/Exclusive/BagofGiving.gd:78-79", "expect": "Priority.Low"},
+        {"ref": "Items/Present.gd:77-78", "expect": "Priority.Low+1"}
+      ],
+      "items": [312, 487, 113, 249, 368, 213],
+      "sim": {"status": "implemented", "where": "sim/families.py:FirePitShopHook", "note": "六件均有直译件（ChessBoard 在 shop.py ON_BOUGHT_GENERATORS gold_param 门控）"}
+    },
+    {
+      "id": "spend.no_combat_spend",
+      "category": "spend",
+      "name": "战斗中无金币支出（边界断言）",
+      "timing": "战斗态",
+      "amount": "0",
+      "semantics": "spendGold 全部调用点穷举=购买/reroll/物品进店钩子（本清单 entries）；战斗信号链无扣金点——金币只作为跨轮存量携带",
+      "anchors": [
+        {"ref": "Core/Game.gd:4102-4105", "expect": "func spendGold(amount):"},
+        {"ref": "Core/Game.gd:2587-2591", "expect": "if gold==0:"}
+      ],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/run_engine.py:_open_round", "note": "sim 战斗期不触金（apply 面仅 shop/run 动作）"}
+    },
+    {
+      "id": "convert.gem_generation",
+      "category": "convert",
+      "name": "宝石生成（Box of Riches 系）",
+      "timing": "每轮进店（Box of Prosperity 为条件触发）",
+      "amount": "Box of Riches 1 颗 Common 宝石/店；Piggy of Riches 2 颗/店；Box of Prosperity ≥2 件 Godly 内容物 → 1 颗",
+      "semantics": "宝石池=gemsForRarity（gateItem=Box of Riches 的 5 族×5 稀有度）；宝石可镶可卖（售价=ceil(价/2)）",
+      "anchors": [
+        {"ref": "Items/BoxofRiches.gd:13-23", "expect": "var gem=ItemBook.generateItem(ItemBook.getGemOfRarity(Rarity.Common))"},
+        {"ref": "Items/Exclusive/PiggyofRiches.gd:3-4", "expect": "numGems=2"},
+        {"ref": "Items/Exclusive/BoxofProsperity.gd:10-18", "expect": "ItemBook.getGemOfRarity(Rarity.Common)"},
+        {"ref": "Sheets/ItemBook.gd:1419-1420", "expect": "func getGemOfRarity(rarity)"}
+      ],
+      "items": [112, 396, 278],
+      "sim": {"status": "implemented", "where": "sim/families.py:BoxOfRichesShopHook", "note": ""}
+    },
+    {
+      "id": "convert.piggy_smash",
+      "category": "convert",
+      "name": "Piggybank 清算（锤子→Coins）",
+      "timing": "合成熔炼（配方 Hammer*>Coins / Thors Hammer*>Coins；锤子为催化位不消耗）",
+      "amount": "产出 Coins（价 9，售价 5）",
+      "semantics": "Piggybank（价 3）→ Coins（价 9）价值放大；Coins 可再卖 5 金或作 Holy Armor→Gold Armor 的合成材料",
+      "anchors": [
+        {"ref": "Items/Piggybank.gd:30-37", "expect": "func isSmashRecipe()->bool:"},
+        {"ref": "Items/Piggybank.gd:28-31", "expect": "piggyPinataDescriptor"}
+      ],
+      "items": [9, 126],
+      "sim": {"status": "implemented", "where": "sim/families.py:CoinsItem", "note": "配方在 crafting 配方库；Coins 战斗 inert"}
+    },
+    {
+      "id": "convert.piggy_pinata",
+      "category": "convert",
+      "name": "Piggy Pinata 引爆 Piggybank",
+      "timing": "每轮进店：持 Piggy Pinata 且 Piggybank 非 base/非绑料 → flipPercent(shopChance=30) 触发；砸开熔炼 `finishFusing` 时无条件引爆",
+      "amount": "池=本轮可生成的全部物品（除自身），两个过滤器位只放宽 crafted 宝石与 gated 护符；逐件按权重门掷骰后池序洗牌，按**售价** top-heavy 抽到累计 7，产物入储物箱；Piggybank 自身移除",
+      "semantics": "另一种清算通道（不需锤子）；同持锤子时合成变 Piggy Pinata_CRAFT 而炸开",
+      "anchors": [
+        {"ref": "Items/Piggybank.gd:14-20", "expect": "func explodeRandomly():"},
+        {"ref": "Items/Piggybank.gd:47-73", "expect": "func explode():"},
+        {"ref": "Items/Exclusive/PiggyPinata.gd:5-7", "expect": "func onItemRoll(descr):"}
+      ],
+      "items": [9, 290],
+      "sim": {"status": "implemented", "where": "sim/families.py:explode_generate", "note": "进店炸开与砸开熔炼两路共用同一生成面"}
+    },
+    {
+      "id": "convert.bag_of_giving",
+      "category": "convert",
+      "name": "Bag of Giving：金→物品（×1.3）",
+      "timing": "每轮进店（priority Low，先于产金类）",
+      "amount": "花光全部金 g → 生成总价 ceil(g×1.3) 的物品入储物箱（≤1 次 18% 产出背包类物品）",
+      "semantics": "等价于金→物品折算率 1.3（上限由随机抽物粒度决定）",
+      "anchors": [
+        {"ref": "Items/Exclusive/BagofGiving.gd:40-56", "expect": "var giftValue=ceil(g*getP(\"value\"))"}
+      ],
+      "items": [368],
+      "sim": {"status": "implemented", "where": "sim/families.py:BagOfGivingShopHook", "note": ""}
+    },
+    {
+      "id": "convert.present",
+      "category": "convert",
+      "name": "Present：金→物品（×1.7）",
+      "timing": "每轮进店（priority Low+1）",
+      "amount": "花光全部金 g → 总价 ceil(g×1.7) 物品入储物箱（6% 产出背包类物品）",
+      "semantics": "折算率最高的金→物通道；筛池含 AnyRarity+IgnoreWeight",
+      "anchors": [{"ref": "Items/Present.gd:31-56", "expect": "var giftValue=ceil(g*getP2())"}],
+      "items": [213],
+      "sim": {"status": "implemented", "where": "sim/families.py:PresentShopHook", "note": ""}
+    },
+    {
+      "id": "convert.stone_badge",
+      "category": "convert",
+      "name": "Stone Badge：虚拟预算 1 → 物品",
+      "timing": "每轮进店",
+      "amount": "虚拟预算 goldvalue=1：40% Stone，否则从价格 ≤余额的池随机 → 储物箱；**不扣真金**",
+      "semantics": "白嫖类（印刷价值）；预算循环按抽到物品价递减",
+      "anchors": [{"ref": "Items/Exclusive/StoneBadge.gd:27-45", "expect": "var goldToSpend=goldValue"}],
+      "items": [251],
+      "sim": {"status": "implemented", "where": "sim/families.py:StoneBadgeShopHook", "note": ""}
+    },
+    {
+      "id": "convert.lootbox",
+      "category": "convert",
+      "name": "Lootbox 开箱：价值 10 的物品/宝藏",
+      "timing": "落物（入棋盘或储物箱）时替换自身",
+      "amount": "itemValue=getP(gold)=10：先按宝藏容量掷宝（getRandomTreasureDescriptor(10)），余额从 Gated+Crafted 池抽物到 0",
+      "semantics": "开箱=一次性价值转换（价 7 的箱子 → 10 价值物品）",
+      "anchors": [{"ref": "Items/Exclusive/Lootbox.gd:10", "expect": "var itemValue:=int(getP(\"gold\"))"}, {"ref": "Items/Exclusive/Lootbox.gd:18-59", "expect": "func onDropped(dropRes):"}],
+      "items": [432],
+      "sim": {"status": "implemented", "where": "sim/run_engine.py:_replace_lootbox", "note": "drop_replace 链"}
+    },
+    {
+      "id": "convert.portable_altar",
+      "category": "convert",
+      "name": "Portable Altar：成分价值→产出",
+      "timing": "背包类物品内成分成链后熔炼（onFusingFinished）",
+      "amount": "value=Σ成分价 −1 → 1 Flame + 余额抽物入储物箱（valueFactor=1.0）",
+      "semantics": "价值守恒（−1）的置换通道",
+      "anchors": [{"ref": "Items/Exclusive/PortableAltar.gd:42-84", "expect": "value-=1"}],
+      "items": [254],
+      "sim": {"status": "implemented", "where": "sim/families.py:PortableAltarItem", "note": ""}
+    },
+    {
+      "id": "convert.shiny_mantle",
+      "category": "convert",
+      "name": "Shiny Mantle：宝石价值→宝石",
+      "timing": "熔炼（onFusingFinished）",
+      "amount": "value=Σ成分价 → 从 Godly→Common 逐稀有度取 gemOfRarity 直到 value 耗尽",
+      "semantics": "宝石置换通道（高稀有度优先）；另有 gemDurFactor=floor(宝石总价/getP(gold)=10) 战斗面",
+      "anchors": [
+        {"ref": "Items/Exclusive/ShinyMantle.gd:31-46", "expect": "func onFusingFinished(validBonds):"},
+        {"ref": "Items/Exclusive/ShinyMantle.gd:62-70", "expect": "gemDurFactor=floor(getCounterValue()/getP(\"gold\"))"}
+      ],
+      "items": [342],
+      "sim": {"status": "implemented", "where": "sim/families.py:ShinyMantleItem", "note": ""}
+    },
+    {
+      "id": "convert.recombobulator",
+      "category": "convert",
+      "name": "Recombobulator：星环成分价值→随机物品",
+      "timing": "星环 bond 熔炼（Stable: 手动激活；Unstable: 熔炼后自身消耗）",
+      "amount": "value=namedParam bonusvalue（Stable 3 / Unstable 1）+Σ成分价（Unstable 另加自身价）→ 池内 top-heavy 抽物到 0",
+      "semantics": "Stable 池=Crafted+Gated+OtherClasses+AnyRarity；Unstable 池=Amulets+Crafted+Gems",
+      "anchors": [{"ref": "Items/Exclusive/Recombobulator.gd:37-84", "expect": "var value=int(getP(\"bonusvalue\"))"}],
+      "items": [279, 280],
+      "sim": {"status": "implemented", "where": "sim/crafting.py:RECOMBOBULATOR_NAMES", "note": "bond 面在 crafting.py；熔炼结算在 run_engine"}
+    },
+    {
+      "id": "convert.on_bought_generation",
+      "category": "convert",
+      "name": "购买即生成（onBought）",
+      "timing": "购买结算内（ShopOffer.buy: spendGold → item.onBought）",
+      "amount": "Chess Board → White/Black Pawn 各 1（另扣 2 金）；Slime Time → Goobling；King of the Bling → Common 宝石 + amuletsBoosted=3；Smithing For Dummies → Whetstone + boostedWhetstones=1",
+      "semantics": "花金购买的附带价值（隐性折扣）；产物直接入储物箱（对随后槽替换可见）",
+      "anchors": [
+        {"ref": "Interface/ShopOffer.gd:307-321", "expect": "item.onBought()"},
+        {"ref": "Items/Exclusive/SlimeTime.gd:5-9", "expect": "func onBought():"},
+        {"ref": "Items/Exclusive/KingoftheBling.gd:16-23", "expect": "amuletsBoosted=3"},
+        {"ref": "Items/Exclusive/SmithingForDummies.gd:26-30", "expect": "boostedWhetstones=1"}
+      ],
+      "items": [312, 297, 517, 307],
+      "sim": {"status": "implemented", "where": "sim/shop.py:_generate_on_bought", "note": "G9 链；ChessBoard 金币门控 gold_param"}
+    },
+    {
+      "id": "convert.buy_slot_replacement",
+      "category": "convert",
+      "name": "买后槽替换链（G1 八链）",
+      "timing": "购买后 Shop.onItemBought（non-chooseOne 分支）",
+      "amount": "Deck of Cards→按稀有度抽卡；Food→持 Amulet of Feasting 时替换；Bag→Puzzlebox/Puzzle Badge；Twine→Sewing Case/Adventurer Badge；Spell/Book→Arcane Intellect 抽；Coil→Battery；Accessory→持 King of the Bling 重抽（restock）",
+      "semantics": "改的是**随后报价面**（花金买到的槽位被替换成另一件）——经济面=同一笔金买到的东西不同",
+      "anchors": [
+        {"ref": "Core/Shop.gd:836-929", "expect": "func onItemBought(item,slot):"},
+        {"ref": "Core/Shop.gd:850-929", "expect": "elif item.isA(ItemBook.deckOfCardsDescriptor):"}
+      ],
+      "items": [75, 517],
+      "sim": {"status": "implemented", "where": "sim/shop.py:get_replace_descriptor", "note": "八链 + King restock（chanceAcc 保底）"}
+    },
+    {
+      "id": "convert.trade",
+      "category": "convert",
+      "name": "交易（Chestnut）：物品换物品",
+      "timing": "每次商店刷新（shop_refreshed emit）掷交易出现；玩家拖 want 物品到 SELLBOX 成交",
+      "amount": "收到物品价 = want 价 + bonusValue + 1|2（窗口差 1-2 金）；金不变",
+      "semantics": "非现金的隐性价值转换：以旧换新，价差 1-2 金 + Seal the Deal 加成（+1/件）",
+      "anchors": [
+        {"ref": "Interface/ChestnutTrade.gd:57-110", "expect": "func startTrade(bonusValue:int):"},
+        {"ref": "Interface/Sellbox.gd:211-231", "expect": "tradeNode.isTradeActive()"},
+        {"ref": "Items/Exclusive/SealtheDeal.gd:11-13", "expect": "Game.SELLBOX.tradeBonusValue+=tradeBonusValue"}
+      ],
+      "items": [494],
+      "sim": {"status": "implemented", "where": "sim/trade.py:TradeEngine", "note": ""}
+    },
+    {
+      "id": "convert.sell_trade_boundary",
+      "category": "convert",
+      "name": "卖出 vs 交易的分支判据",
+      "timing": "拖入 SELLBOX 时",
+      "amount": "交易：不结算金币、不走 onItemSold；卖出：+ceil(p/2) + onItemSold（Cog 触发 fuseAll）",
+      "semantics": "同名 descriptor 匹配即走交易（任意实例）",
+      "anchors": [
+        {"ref": "Interface/Sellbox.gd:211-248", "expect": "var price=item.getSellPrice()"},
+        {"ref": "Items/Item.gd:1533-1535", "expect": "func onSold():"}
+      ],
+      "items": [444],
+      "sim": {"status": "implemented", "where": "sim/run_engine.py:sell", "note": ""}
+    },
+    {
+      "id": "offer.sale_discount",
+      "category": "offer_mod",
+      "name": "sale 折扣=半价（ceil）",
+      "timing": "报价生成 calcPrice（salePrice<normalPrice 才可能 sale）",
+      "amount": "salePrice=ceil(price×0.5)；价 1 的物品 sale 价=1=原价 → 永不 sale",
+      "semantics": "折扣价与卖出价同函数（ItemDescriptor.getSalePrice/getSellPrice）",
+      "anchors": [
+        {"ref": "Items/ItemDescriptor.gd:236-243", "expect": "func getSalePrice():"},
+        {"ref": "Interface/ShopOffer.gd:233-246", "expect": "onSale=salePrice_decoded<normalPrice_decoded"}
+      ],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/shop.py:sell_price", "note": ""}
+    },
+    {
+      "id": "offer.sale_chance",
+      "category": "offer_mod",
+      "name": "sale 概率与保底",
+      "timing": "每槽报价生成时掷",
+      "amount": "chance=0.1 + bonusSaleChance（onSaleRoll 持有物加成）× getSalesMultiplier（默认 1.0；Just/More Stats=0.2）；未中→saleAcc+=chance，累计 >1.3 保底 sale 并清零",
+      "semantics": "首店（round1 且本轮未 reroll）随机 2 槽**强制 sale**（不消费 RNG）；sale 槽位置不重置 saleAcc（源码早退）",
+      "anchors": [
+        {"ref": "Core/Shop.gd:765-789", "expect": "func rollSale(slot)->bool:"},
+        {"ref": "Core/Shop.gd:78", "expect": "const SALE_CHANCE=0.1"},
+        {"ref": "Core/Shop.gd:147-162", "expect": "saleSlots.push_back(indices[0])"},
+        {"ref": "Items/Exclusive/JustStats.gd:26-27", "expect": "func getSalesMultiplier():"}
+      ],
+      "items": [25, 487, 273],
+      "sim": {"status": "implemented", "where": "sim/shop.py:_calc_sale", "note": "S5.429 收口：saleChance 乘子=_sale_chance（0.2 覆写面 SALES_MULTIPLIER_OVERRIDES）；首店强制槽早退不重置 sale_acc"}
+    },
+    {
+      "id": "offer.on_sale_roll_items",
+      "category": "offer_mod",
+      "name": "持有物 sale 概率加成（onSaleRoll）",
+      "timing": "roll_sale 信号（每次 sale 掷前）",
+      "amount": "各物品按类型/名字/轮次加 bonusSaleChance：Book of Basics(Book/Spell)、Buy the Holy Light(Holy/灯)、Extra Bags(背包类物品)、Furcifer Prime(active 时全量)、King of the Bling(Amulet Unidentified/Blood Amulet)、Lucky Cat(全量)、Mega Clover(全量)、Speak with Animals(Pet)、Tesla Coil(Engineer 职业件)、Vineweave Basket(r4/r8 轮)",
+      "semantics": "存储态只有 Furcifer Prime 覆盖 *_storage 变体（其余存储态不生效）",
+      "anchors": [
+        {"ref": "Core/Shop.gd:390-401", "expect": "func getSaleChance(item=null):"},
+        {"ref": "Items/Exclusive/FurciferPrime.gd:31-36", "expect": "func onSaleRoll_storage(_item):"}
+      ],
+      "items": [487, 273, 517],
+      "sim": {"status": "implemented", "where": "sim/shop.py:SaleRule", "note": "10 件全覆盖（含 any_match/rounds/active 判据）"}
+    },
+    {
+      "id": "offer.customer_card_rarity",
+      "category": "offer_mod",
+      "name": "Customer Card：报价稀有度提升",
+      "timing": "每次 rollItems 前（getHighRollBuckets）",
+      "amount": "每张持有（棋盘）Customer Card 随机选 1 个非保留槽 highRollBuckets[i]+=1 → 该槽 rarity+1（同槽可叠）",
+      "semantics": "只影响**未来报价分布**（不改金/不改价）；freeze 未购槽不计",
+      "anchors": [{"ref": "Core/Shop.gd:433-453", "expect": "func getHighRollBuckets():"}],
+      "items": [25],
+      "sim": {"status": "implemented", "where": "sim/shop.py:get_high_roll_buckets", "note": ""}
+    },
+    {
+      "id": "offer.unique_slot",
+      "category": "offer_mod",
+      "name": "宝藏（unique）槽概率与容量",
+      "timing": "普通店生成（战斗后首进店；reroll 不产 unique 槽）",
+      "amount": "getUniqueChance=UNIQUE_CHANCES[min(round−1,3)]（0.3/0.2/0.2/0.07）+ 持有加成（Mega Clover +20pp、Platin Customer Card ×30pp/张、Star of Courage ×5pp、Uniquely Unique +65pp、Fedora +60pp）；uniqueAcc>1.2 保底 1 槽；容量=1+Platin 卡数+uniquest 加成−在屏 unique 数",
+      "semantics": "改的是**金能买到的上限分位**（宝藏池价≤9000，排除本职业徽章/在屏 unique/未解锁轮门）",
+      "anchors": [
+        {"ref": "Core/Shop.gd:403-424", "expect": "func getUniqueChance():"},
+        {"ref": "Core/Shop.gd:365-380", "expect": "var uniquesAllowed=ItemBook.getMaxUniques()-ItemBook.getNumUniques()"},
+        {"ref": "Sheets/ItemBook.gd:1472-1476", "expect": "func getMaxUniques()->int:"}
+      ],
+      "items": [216, 296],
+      "sim": {"status": "implemented", "where": "sim/shop.py:unique_chance", "note": ""}
+    },
+    {
+      "id": "offer.trade_chance",
+      "category": "offer_mod",
+      "name": "交易出现概率",
+      "timing": "每次商店刷新（含 reroll）rollTrades",
+      "amount": "tradeChance = Σ持有物 calc_trade_chance（Customer Card +0.10、Platin Customer Card +0.25、Employee Uniform +0.35、Little Mimic +0.40、Scale +0.40、Seal the Deal +0.30）+ CustomRules.TradeChance（训练 0）",
+      "semantics": "翻转成功才生成一笔交易报价（want/give 池见 convert.trade）",
+      "anchors": [
+        {"ref": "Interface/Sellbox.gd:250-268", "expect": "func getTradeChance()->float:"},
+        {"ref": "Items/CustomerCard.gd:3-4", "expect": "Game.SELLBOX.tradeChance+=getShopChance()/100.0"},
+        {"ref": "Items/PlatinCustomerCard.gd:14-15", "expect": "func onCalcTradeChance():"},
+        {"ref": "Items/Exclusive/EmployeeUniform.gd:3-4", "expect": "func onCalcTradeChance():"}
+      ],
+      "items": [25, 216, 433, 371, 376, 494],
+      "sim": {"status": "implemented", "where": "sim/trade.py:TRADE_CHANCE_ITEMS", "note": ""}
+    },
+    {
+      "id": "offer.trade_price_window",
+      "category": "offer_mod",
+      "name": "交易报价窗口（give − want ∈ {bonus+1, bonus+2}）",
+      "timing": "startTrade 内逐 want 候选构建 give 池",
+      "amount": "price=want.getPrice()+bonusValue；giveCandidates=池内 priceDif∈{1,2} 的物品；want 池=自有非 unique 非背包类物品且非 ChessBoard/Deck；give 池=Gems+Amulets+Crafted",
+      "semantics": "报价是**价差窗口**而非固定折扣；Seal the Deal 的 bonus 使同 want 能换到更贵物品",
+      "anchors": [{"ref": "Interface/ChestnutTrade.gd:57-110", "expect": "var price=wantDescriptor.getPrice()+bonusValue"}],
+      "items": [494],
+      "sim": {"status": "implemented", "where": "sim/trade.py:TradeEngine", "note": ""}
+    },
+    {
+      "id": "offer.gated_items",
+      "category": "offer_mod",
+      "name": "gated 报价（持有物→指定槽生成）",
+      "timing": "rollItems 开头 gate_item_roll（每持有物 rollShopChance 过门）",
+      "amount": "Box of Riches → 宝石（gateItem 池）；Piggy of Riches → 同池；Furcifer Prime(active) → OnlyCrafted 随机；Dragon Nest → 三蛋；Speak with Animals → 宠物池；Chess Board → 棋子（按黑白均衡取色）；Frozen Flame → 冰系池；Staff 等",
+      "semantics": "改变的是**可选报价集合**（金能买到的东西），是经济面的供给端修饰",
+      "anchors": [
+        {"ref": "Sheets/ItemBook.gd:1103-1106", "expect": "item.gateItem=getDescriptor(gateItemStr)"},
+        {"ref": "Items/BoxofRiches.gd:25-52", "expect": "func getGatedDescriptor(rarityOdds,numHighRolls=0)->ItemDescriptor:"},
+        {"ref": "Items/Exclusive/FurciferPrime.gd:38-63", "expect": "func getGatedDescriptor(rarity):"}
+      ],
+      "items": [112, 487, 312],
+      "sim": {"status": "implemented", "where": "sim/shop.py:GateRule", "note": "gate 模式 pick/bowl/deck/box/frozen/chess/pets/staff/crafted/fixed"}
+    },
+    {
+      "id": "offer.gold_value_counter",
+      "category": "offer_mod",
+      "name": "价值计数（售价合计→战斗/交易）",
+      "timing": "战斗准备（onPrepare）或交易概率计算",
+      "amount": "Lucky Cat：受影响物售价和 >20 → 暴击抵抗 +chance，>40 → 己方 Godly 冷却物 +speed；Scale：两侧售价和 → speed=min(c1,c2)×speedPerGold，|c1−c2|≤5 → 全体 +speed2；Little Mimic：售价和×speed/100 → 攻速；另 +tradeChance",
+      "semantics": "把**棋盘价值**当作可消耗资源（非现金），是「钱→战力」的间接通道",
+      "anchors": [
+        {"ref": "Items/Exclusive/LuckyCat.gd:14-33", "expect": "func onPrepare():"},
+        {"ref": "Items/Exclusive/Scale.gd:40-55", "expect": "addSpeed(speedPerGold*min(c1,c2))"},
+        {"ref": "Items/Exclusive/LittleMimic.gd:19-20", "expect": "addSpeed(getCounterValue()*speedPerGold)"}
+      ],
+      "items": [273, 376, 371, 342],
+      "sim": {"status": "implemented", "where": "sim/families.py:LuckyCatItem", "note": "三件战斗面直译；交易面在 trade.py"}
+    },
+    {
+      "id": "offer.treasure_pool_price",
+      "category": "offer_mod",
+      "name": "宝藏池价格门（≤maxPrice）",
+      "timing": "unique 槽生成 / Lootbox 开箱",
+      "amount": "getRandomTreasureDescriptor(maxPrice=9000)：价格 >maxPrice 的宝藏权重置 0（Lootbox 传 10）",
+      "semantics": "价格预算门——白嫖类（Stone Badge 1 金预算）与大额预算（9000）用同一门控函数",
+      "anchors": [{"ref": "Sheets/ItemBook.gd:599-617", "expect": "if(item.getPrice()>maxPrice"}],
+      "items": [432],
+      "sim": {"status": "implemented", "where": "sim/shop.py:_roll_unique", "note": "Lootbox 门在 run_engine._generate_lootbox"}
+    },
+    {
+      "id": "offer.transient_no_gift",
+      "category": "offer_mod",
+      "name": "Transient 物品不许被赠/生成",
+      "timing": "canBeGenerated / canBeGifted",
+      "amount": "tags=Transient（Coins、Lootbox）→ 权重池排除",
+      "semantics": "限制「白嫖生成池」的可抽集合（Coins 只能由 Piggybank 清算产生、Lootbox 只能购买）",
+      "anchors": [{"ref": "Sheets/ItemBook.gd:1540-1552", "expect": "if descriptor.isTransient():"}],
+      "items": [126, 432],
+      "sim": {"status": "implemented", "where": "sim/families.py:FILTER", "note": "池过滤按 CSV tags"}
+    },
+    {
+      "id": "offer.sell_price_and_overrides",
+      "category": "offer_mod",
+      "name": "卖出价与覆写",
+      "timing": "拖入 SELLBOX（提示/结算）",
+      "amount": "ceil(price×0.5)；Cog 覆写 0（Cog 卖出触发 fuseAll）",
+      "semantics": "卖出是唯一的「资产→现金」通道（除清算/交易）",
+      "anchors": [
+        {"ref": "Items/ItemDescriptor.gd:239-243", "expect": "func getSellPrice():"},
+        {"ref": "Items/Exclusive/Cog.gd:15-23", "expect": "func onSold():"}
+      ],
+      "items": [444],
+      "sim": {"status": "implemented", "where": "sim/run_engine.py:sell_price_of", "note": "Cog 覆盖表 _SELL_PRICE_OVERRIDE"}
+    },
+    {
+      "id": "storage.run_state_gold",
+      "category": "storage",
+      "name": "金币存盘与反篡改编码",
+      "timing": "saveRunState/读档",
+      "amount": "runState[\"gold\"]=getGold()；gold_internal=encode(g)=（g+(g<<32)）^randnum；decode 校验低 32 位一致否则报错退出；读档 gold<0 → 丢弃存档",
+      "semantics": "金币是存档字段（继续对局恢复）；保存值经过混淆（非加密）",
+      "anchors": [
+        {"ref": "Core/Game.gd:1309", "expect": "runState[\"gold\"]=getGold()"},
+        {"ref": "Core/Game.gd:1568-1574", "expect": "if runState[\"gold\"]<0:"},
+        {"ref": "Core/Game.gd:4067-4076", "expect": "func encode(g:int)->int:"},
+        {"ref": "Core/Game.gd:4090-4110", "expect": "func spendGold(amount):"}
+      ],
+      "items": [],
+      "sim": {"status": "n/a", "where": "", "note": "sim 无存档面（内存态）"}
+    },
+    {
+      "id": "validation.gold_curve_validity",
+      "category": "validation",
+      "name": "合法性校验用期望金币曲线",
+      "timing": "排行榜/历史 run 校验（RunData.isRoundValid）",
+      "amount": "goldInRound=getGainedGold(class,round)（r1 ×0.9 / r≤3 ×1.1 / else ×1.25）+ 起始物品价（random loadout 取两 loadout max +2）；下界 0.5×、上界 1.3× 对比棋盘价值（Σ price + 宝石价）",
+      "semantics": "公共数据面没有逐轮金币字段——校验只能用**期望曲线**反查；上下界对应 Questionable/Invalid",
+      "anchors": [
+        {"ref": "Utility/RunData.gd:309-313", "expect": "const GOLD_SUS_FACTOR1=0.9"},
+        {"ref": "Utility/RunData.gd:471-505", "expect": "goldInRound=Game.getGainedGold(roundData[\"class\"],roundNum)"}
+      ],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/matchmaking.py:RunValidator", "note": "S5.371 进池合法性复算器（双口径）"}
+    },
+    {
+      "id": "validation.build_value_display",
+      "category": "validation",
+      "name": "阵容价值口径（Σ price）",
+      "timing": "BuildHistory 面板/Build 分享",
+      "amount": "Inventory.countGold()=getItemsAndGems 逐件 price（含镶孔宝石）",
+      "semantics": "与校验面同口径的「棋盘价值」（非现金）",
+      "anchors": [{"ref": "Core/Inventory.gd:1047-1051", "expect": "func countGold()->int:"}],
+      "items": [],
+      "sim": {"status": "implemented", "where": "sim/roster_value.py:value_cache_run_or_none", "note": "S5.425 逐轮 values 列"}
+    }
+  ],
+  "items": [
+    {
+      "gid": 9, "name": "Piggybank", "rarity": "Common", "type": "Accessory",
+      "category": ["income", "convert"], "timing": "每轮进店",
+      "amount": "+1 金/店（getP1）；持 Piggy Pinata 时进店 30% 炸开、锤子砸开必炸（池=本轮可生成的全部物品，累计售价 7）；Hammer 合成 → Coins",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/Piggybank.gd:10-12", "expect": "giveGold(getP1())"},
+        {"ref": "Items/Piggybank.gd:14-20", "expect": "func explodeRandomly():"},
+        {"ref": "Items/Piggybank.gd:82-83", "expect": "Priority.Lowest"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:PiggybankShopHook", "note": "产金+炸开+清算全链"}
+    },
+    {
+      "gid": 119, "name": "Lucky Piggy", "rarity": "Epic", "type": "Accessory",
+      "category": ["income"], "timing": "每轮进店",
+      "amount": "+1 金/店（getP1，继承）；炸开覆写为空",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/LuckyPiggy.gd:1", "expect": "extends\"res://Items/Piggybank.gd\""},
+        {"ref": "Items/LuckyPiggy.gd:17-18", "expect": "func explodeRandomly():"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:LuckyPiggyShopHook", "note": "_explodes=False"}
+    },
+    {
+      "gid": 511, "name": "Gold Armor", "rarity": "Godly", "type": "Armor",
+      "category": ["income"], "timing": "每轮进店",
+      "amount": "+3 金/店（namedParam gold，getP(\"gold\")）",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/Exclusive/GoldArmor.gd:3", "expect": "onready var gold:=int(getP(\"gold\"))"},
+        {"ref": "Items/Exclusive/GoldArmor.gd:9-10", "expect": "giveGold(gold)"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:GoldArmorShopHook", "note": ""}
+    },
+    {
+      "gid": 291, "name": "Investment Opportunity", "rarity": "Unique", "type": "Skill",
+      "category": ["income"], "timing": "每轮进店",
+      "amount": "+1 金/店（getP1）；Star 使用另加最大生命",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/Exclusive/InvestmentOpportunity.gd:7-8", "expect": "giveGold(getP1())"},
+        {"ref": "Items/Exclusive/InvestmentOpportunity.gd:29-30", "expect": "Priority.Lowest"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:InvestmentOpportunityShopHook", "note": ""}
+    },
+    {
+      "gid": 312, "name": "Chess Board", "rarity": "Rare", "type": "Accessory",
+      "category": ["spend", "convert"], "timing": "购买时（onBought）",
+      "amount": "金≥2 → 扣 2 金 + 生成 White/Black Pawn 各 1；棋子按回合权重产出；另有合成 gate（棋子星环）",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/Exclusive/ChessBoard.gd:30-37", "expect": "func onBought():"},
+        {"ref": "Items/Exclusive/ChessBoard.gd:9", "expect": "onready var goldCost:=int(getP(\"gold\"))"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/shop.py:ON_BOUGHT_GENERATORS", "note": "gold_param=\"gold\" 门控"}
+    },
+    {
+      "gid": 487, "name": "Furcifer Prime", "rarity": "Unique", "type": "Accessory",
+      "category": ["spend", "offer_mod"], "timing": "每轮进店（active 门）+ 每次 sale 掷",
+      "amount": "金≥2 → 扣 2 金、active=true（当轮高概率 sale 加成 getP(sales)=10pp）；开战复位 false",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/Exclusive/FurciferPrime.gd:20-29", "expect": "func onShopEntered():"},
+        {"ref": "Items/Exclusive/FurciferPrime.gd:31-36", "expect": "func onSaleRoll(_item):"},
+        {"ref": "Items/Exclusive/FurciferPrime.gd:17-18", "expect": "func onSwitchToCombat():"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:FurciferPrimeShopHook", "note": "含 _storage 变体"}
+    },
+    {
+      "gid": 113, "name": "Fire Pit", "rarity": "Unique", "type": "Bag",
+      "category": ["spend", "convert"], "timing": "每轮进店",
+      "amount": "金≥1 → 扣 1 金 + 生成 Flame（容器格）",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/FirePit.gd:25-31", "expect": "func onShopEntered():"}],
+      "sim": {"status": "implemented", "where": "sim/families.py:FirePitShopHook", "note": ""}
+    },
+    {
+      "gid": 249, "name": "Flame Badge", "rarity": "Unique", "type": "Accessory",
+      "category": ["spend", "convert"], "timing": "每轮进店",
+      "amount": "金≥1 且 rollShopChance(65) → 扣 1 金 + 生成 Flame",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/FlameBadge.gd:13-19", "expect": "func onShopEntered():"}],
+      "sim": {"status": "implemented", "where": "sim/families.py:FlameBadgeShopHook", "note": ""}
+    },
+    {
+      "gid": 368, "name": "Bag of Giving", "rarity": "Unique", "type": "Bag",
+      "category": ["spend", "convert"], "timing": "每轮进店（priority Low）",
+      "amount": "花光金 g → 生成 Σ价=ceil(g×1.3) 物品入储物箱（18% 产出背包类物品）",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/BagofGiving.gd:40-56", "expect": "func onShopEntered():"}],
+      "sim": {"status": "implemented", "where": "sim/families.py:BagOfGivingShopHook", "note": ""}
+    },
+    {
+      "gid": 213, "name": "Present", "rarity": "Unique", "type": "Accessory",
+      "category": ["spend", "convert"], "timing": "每轮进店（priority Low+1）",
+      "amount": "花光金 g → 生成 Σ价=ceil(g×1.7) 物品（6% 产出背包类物品）",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Present.gd:31-56", "expect": "func onShopEntered():"}],
+      "sim": {"status": "implemented", "where": "sim/families.py:PresentShopHook", "note": "value=p2=1.7"}
+    },
+    {
+      "gid": 251, "name": "Stone Badge", "rarity": "Unique", "type": "Accessory",
+      "category": ["convert"], "timing": "每轮进店",
+      "amount": "虚拟预算 1（goldvalue）→ 生成物品（40% Stone）；不扣真金",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/StoneBadge.gd:27-45", "expect": "func onShopEntered():"}],
+      "sim": {"status": "implemented", "where": "sim/families.py:StoneBadgeShopHook", "note": ""}
+    },
+    {
+      "gid": 432, "name": "Lootbox", "rarity": "Epic", "type": "Accessory",
+      "category": ["convert"], "timing": "落物替换",
+      "amount": "价值 10（getP(gold)）：宝箱抽物 + 余额抽 Gated/Crafted 物品",
+      "persistent": "consumed", "anchors": [{"ref": "Items/Exclusive/Lootbox.gd:10", "expect": "var itemValue:=int(getP(\"gold\"))"}, {"ref": "Items/Exclusive/Lootbox.gd:18-59", "expect": "func onDropped(dropRes):"}],
+      "sim": {"status": "implemented", "where": "sim/run_engine.py:_replace_lootbox", "note": ""}
+    },
+    {
+      "gid": 254, "name": "Portable Altar", "rarity": "Unique", "type": "Bag",
+      "category": ["convert"], "timing": "背包类物品内成分熔炼",
+      "amount": "Σ成分价 −1 → Flame + 余额抽物",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/PortableAltar.gd:42-84", "expect": "func onFusingFinished(validBonds):"}],
+      "sim": {"status": "implemented", "where": "sim/families.py:PortableAltarItem", "note": ""}
+    },
+    {
+      "gid": 342, "name": "Shiny Mantle", "rarity": "Unique", "type": "Armor",
+      "category": ["convert", "offer_mod"], "timing": "熔炼（宝石置换）/战斗准备（计价）",
+      "amount": "Σ宝石价 → 逐稀有度换宝石；战斗时长按 floor(宝石价/10)",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/Exclusive/ShinyMantle.gd:31-46", "expect": "func onFusingFinished(validBonds):"},
+        {"ref": "Items/Exclusive/ShinyMantle.gd:49-60", "expect": "func getCounterValue()->int:"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:ShinyMantleItem", "note": ""}
+    },
+    {
+      "gid": 279, "name": "Stable Recombobulator", "rarity": "Unique", "type": "Accessory",
+      "category": ["convert"], "timing": "星环熔炼",
+      "amount": "value=3（bonusvalue）+Σ成分价 → 随机物品（Stable 池）",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/Recombobulator.gd:37-84", "expect": "func onFusingFinished(validBonds):"}],
+      "sim": {"status": "implemented", "where": "sim/crafting.py:RECOMBOBULATOR_NAMES", "note": "Stable/Unstable 共用脚本、stable=true"}
+    },
+    {
+      "gid": 280, "name": "Unstable Recombobulator", "rarity": "Epic", "type": "Accessory",
+      "category": ["convert"], "timing": "星环熔炼（自身消耗）",
+      "amount": "value=1+Σ成分价+自身价 → 随机物品（Gems/Amulets/Crafted 池）；熔炼后自身销毁",
+      "persistent": "consumed", "anchors": [{"ref": "Items/Exclusive/Recombobulator.gd:37-84", "expect": "func onFusingFinished(validBonds):"}],
+      "sim": {"status": "implemented", "where": "sim/crafting.py:RECOMBOBULATOR_NAMES", "note": "stable=false 由 scene export 决定（sim 按 identifier 分派）"}
+    },
+    {
+      "gid": 376, "name": "Scale", "rarity": "Unique", "type": "Accessory",
+      "category": ["offer_mod"], "timing": "战斗准备 + 交易概率计算",
+      "amount": "两侧售价和 → 攻速；平衡带 maxGoldDif=5；+40pp 交易概率（shopChance=40）",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/Exclusive/Scale.gd:40-55", "expect": "func onPrepare():"},
+        {"ref": "Items/Exclusive/Scale.gd:100-101", "expect": "func onCalcTradeChance():"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:ScaleItem", "note": "trade 面在 trade.py"}
+    },
+    {
+      "gid": 371, "name": "Little Mimic", "rarity": "Unique", "type": "Pet",
+      "category": ["offer_mod"], "timing": "战斗准备 + 交易概率计算",
+      "amount": "受影响售价和×1% → 攻速；+40pp 交易概率（shopChance=40）",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/Exclusive/LittleMimic.gd:19-20", "expect": "func onPrepare():"},
+        {"ref": "Items/Exclusive/LittleMimic.gd:26-27", "expect": "func onCalcTradeChance():"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:LittleMimicItem", "note": ""}
+    },
+    {
+      "gid": 273, "name": "Lucky Cat", "rarity": "Legendary", "type": "Accessory",
+      "category": ["offer_mod"], "timing": "每轮 sale 掷 + 战斗准备",
+      "amount": "+3pp sale 概率（getP(sales)=3）；受影响价和 >20 → 暴击抵抗；>40 → Godly 冷却物攻速",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/Exclusive/LuckyCat.gd:14-33", "expect": "func onPrepare():"},
+        {"ref": "Items/Exclusive/LuckyCat.gd:89-90", "expect": "func onSaleRoll(_item):"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:LuckyCatItem", "note": "sale 规则 always=True（bonus_param=sales）"}
+    },
+    {
+      "gid": 494, "name": "Seal the Deal", "rarity": "Unique", "type": "Skill",
+      "category": ["offer_mod", "convert"], "timing": "交易概率计算（每店刷新）",
+      "amount": "+30pp 交易概率（shopChance=30:trade）+ tradeBonusValue=1（报价窗口 bonus）",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/SealtheDeal.gd:11-13", "expect": "func onCalcTradeChance():"}],
+      "sim": {"status": "implemented", "where": "sim/trade.py:TRADE_BONUS_ITEMS", "note": ""}
+    },
+    {
+      "gid": 25, "name": "Customer Card", "rarity": "Rare", "type": "Accessory",
+      "category": ["offer_mod"], "timing": "每次 rollItems + 商店刷新交易掷",
+      "amount": "每张：1 个非保留槽 rarity+1（highRollBuckets）；+10pp 交易概率（shopChance=10）",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/CustomerCard.gd:3-4", "expect": "func onCalcTradeChance():"},
+        {"ref": "Core/Shop.gd:433-453", "expect": "func getHighRollBuckets():"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/shop.py:get_high_roll_buckets", "note": "交易概率在 trade.py TRADE_CHANCE_ITEMS"}
+    },
+    {
+      "gid": 216, "name": "Platin Customer Card", "rarity": "Epic", "type": "Accessory",
+      "category": ["offer_mod"], "timing": "每次 rollItems（unique 概率/容量）+ 交易掷",
+      "amount": "+30pp unique 概率/张 + unique 容量 +1/张；+25pp 交易概率；战斗 +2 反射/传奇受影响物",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/PlatinCustomerCard.gd:14-15", "expect": "func onCalcTradeChance():"},
+        {"ref": "Core/Shop.gd:403-424", "expect": "func getUniqueChance():"},
+        {"ref": "Sheets/ItemBook.gd:1472-1476", "expect": "func getMaxUniques()->int:"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/shop.py:unique_chance", "note": ""}
+    },
+    {
+      "gid": 433, "name": "Employee Uniform", "rarity": "Epic", "type": "Armor",
+      "category": ["offer_mod"], "timing": "交易概率计算",
+      "amount": "+35pp 交易概率（shopChance=35:trade）",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/EmployeeUniform.gd:3-4", "expect": "func onCalcTradeChance():"}],
+      "sim": {"status": "implemented", "where": "sim/trade.py:TRADE_CHANCE_ITEMS", "note": ""}
+    },
+    {
+      "gid": 112, "name": "Box of Riches", "rarity": "Rare", "type": "Accessory",
+      "category": ["convert"], "timing": "每轮进店",
+      "amount": "1 颗 Common 宝石/店（邻格）；gated 池=5 族宝石",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/BoxofRiches.gd:13-23", "expect": "func onShopEntered():"},
+        {"ref": "Items/BoxofRiches.gd:25-52", "expect": "func getGatedDescriptor(rarityOdds,numHighRolls=0)->ItemDescriptor:"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:BoxOfRichesShopHook", "note": "gate 模式 box"}
+    },
+    {
+      "gid": 396, "name": "Piggy of Riches", "rarity": "Epic", "type": "Accessory",
+      "category": ["convert"], "timing": "每轮进店",
+      "amount": "2 颗 Common 宝石/店（numGems=2 覆写）",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/PiggyofRiches.gd:3-4", "expect": "numGems=2"}],
+      "sim": {"status": "implemented", "where": "sim/families.py:PiggyOfRichesShopHook", "note": ""}
+    },
+    {
+      "gid": 278, "name": "Box of Prosperity", "rarity": "Epic", "type": "Bag",
+      "category": ["convert"], "timing": "每轮进店（条件）",
+      "amount": "背包类物品内 ≥2 件 Godly → 1 颗 Common 宝石入储物箱",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/BoxofProsperity.gd:10-18", "expect": "func onShopEntered():"}],
+      "sim": {"status": "implemented", "where": "sim/families.py:BoxOfProsperityShopHook", "note": ""}
+    },
+    {
+      "gid": 290, "name": "Piggy Pinata", "rarity": "Unique", "type": "Skill",
+      "category": ["convert"], "timing": "持有即生效（Piggybank 进店掷与砸开熔炼都查）",
+      "amount": "使 Piggybank 进店 30% 炸开、锤子砸开必炸（池=本轮可生成的全部物品，累计售价 7）；并提高 Piggybank 报价权重 ×1.5",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/Exclusive/PiggyPinata.gd:5-7", "expect": "func onItemRoll(descr):"},
+        {"ref": "Items/Piggybank.gd:14-20", "expect": "hasPinata()"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:SHOP_HOOKS", "note": "Piggy Pinata 权重规则 + PiggybankShopHook._explode_randomly"}
+    },
+    {
+      "gid": 126, "name": "Coins", "rarity": "Rare", "type": "Accessory",
+      "category": ["convert"], "timing": "Piggybank 清算产物",
+      "amount": "价 9（卖 5）；Transient（不入生成池）；Holy Armor 合成材料",
+      "persistent": "material", "anchors": [
+        {"ref": "Items/Piggybank.gd:30-37", "expect": "func isSmashRecipe()->bool:"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/families.py:CoinsItem", "note": ""}
+    },
+    {
+      "gid": 444, "name": "Cog", "rarity": "Rare", "type": "Accessory",
+      "category": ["offer_mod"], "timing": "卖出时",
+      "amount": "卖出价=0；onSold → fuseAll（工程师链）",
+      "persistent": "material", "anchors": [{"ref": "Items/Exclusive/Cog.gd:15-23", "expect": "func getSellPrice():"}],
+      "sim": {"status": "implemented", "where": "sim/run_engine.py:_on_sold_hooks", "note": ""}
+    },
+    {
+      "gid": 517, "name": "King of the Bling", "rarity": "Unique", "type": "Skill",
+      "category": ["convert", "offer_mod"], "timing": "购买时 + 每次报价生成 + sale 掷",
+      "amount": "onBought：Common 宝石 + amuletsBoosted=3；Accessory 购买 75% 重抽（restock）；sale：Amulet Unidentified/Blood Amulet；Amulet Unidentified 权重 ×1.7",
+      "persistent": "permanent", "anchors": [
+        {"ref": "Items/Exclusive/KingoftheBling.gd:16-23", "expect": "func onBought():"},
+        {"ref": "Items/Exclusive/KingoftheBling.gd:45", "expect": "func onSaleRoll(item):"}
+      ],
+      "sim": {"status": "implemented", "where": "sim/shop.py:_roll_king_shop_chance", "note": "含 restock chanceAcc 保底"}
+    },
+    {
+      "gid": 297, "name": "Slime Time", "rarity": "Unique", "type": "Skill",
+      "category": ["convert"], "timing": "购买时（onBought）",
+      "amount": "生成 1 Goobling 入储物箱",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/SlimeTime.gd:5-9", "expect": "func onBought():"}],
+      "sim": {"status": "implemented", "where": "sim/shop.py:ON_BOUGHT_GENERATORS", "note": ""}
+    },
+    {
+      "gid": 307, "name": "Smithing For Dummies", "rarity": "Unique", "type": "Skill",
+      "category": ["convert"], "timing": "购买时（onBought）",
+      "amount": "生成 1 Whetstone 入储物箱 + boostedWhetstones=1（后续 Whetstone 报价 ×1.5）",
+      "persistent": "permanent", "anchors": [{"ref": "Items/Exclusive/SmithingForDummies.gd:26-34", "expect": "func onBought():"}],
+      "sim": {"status": "implemented", "where": "sim/shop.py:ON_BOUGHT_GENERATORS", "note": ""}
+    }
+  ],
+  "scan_diff": {
+    "definition": "源码命中集（Items/** 逐文件模式命中 → CSV name 归一化归属）∩ CSV 命中集（单元格含 gold 词）的差集；每条差集必须解释（check 模式强校验）。",
+    "explained": [
+      {"name": "Piggybank", "side": "source_only", "reason": "金参数是**位置参数** p1=1（getP1()），CSV 无 gold 词（p2=2:maxhealth 与金无关）"},
+      {"name": "Fire Pit", "side": "source_only", "reason": "扣金为源码字面量 1（FirePit.gd:26-29），CSV p1=5:maxhealth 与金无关"},
+      {"name": "Flame Badge", "side": "source_only", "reason": "扣金为字面量 1 + shopChance=65；CSV 无金参数"},
+      {"name": "Bag of Giving", "side": "source_only", "reason": "折算参数叫 value（p2=1.3:value），非 gold 命名"},
+      {"name": "Present", "side": "source_only", "reason": "折算参数为位置参数 p2=1.7（无命名）"},
+      {"name": "Customer Card", "side": "source_only", "reason": "交易概率取 shopChance=10（onCalcTradeChance），CSV 该列无 gold 词"},
+      {"name": "Platin Customer Card", "side": "source_only", "reason": "参数 25:trade（概率）+30:uniques（概率/容量），非金币命名"},
+      {"name": "Employee Uniform", "side": "source_only", "reason": "参数 35:trade（交易概率），非金币命名"},
+      {"name": "Little Mimic", "side": "source_only", "reason": "交易概率取 shopChance=40；价值换算用 getPrice 计数（无 gold 参数）"},
+      {"name": "Box of Riches", "side": "source_only", "reason": "宝石生成件（宝石行的 gateItem 指向它）；本体无 gold 词"},
+      {"name": "Box of Prosperity", "side": "source_only", "reason": "同宝石生成链；本体无 gold 词"},
+      {"name": "Portable Altar", "side": "source_only", "reason": "价值折算用成分 getPrice（无 gold 参数）"},
+      {"name": "Cog", "side": "source_only", "reason": "语义=售价覆写 0（getSellPrice），非金参数"},
+      {"name": "Random Loadout Bag", "side": "source_only", "reason": "起始物品价值（getPrice）用于随机荷载折算；非对局金币机制"},
+      {"name": "Book of Basics", "side": "source_only", "reason": "报价修饰：onSaleRoll（Book/Spell 销售概率加成），无金币币值"},
+      {"name": "Buy the Holy Light", "side": "source_only", "reason": "报价修饰：onSaleRoll（Holy/灯）"},
+      {"name": "Extra Bags", "side": "source_only", "reason": "报价修饰：onSaleRoll（背包类物品）+ 背包类物品权重"},
+      {"name": "Just Stats", "side": "source_only", "reason": "报价修饰：getSalesMultiplier=0.2（自身 sale 概率×0.2）"},
+      {"name": "More Stats", "side": "source_only", "reason": "报价修饰：getSalesMultiplier=0.2"},
+      {"name": "Mega Clover", "side": "source_only", "reason": "报价修饰：onSaleRoll（全量）+ unique 概率加成（uniques 参数非金币）"},
+      {"name": "Speak with Animals", "side": "source_only", "reason": "报价修饰：onSaleRoll（Pet）+ 宠物 gate 池"},
+      {"name": "Tesla Coil", "side": "source_only", "reason": "报价修饰：onSaleRoll（Engineer 职业件）+ 权重"},
+      {"name": "Vineweave Basket", "side": "source_only", "reason": "报价修饰：onSaleRoll（r4/r8 轮）"},
+      {"name": "King of the Bling", "side": "source_only", "reason": "报价修饰/生成：restock/onSaleRoll/onBought 生成；无金币币值参数"},
+      {"name": "Coins", "side": "csv_only", "reason": "CSV 仅 textEffect=Gold（身份词）；金语义=锤子清算产物（配方挂 Piggybank 行），价 9/售价 5"},
+      {"name": "Eggscalibur", "side": "csv_only", "reason": "CSV 仅 textEffect=Gold（表现层词），无金机制"},
+      {"name": "Gold Cube", "side": "csv_only", "reason": "CSV 仅 name/textEffect=Gold（表现层词）；机制=Hypercube 星环产物（无金机制）"},
+      {"name": "Holy Armor", "side": "csv_only", "reason": "CSV 命中来自 recipes 列的 Coins>Gold Armor（引用 Coins 与 Gold Armor 两名）——金语义已由这两行覆盖"}
+    ]
+  }
+}

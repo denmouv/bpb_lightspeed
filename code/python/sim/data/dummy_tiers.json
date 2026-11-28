@@ -1,0 +1,781 @@
+{
+ "schema": "bpb.dummy_tiers.v1",
+ "version": 1,
+ "generated_at": "2026-10-18T21:18:33+0800",
+ "tool": "825/work/tasks/s5667-sandbag-tiers/retain/gen_dummy_tiers.py",
+ "task": "S5.667",
+ "source": {
+  "corpus": "D:/denmouv/backpack\\825\\work\\real_data\\corpus\\shards",
+  "corpus_rows_total": 35731,
+  "corpus_rows_kept": 12192,
+  "corpus_shards": 32,
+  "corpus_shards_skipped": [
+   "undated.bin.gz（254MB 无日期历史批；单 member 整段解压占数 GB，逐行流式仍不划算）"
+  ],
+  "corpus_shards_sha256": {
+   "2026-09-17.bin.gz": "27a78b29b8c073b829c7d7a2f59cd92638cae06cb42c1fae4255cf5ea6a32619",
+   "2026-09-18.bin.gz": "b0a3fc90eb3f2d69744795fd93f43d5eeb4e3498a8f42a17544e03b56e20968f",
+   "2026-09-19.bin.gz": "f558162c93a1f8f896b94ec6f61bf8999ecc7781ecd514d3cc22753eccf5fd94",
+   "2026-09-20.bin.gz": "f332d8a6ba2419b1cc59ec381b5e5ddf2787b9c78bfe4eccf461f8528aa1d86b",
+   "2026-09-21.bin.gz": "d892b6d2999395333f8389b73365601c9ae1bcc1d4f34a324b4224ac1b58a2a6",
+   "2026-09-22.bin.gz": "019dff70bf466921cba10948ccff8efbac919eba7e8fe1eab8330dcaf69cc150",
+   "2026-09-23.bin.gz": "350819b9c4e4f82f0dae830972126fbf6c49593b68ec0f8312cc9312e86557fc",
+   "2026-09-24.bin.gz": "2faae8af2058f5f2a299191ccf759f3add2605433659f7e5b6651a05ec9ca213",
+   "2026-09-25.bin.gz": "47fbaf1dc213f41dee2b6f90b8fb72928a7977a8b40de6496d8b470fa2ee794c",
+   "2026-09-26.bin.gz": "953eddd87767a945dbcad9aa6a98ff007879280cecca6168cfa867cc4cb81115",
+   "2026-09-27.bin.gz": "4550096c721bd87e8797124911ea59fdb266c59df5e15dc944f361ee10eddaaa",
+   "2026-09-28.bin.gz": "910765771475456709aac202427332d138924772606236ef6ab5fb231a257179",
+   "2026-09-29.bin.gz": "648b0f9a48b9efc4553d5dddd63869a6ec2034105462de191b0534a39413aa26",
+   "2026-09-30.bin.gz": "e9ce4cecab51782dca51768a79836ce66774400ddcd84a8e5b0bbeb9c8865aa5",
+   "2026-10-01.bin.gz": "6c04a98dc17cdca8bddc1b82a87d3ab4e6c49c0ec4b61cfbcf3c2c06a0770b06",
+   "2026-10-02.bin.gz": "6651e74b3e428ba2d0bdf906e3037d0fbe9aa99985e59ca616a0cdb784e6cc16",
+   "2026-10-03.bin.gz": "dc81e52feafe7eee626738a53251fe0ed7fff04d8bc2a551287f284b43cc16af",
+   "2026-10-04.bin.gz": "f8c4ffbfc6527bbe94c1c42bbc35ade12bf47d5c985fc0295701215e86ba0590",
+   "2026-10-05.bin.gz": "2e981aa36de7c363fb19811135a7639b3897063d4fb5c7fca670c25f03fbe2bf",
+   "2026-10-06.bin.gz": "009242b8b45a52301247996eec65341a59e0aef499993de3f1c5f23061db71cf",
+   "2026-10-07.bin.gz": "f2cb0f0c163ec90706369224a41c8f7b1d6efc808f7db4d53f910f9f26b95f68",
+   "2026-10-08.bin.gz": "b47eb8c091a856517dac0c65b4a104efe49db0329df3a0acbdbd9fe06fa97ced",
+   "2026-10-09.bin.gz": "96ec0dea4e6767d0409f527ceb3c20e9f3058a54ec4eaad13fd381090cde3e2c",
+   "2026-10-10.bin.gz": "e0d49b7e46fb80870f3fff768ae3a73942677cd1078307f6345c7d95282c5a65",
+   "2026-10-11.bin.gz": "7d3c028ec303d39b9a8494a2c1053b9be1a8b87ec3ff2ab4cbdd66cd212e91f9",
+   "2026-10-12.bin.gz": "d9eb14c5401caacef5fffb3f666d6a3acf1ced82e65d5ee49a78cad6ab596d7b",
+   "2026-10-13.bin.gz": "dc59eac459028affc0de874354bbbd82718b4487facff54f199916625b76e9bf",
+   "2026-10-14.bin.gz": "c29b9727c2d02b6eeb70e19d180c74e2496dafbf4cf7e1365bdd8c0af04a12ba",
+   "2026-10-15.bin.gz": "abd9cba449fbdf3db75471d4fe1178ebe68268da5740ffb0bd29d78feee32c79",
+   "2026-10-16.bin.gz": "4b080a664f5bda274059ed8ce55b0370adc2ffc129c55d43bd95aa541a91036c",
+   "2026-10-17.bin.gz": "fb26f7d9d3a593fbfea96f0336e1cbc237b54c224cc0b082d2eb8ada74c8fcc5",
+   "2026-10-18.bin.gz": "c6b33d1ebf8b6d24e3429f923adf2eb2c45b535ac4d6b81f28281dbd72f71c1d"
+  },
+  "round_dist": "D:/denmouv/backpack\\825\\work\\eval\\s5656\\round_dist.json",
+  "round_dist_available": true,
+  "min_rating": 300.0,
+  "version_prefix": "1.1.9"
+ },
+ "definition": "桩档 ＝ **桩方参数向量**（血上限 + 白盒通道：回血/护甲/净化/出伤/上毒）。`kind`: infinite=无限血桩；round_average=每回合平均桩（血上限取真实语料 mean，缺字段者红项置 0）；special=专项桩（参数档）。板面引用 `tier` 时 `dummy_health` 必须等于档位 `health`（读数层硬校验，禁默默取舍）。",
+ "corpus_health_by_round": {
+  "1": {
+   "n": 12192,
+   "mean": 25.0,
+   "q50": 25.0,
+   "q90": 25.0,
+   "min": 25.0,
+   "max": 25.0,
+   "distinct": [
+    25.0
+   ],
+   "deterministic": true
+  },
+  "2": {
+   "n": 12192,
+   "mean": 35.0,
+   "q50": 35.0,
+   "q90": 35.0,
+   "min": 35.0,
+   "max": 35.0,
+   "distinct": [
+    35.0
+   ],
+   "deterministic": true
+  },
+  "3": {
+   "n": 12192,
+   "mean": 45.0,
+   "q50": 45.0,
+   "q90": 45.0,
+   "min": 45.0,
+   "max": 45.0,
+   "distinct": [
+    45.0
+   ],
+   "deterministic": true
+  },
+  "4": {
+   "n": 12192,
+   "mean": 55.0,
+   "q50": 55.0,
+   "q90": 55.0,
+   "min": 55.0,
+   "max": 55.0,
+   "distinct": [
+    55.0
+   ],
+   "deterministic": true
+  },
+  "5": {
+   "n": 12192,
+   "mean": 70.0,
+   "q50": 70.0,
+   "q90": 70.0,
+   "min": 70.0,
+   "max": 70.0,
+   "distinct": [
+    70.0
+   ],
+   "deterministic": true
+  },
+  "6": {
+   "n": 12018,
+   "mean": 85.0,
+   "q50": 85.0,
+   "q90": 85.0,
+   "min": 85.0,
+   "max": 85.0,
+   "distinct": [
+    85.0
+   ],
+   "deterministic": true
+  },
+  "7": {
+   "n": 11535,
+   "mean": 100.0,
+   "q50": 100.0,
+   "q90": 100.0,
+   "min": 100.0,
+   "max": 100.0,
+   "distinct": [
+    100.0
+   ],
+   "deterministic": true
+  },
+  "8": {
+   "n": 10770,
+   "mean": 115.0,
+   "q50": 115.0,
+   "q90": 115.0,
+   "min": 115.0,
+   "max": 115.0,
+   "distinct": [
+    115.0
+   ],
+   "deterministic": true
+  },
+  "9": {
+   "n": 10770,
+   "mean": 130.0,
+   "q50": 130.0,
+   "q90": 130.0,
+   "min": 130.0,
+   "max": 130.0,
+   "distinct": [
+    130.0
+   ],
+   "deterministic": true
+  },
+  "10": {
+   "n": 10319,
+   "mean": 150.0,
+   "q50": 150.0,
+   "q90": 150.0,
+   "min": 150.0,
+   "max": 150.0,
+   "distinct": [
+    150.0
+   ],
+   "deterministic": true
+  },
+  "11": {
+   "n": 9536,
+   "mean": 170.0,
+   "q50": 170.0,
+   "q90": 170.0,
+   "min": 170.0,
+   "max": 170.0,
+   "distinct": [
+    170.0
+   ],
+   "deterministic": true
+  },
+  "12": {
+   "n": 8624,
+   "mean": 190.0,
+   "q50": 190.0,
+   "q90": 190.0,
+   "min": 190.0,
+   "max": 190.0,
+   "distinct": [
+    190.0
+   ],
+   "deterministic": true
+  },
+  "13": {
+   "n": 7558,
+   "mean": 210.0,
+   "q50": 210.0,
+   "q90": 210.0,
+   "min": 210.0,
+   "max": 210.0,
+   "distinct": [
+    210.0
+   ],
+   "deterministic": true
+  },
+  "14": {
+   "n": 6580,
+   "mean": 230.0,
+   "q50": 230.0,
+   "q90": 230.0,
+   "min": 230.0,
+   "max": 230.0,
+   "distinct": [
+    230.0
+   ],
+   "deterministic": true
+  },
+  "15": {
+   "n": 5582,
+   "mean": 260.0,
+   "q50": 260.0,
+   "q90": 260.0,
+   "min": 260.0,
+   "max": 260.0,
+   "distinct": [
+    260.0
+   ],
+   "deterministic": true
+  },
+  "16": {
+   "n": 4618,
+   "mean": 290.0,
+   "q50": 290.0,
+   "q90": 290.0,
+   "min": 290.0,
+   "max": 290.0,
+   "distinct": [
+    290.0
+   ],
+   "deterministic": true
+  },
+  "17": {
+   "n": 4593,
+   "mean": 320.0,
+   "q50": 320.0,
+   "q90": 320.0,
+   "min": 320.0,
+   "max": 320.0,
+   "distinct": [
+    320.0
+   ],
+   "deterministic": true
+  },
+  "18": {
+   "n": 4193,
+   "mean": 350.0,
+   "q50": 350.0,
+   "q90": 350.0,
+   "min": 350.0,
+   "max": 350.0,
+   "distinct": [
+    350.0
+   ],
+   "deterministic": true
+  }
+ },
+ "sim_proxy": {
+  "available": true,
+  "path": "D:/denmouv/backpack\\825\\work\\eval\\s5656\\round_dist.json",
+  "note": "`both_sides_dps`＝双侧合计伤害/时长（**不能**当桩方出伤；语料/分布都没有「哪一侧打了多少」与分型频率）",
+  "per_round": {
+   "1": {
+    "duration_mean_s": 11.757344710917431,
+    "damage_mean_total": 70.5625,
+    "both_sides_dps": 6.001567678327769,
+    "n": 48
+   },
+   "2": {
+    "duration_mean_s": 13.444982187407417,
+    "damage_mean_total": 104.91666666666667,
+    "both_sides_dps": 7.803406892195939,
+    "n": 48
+   },
+   "3": {
+    "duration_mean_s": 15.424278179268994,
+    "damage_mean_total": 162.14583333333334,
+    "both_sides_dps": 10.51237739936936,
+    "n": 48
+   },
+   "4": {
+    "duration_mean_s": 14.999219245636029,
+    "damage_mean_total": 208.27083333333334,
+    "both_sides_dps": 13.885444963672294,
+    "n": 48
+   },
+   "5": {
+    "duration_mean_s": 16.054189657146747,
+    "damage_mean_total": 287.2083333333333,
+    "both_sides_dps": 17.88993025913821,
+    "n": 48
+   },
+   "6": {
+    "duration_mean_s": 16.90229920528002,
+    "damage_mean_total": 343.7083333333333,
+    "both_sides_dps": 20.335004673563233,
+    "n": 48
+   },
+   "7": {
+    "duration_mean_s": 13.969208827734475,
+    "damage_mean_total": 354.1041666666667,
+    "both_sides_dps": 25.34890637210807,
+    "n": 48
+   },
+   "8": {
+    "duration_mean_s": 14.770632066711242,
+    "damage_mean_total": 515.1458333333334,
+    "both_sides_dps": 34.87635674673151,
+    "n": 48
+   },
+   "9": {
+    "duration_mean_s": 15.276748217369489,
+    "damage_mean_total": 699.1875,
+    "both_sides_dps": 45.76808428413003,
+    "n": 48
+   },
+   "10": {
+    "duration_mean_s": 13.090417452540864,
+    "damage_mean_total": 677.0208333333334,
+    "both_sides_dps": 51.718811549583,
+    "n": 48
+   },
+   "11": {
+    "duration_mean_s": 14.008917873447123,
+    "damage_mean_total": 947.7291666666666,
+    "both_sides_dps": 67.65184686127812,
+    "n": 48
+   },
+   "12": {
+    "duration_mean_s": 14.571261015360799,
+    "damage_mean_total": 900.9791666666666,
+    "both_sides_dps": 61.83261460465695,
+    "n": 48
+   },
+   "13": {
+    "duration_mean_s": 13.715516477144808,
+    "damage_mean_total": 1097.5,
+    "both_sides_dps": 80.01886052405291,
+    "n": 48
+   },
+   "14": {
+    "duration_mean_s": 12.501726966222753,
+    "damage_mean_total": 1116.5,
+    "both_sides_dps": 89.30766149481323,
+    "n": 48
+   },
+   "15": {
+    "duration_mean_s": 12.327503692611524,
+    "damage_mean_total": 1185.6041666666667,
+    "both_sides_dps": 96.17552719755074,
+    "n": 48
+   },
+   "16": {
+    "duration_mean_s": 13.058894791630843,
+    "damage_mean_total": 1174.8541666666667,
+    "both_sides_dps": 89.96581911507586,
+    "n": 48
+   },
+   "17": {
+    "duration_mean_s": 12.828761708013706,
+    "damage_mean_total": 1289.5,
+    "both_sides_dps": 100.51632646621627,
+    "n": 48
+   },
+   "18": {
+    "duration_mean_s": 15.974539901291651,
+    "damage_mean_total": 2110.375,
+    "both_sides_dps": 132.10865621421507,
+    "n": 48
+   }
+  }
+ },
+ "tiers": {
+  "infinite": {
+   "kind": "infinite",
+   "health": 1000000000.0,
+   "note": "桩方血上限视为无限（有限大数 1e9，避免 float('inf') 污染血量比例面）⇒ 观测窗不被桩方死亡截断；窗口仍由双 cap 与疲劳终结兜住",
+   "provenance": {
+    "health": "装置定义（视为无限），非真实数据"
+   }
+  },
+  "avg_r1": {
+   "kind": "round_average",
+   "round": 1,
+   "health": 25.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[1].health＝**确定值** 25（全部 12192 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 6.00 点/s（71 点 / 11.76 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r2": {
+   "kind": "round_average",
+   "round": 2,
+   "health": 35.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[2].health＝**确定值** 35（全部 12192 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 7.80 点/s（105 点 / 13.44 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r3": {
+   "kind": "round_average",
+   "round": 3,
+   "health": 45.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[3].health＝**确定值** 45（全部 12192 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 10.51 点/s（162 点 / 15.42 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r4": {
+   "kind": "round_average",
+   "round": 4,
+   "health": 55.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[4].health＝**确定值** 55（全部 12192 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 13.89 点/s（208 点 / 15.00 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r5": {
+   "kind": "round_average",
+   "round": 5,
+   "health": 70.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[5].health＝**确定值** 70（全部 12192 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 17.89 点/s（287 点 / 16.05 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r6": {
+   "kind": "round_average",
+   "round": 6,
+   "health": 85.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[6].health＝**确定值** 85（全部 12018 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 20.34 点/s（344 点 / 16.90 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r7": {
+   "kind": "round_average",
+   "round": 7,
+   "health": 100.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[7].health＝**确定值** 100（全部 11535 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 25.35 点/s（354 点 / 13.97 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r8": {
+   "kind": "round_average",
+   "round": 8,
+   "health": 115.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[8].health＝**确定值** 115（全部 10770 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 34.88 点/s（515 点 / 14.77 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r9": {
+   "kind": "round_average",
+   "round": 9,
+   "health": 130.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[9].health＝**确定值** 130（全部 10770 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 45.77 点/s（699 点 / 15.28 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r10": {
+   "kind": "round_average",
+   "round": 10,
+   "health": 150.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[10].health＝**确定值** 150（全部 10319 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 51.72 点/s（677 点 / 13.09 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r11": {
+   "kind": "round_average",
+   "round": 11,
+   "health": 170.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[11].health＝**确定值** 170（全部 9536 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 67.65 点/s（948 点 / 14.01 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r12": {
+   "kind": "round_average",
+   "round": 12,
+   "health": 190.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[12].health＝**确定值** 190（全部 8624 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 61.83 点/s（901 点 / 14.57 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r13": {
+   "kind": "round_average",
+   "round": 13,
+   "health": 210.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[13].health＝**确定值** 210（全部 7558 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 80.02 点/s（1098 点 / 13.72 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r14": {
+   "kind": "round_average",
+   "round": 14,
+   "health": 230.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[14].health＝**确定值** 230（全部 6580 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 89.31 点/s（1116 点 / 12.50 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r15": {
+   "kind": "round_average",
+   "round": 15,
+   "health": 260.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[15].health＝**确定值** 260（全部 5582 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 96.18 点/s（1186 点 / 12.33 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r16": {
+   "kind": "round_average",
+   "round": 16,
+   "health": 290.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[16].health＝**确定值** 290（全部 4618 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 89.97 点/s（1175 点 / 13.06 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r17": {
+   "kind": "round_average",
+   "round": 17,
+   "health": 320.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[17].health＝**确定值** 320（全部 4593 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 100.52 点/s（1290 点 / 12.83 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "avg_r18": {
+   "kind": "round_average",
+   "round": 18,
+   "health": 350.0,
+   "note": "该回合真实血量上限（语料确定性值）；回血/护甲/出伤/净化缺真实字段 ⇒ 全部置 0（空桩），红项见 `red`",
+   "provenance": {
+    "health": "真实语料 rounds[18].health＝**确定值** 350（全部 4193 行同值、7 个职业全同 ⇒ std=0，「平均」= 该确定值）；池口径 rating≥300.0、entry_version 1.1.9*",
+    "both_sides_dps_reference": "sim 分布参照（S5.656 round_dist.json, n=48）：双侧合计 132.11 点/s（2110 点 / 15.97 s）——**不进参数向量**，只作量级参照"
+   },
+   "red": {
+    "regen_stacks": "语料无「回血」字段（坑 S5656-1 复核：语料行只有 rating/class/results/rounds[health,stamina,items]）⇒ 置 0（空桩），不编造真实平均",
+    "block_stacks": "语料无护甲字段 ⇒ 置 0",
+    "damage_per_s": "语料无「各类伤害的大小与频率」字段；sim 分布 round_dist.json 只有双侧合计 DPS ⇒ 置 0（空桩）",
+    "cleanse_per_s": "语料无净化速率字段（净化由物品决定）⇒ 置 0",
+    "dose_per_s": "平均桩不注入上毒激励（激励属被测方）⇒ 置 0"
+   }
+  },
+  "cleanse_lo": {
+   "kind": "special",
+   "health": 190.0,
+   "provenance": {
+    "health": "基座＝r12 平均血量 190.0（真实语料 mean，n=8624）"
+   },
+   "note": "低净化档（0.5 层/s，1s 网格）",
+   "cleanse_per_s": 0.5,
+   "cleanse_period_s": 1.0,
+   "red": {
+    "数值来源": "专项桩是参数档（装置自由度），不是「真实平均」；引用时必须带档位名与参数向量"
+   }
+  },
+  "cleanse_mid": {
+   "kind": "special",
+   "health": 190.0,
+   "provenance": {
+    "health": "基座＝r12 平均血量 190.0（真实语料 mean，n=8624）"
+   },
+   "note": "中净化档（1 层/s）",
+   "cleanse_per_s": 1.0,
+   "cleanse_period_s": 1.0,
+   "red": {
+    "数值来源": "专项桩是参数档（装置自由度），不是「真实平均」；引用时必须带档位名与参数向量"
+   }
+  },
+  "cleanse_hi": {
+   "kind": "special",
+   "health": 190.0,
+   "provenance": {
+    "health": "基座＝r12 平均血量 190.0（真实语料 mean，n=8624）"
+   },
+   "note": "**高净化速率档**（4 层/s）：回答「上毒速率 × 净化速率 × 窗口」所必需的高端；与 vanilla 最强净化量级同数量级",
+   "cleanse_per_s": 4.0,
+   "cleanse_period_s": 1.0,
+   "red": {
+    "数值来源": "专项桩是参数档（装置自由度），不是「真实平均」；引用时必须带档位名与参数向量"
+   }
+  },
+  "regen_hi": {
+   "kind": "special",
+   "health": 190.0,
+   "provenance": {
+    "health": "基座＝r12 平均血量 190.0（真实语料 mean，n=8624）"
+   },
+   "note": "高回血档：Regeneration 层 6（vanilla env 102 时钟：每 2s 结算一次 6 点；不上白盒速率，走 vanilla 机制）",
+   "regen_stacks": 6,
+   "red": {
+    "数值来源": "专项桩是参数档（装置自由度），不是「真实平均」；引用时必须带档位名与参数向量"
+   }
+  },
+  "armor_hi": {
+   "kind": "special",
+   "health": 190.0,
+   "provenance": {
+    "health": "基座＝r12 平均血量 190.0（真实语料 mean，n=8624）"
+   },
+   "note": "高护甲档：Block 20 层 + 每秒补 2 层（Block 是吸收层不是减伤率；数值＝装置自由度，非真实平均）",
+   "block_stacks": 20,
+   "block_per_s": 2.0,
+   "red": {
+    "数值来源": "专项桩是参数档（装置自由度），不是「真实平均」；引用时必须带档位名与参数向量"
+   }
+  },
+  "strike_hi": {
+   "kind": "special",
+   "health": 190.0,
+   "provenance": {
+    "health": "基座＝r12 平均血量 190.0（真实语料 mean，n=8624）"
+   },
+   "note": "高对抗档：桩方出伤 6 点/s（Melee chip）——只用于「被打」侧压测，不用于毒层联测；数值＝装置自由度",
+   "damage_per_s": 6.0,
+   "damage_type": "Melee",
+   "red": {
+    "数值来源": "专项桩是参数档（装置自由度），不是「真实平均」；引用时必须带档位名与参数向量"
+   }
+  }
+ }
+}

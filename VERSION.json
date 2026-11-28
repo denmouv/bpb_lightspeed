@@ -1,0 +1,682 @@
+{
+  "schema": "bpb.public.tree.v1",
+  "sim_version": "1.995",
+  "exported_at": "2026-11-29T02:49:42+08:00",
+  "counts": {
+    "total": 167,
+    "sim_modules": 120,
+    "layout_modules": 21,
+    "data_files": 6
+  },
+  "manifest_sha256": "6cd8d78b3d07c5a8245af540a065676ae40802235d8c686d1bd0610f332f0b5b",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "15cfca54bbdb15f4f69f197834e849ed664cbb7155d27bdd3725d959efa13127"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "1adb45b98c4299f60ff5aefd991875ffb252f8e24e057f0f1fb3c71d5d441778"
+    },
+    {
+      "path": "NOTICE.md",
+      "sha256": "144b98eace3f2bd3116aa7f9b684ca44e8487e241cc206eebefca5c5426a3959"
+    },
+    {
+      "path": "README.md",
+      "sha256": "ca046552493da9562da318dd086a029b669bc20199df637b9ee3b21295b337fa"
+    },
+    {
+      "path": "code/python/layout/_deprecated.py",
+      "sha256": "4d2ceaf9a5485c0438a43ee3e70286599ad8743ad98b3ecd23a31aec5c1479d4"
+    },
+    {
+      "path": "code/python/layout/class_table.py",
+      "sha256": "023cb517a6965c435c776ea99f9606f83c767abcb9d6a2407d02312e1b128563"
+    },
+    {
+      "path": "code/python/layout/gem_anchor.py",
+      "sha256": "40c1b614b6c0fa2bd8dccec77cf60e23912c77004e87180697fce77dcd6b6e8e"
+    },
+    {
+      "path": "code/python/layout/gen_v1.py",
+      "sha256": "97b994b93c4e82491d3a87d5c3a219dc9e23397657090275ffdad836bbd86522"
+    },
+    {
+      "path": "code/python/layout/instance_model.py",
+      "sha256": "536b5ec05d773ea96f473d07998cc1e05e488ffb9ed949aa95f1724d1efbaf52"
+    },
+    {
+      "path": "code/python/layout/instance_resolve.py",
+      "sha256": "ff47c754cb32308fc17dff3ca1b4c47afd2f3fde2f6f1f86b94ad7275e575a6c"
+    },
+    {
+      "path": "code/python/layout/item_catalog.py",
+      "sha256": "a2f779108804d6f4db934c7e97f86ae67242e9cc3b1249f4138fc3e4ec1f7a10"
+    },
+    {
+      "path": "code/python/layout/item_data_csv.py",
+      "sha256": "e7ff5565d4d7d53bd756c5dcbf456bc33f5957275933f101c60732fe568786ba"
+    },
+    {
+      "path": "code/python/layout/item_master.py",
+      "sha256": "620f8daa412d015ed8704986fde6fa32d0642f23d1268e3bac3198888219717e"
+    },
+    {
+      "path": "code/python/layout/l2_graph.py",
+      "sha256": "d2a2490e91e9b0e036d17f98ed2f61dbc5683d483ab3c3f1422d98daa6b26464"
+    },
+    {
+      "path": "code/python/layout/predicates.py",
+      "sha256": "013ee3653dd353e3a63432e385b06f474ef8063e34cb44320277d262ded5085c"
+    },
+    {
+      "path": "code/python/layout/rel_charge_recv.py",
+      "sha256": "f17bcd1e1803447f7389f1b06d7fdeae1955b807b8c912938e2cf10ca6771e6d"
+    },
+    {
+      "path": "code/python/layout/rel_embed.py",
+      "sha256": "bbc09035012ade86ce44fca4a3aa9d6d0925d844da4e386c3822dfaacb236603"
+    },
+    {
+      "path": "code/python/layout/rel_global.py",
+      "sha256": "cd11b4092d5f340d1e380776bb56dc1caa89ea7d283e4bb86a8c9db9dc99dcfd"
+    },
+    {
+      "path": "code/python/layout/rel_inside.py",
+      "sha256": "554d1254c21e77de3a981b4b7258525c306af9fc4c4be7a58743249f3aab9767"
+    },
+    {
+      "path": "code/python/layout/rel_star.py",
+      "sha256": "e8be5d64ba9aa32900660bc7ea8b53aad33df1d9c561f2866e7e69baa0f6325d"
+    },
+    {
+      "path": "code/python/layout/row_geom.py",
+      "sha256": "1d85f8991d102c06bac2e72553dcdf273e834bf2b9cee65bc6b5b30d579e667f"
+    },
+    {
+      "path": "code/python/layout/score_v1.py",
+      "sha256": "8b66075291ad9dd764dc2ebce7f1b70bc5f3fb720fd8e82978c3b08bcf9b8363"
+    },
+    {
+      "path": "code/python/layout/socket_cells.py",
+      "sha256": "686ff81e320b6c1837692507a764078db25e439cd00f0c692db721336009cd5b"
+    },
+    {
+      "path": "code/python/layout/star_truth.py",
+      "sha256": "687891bd7778e739d6d7c8dd6b95f846ea1acdb115487ac5453d5ea1731fd531"
+    },
+    {
+      "path": "code/python/layout/star_truth_table.py",
+      "sha256": "75f417bf18af27df99fc0aa95237bab7cbe3ff3c079946bff4ac875af89b1082"
+    },
+    {
+      "path": "code/python/sim/__init__.py",
+      "sha256": "b1bef33ea78f6432f9caaa93ed42caf133d36e589b627fcc0e92aee7efebecac"
+    },
+    {
+      "path": "code/python/sim/ablation.py",
+      "sha256": "a7fa0b067e1a81333732104d7d45b1ea0bff463fb90ad19064f71bd9655cad76"
+    },
+    {
+      "path": "code/python/sim/action_face.py",
+      "sha256": "99026f92aad8cb3fa136901332eaff225db14312ec05e6f3e3c1cee2635853fe"
+    },
+    {
+      "path": "code/python/sim/action_rw.py",
+      "sha256": "38dd5111afab4ef6b27a347dcc5ba6f99e7a1d65522ac6520ed216b378129593"
+    },
+    {
+      "path": "code/python/sim/advance.py",
+      "sha256": "1def8f4b35c817e2f539da4ea0d2302e849b63ee3fc279285fff0a0236b15b70"
+    },
+    {
+      "path": "code/python/sim/analytic_view.py",
+      "sha256": "e254081e91cb9ec29f5e8ca6d9992485c7c577d26f2321b3fafdede65b9f5274"
+    },
+    {
+      "path": "code/python/sim/audit_can_affect.py",
+      "sha256": "4df7fb84c6d3708eb6b27d34b73902094a5a82e690d15a23c0a2d64aea25ba33"
+    },
+    {
+      "path": "code/python/sim/audit_library.py",
+      "sha256": "13b9431cbef5562751c05f262d0bd3f6a70bfbd30306b25c10ba49030abb65f3"
+    },
+    {
+      "path": "code/python/sim/balanced.py",
+      "sha256": "8cc90004a7b5983e2f9d9e3892ee279b96fc2be3f0ad8b71d6790647b39060ce"
+    },
+    {
+      "path": "code/python/sim/battle_metrics.py",
+      "sha256": "663645b54f0736b647f9f0d0577146f88078b04626a8086d603c48e92335df74"
+    },
+    {
+      "path": "code/python/sim/bench_episodes.py",
+      "sha256": "27b1b300a009a9aecd56d346bb69d363502193a59fdfcb55e0dd79e408817d93"
+    },
+    {
+      "path": "code/python/sim/board_parse.py",
+      "sha256": "96f57dc2209cb3cdd044d4156abcf4abe046453413fe80fc3b05758bc5bb05a0"
+    },
+    {
+      "path": "code/python/sim/board_state.py",
+      "sha256": "fbb66803ff1accf333a48ccf10ac231d8fb5e837c5edbcdbaaa5cb54956ac7a3"
+    },
+    {
+      "path": "code/python/sim/buff.py",
+      "sha256": "df049a2c29506e406521cda482f8f5268a06b4581ed59c3f4715eda96b31ad66"
+    },
+    {
+      "path": "code/python/sim/cache_l1.py",
+      "sha256": "186e21d237ff9b9c579969f54513cc8bfa8cfb9b87b35dc20947b264e604919d"
+    },
+    {
+      "path": "code/python/sim/catalog.py",
+      "sha256": "77a4e1167c47e26193c7d06ee536d83f62c69ab4e86fbe738f8f5a520e50d05e"
+    },
+    {
+      "path": "code/python/sim/chance.py",
+      "sha256": "dca44fe665226ce0a838cf449229e6a788c86588f531d3dbfffbe33804806b5b"
+    },
+    {
+      "path": "code/python/sim/character.py",
+      "sha256": "1f7a47d7855baffd9d9ebe5e7759d112ab88c0ada9c1f490fb4f0295ed15342d"
+    },
+    {
+      "path": "code/python/sim/classes_data.py",
+      "sha256": "c1924a34c92891b8bd52ea383c58f93d6383370ef328c9aa2c03641bbcf8708d"
+    },
+    {
+      "path": "code/python/sim/combat.py",
+      "sha256": "69c2fb25b0ddf0fe9ab89547dde30cd5edb2865ee05da00fda07e7957239136f"
+    },
+    {
+      "path": "code/python/sim/combat_log.py",
+      "sha256": "83f6cf3cb922d5aabc2da813d2010e045b987ea28e0056ca1056f37689caa3f0"
+    },
+    {
+      "path": "code/python/sim/combat_prepare.py",
+      "sha256": "e5f3b309d4b8885f6ee1f551bcf23da142859cc82aec52ef7f210bc7a6577fcd"
+    },
+    {
+      "path": "code/python/sim/combat_split.py",
+      "sha256": "cf9044b473773aa1550e70a54cf53104f274de29682370fed031edf8be8dd23e"
+    },
+    {
+      "path": "code/python/sim/combat_stat_logger.py",
+      "sha256": "5418a6724fb4e96eefb424e25e58d0f079af6bff685abf02b93daf1707ca8cde"
+    },
+    {
+      "path": "code/python/sim/combat_stats.py",
+      "sha256": "dbcaac3b10e06732aad77323cbd60b4dd1af28fae84cdd08cd909229e8ef1996"
+    },
+    {
+      "path": "code/python/sim/combat_timer.py",
+      "sha256": "3bc9281f89c18fc74d9097f1235bf5fd06a1a1561d41813dc99ba7f882a0022d"
+    },
+    {
+      "path": "code/python/sim/complete_graph.py",
+      "sha256": "67f976a50533a6e49fbc6d49189b257ffdca56d96e17ba9fbfb4fc2d9d54e865"
+    },
+    {
+      "path": "code/python/sim/context.py",
+      "sha256": "a70bca6ef99851a4bac3ae048814188260d28ce6160213ce4ed362d35b05d305"
+    },
+    {
+      "path": "code/python/sim/coop_dict.py",
+      "sha256": "dfc79d417e6a71ac8cc05b62ad9148b693b10063be49fc7213c7c164f0655746"
+    },
+    {
+      "path": "code/python/sim/crafting.py",
+      "sha256": "d5e806b59c315eb9e6c26b0a743a06853e3142d66c97cdd91a39b7028db932dd"
+    },
+    {
+      "path": "code/python/sim/damage.py",
+      "sha256": "e2a0a5221bb560d0e031018d0cc69c863c7f025737974cc1849ed4974b112fb0"
+    },
+    {
+      "path": "code/python/sim/data/dummy_tiers.json",
+      "sha256": "fbd7022d6ce54f7d1e298bbea042d92b4784de817e883d1070fd8e0755a6f973"
+    },
+    {
+      "path": "code/python/sim/data/fightlib/itemsets.jsonl",
+      "sha256": "a231b4e7a33375e8710bc91b788cec97640e3e6f866701fad9fb21ff5824e723"
+    },
+    {
+      "path": "code/python/sim/data/fightlib/lineups.jsonl",
+      "sha256": "cd0846c57b48fb63a6fe34968a2dbffe781473a58860a2409053c73e698d7e83"
+    },
+    {
+      "path": "code/python/sim/data/gold_mechanics.json",
+      "sha256": "ee60612503a359ca166a024eece6caa8adee8b11a183d378a3f31763bf7e69f5"
+    },
+    {
+      "path": "code/python/sim/data/round_caps.json",
+      "sha256": "78ea57e0ceb77bfa103e91a2920d8adc05fcfca7f7f1bc92bf66a93fe8b41f47"
+    },
+    {
+      "path": "code/python/sim/delivery.py",
+      "sha256": "23b8e44be8bdaa892e0cfa1d3c02617f5be30943fcc0eec48122522311b2fe26"
+    },
+    {
+      "path": "code/python/sim/des.py",
+      "sha256": "c9faea09ef233c350572733d41c29484ee09498894adfdf412d8b1f48f8e14bb"
+    },
+    {
+      "path": "code/python/sim/duel_batch.py",
+      "sha256": "0c68411a7a92823dc33817a54c53cdcfa6a95dc92e1dbc9dffc6522f9ac8d7da"
+    },
+    {
+      "path": "code/python/sim/duel_stats.py",
+      "sha256": "3e6bac360db830a77560b2715a5db746657133396b3780fdcdba4aef85169b9a"
+    },
+    {
+      "path": "code/python/sim/duel_table.py",
+      "sha256": "7e8a457f209d01dfdaecd73aeaadadc93f3589aaf5fb9945d514d6434fd1c0f1"
+    },
+    {
+      "path": "code/python/sim/effect_switch.py",
+      "sha256": "70dc5f6a8c25c168cd7be416f47856e80e65474a456b16c4417a1a6f4b99402f"
+    },
+    {
+      "path": "code/python/sim/event_recon.py",
+      "sha256": "f632bde01ef319f5024ef6479dc44f80bf763edaf7718fe83a0d194dcba1acb3"
+    },
+    {
+      "path": "code/python/sim/eventbus.py",
+      "sha256": "b46a178dfaaa8449e49de77d5a92d4e894cb6486ad09dddd5291576d5187eea3"
+    },
+    {
+      "path": "code/python/sim/events.py",
+      "sha256": "1f04af531988c3f99576cf92fda4a8a830deabc657c0fb174e7edf54e52ad67a"
+    },
+    {
+      "path": "code/python/sim/face_delta.py",
+      "sha256": "eba55e047363f4086b9d84d9333ccb4fd37e6a779ad89a7799e8b099e9093196"
+    },
+    {
+      "path": "code/python/sim/families.py",
+      "sha256": "0ab44ec8dea42307225ca8247d0ef857969d1f940f44af8c357c57748df5dc3d"
+    },
+    {
+      "path": "code/python/sim/fight_readout.py",
+      "sha256": "153a880039f79288b2ce9b72c70552015a3598595cb7f9aff365904e10554041"
+    },
+    {
+      "path": "code/python/sim/g_r_model.py",
+      "sha256": "f484dd207e67ad97ef9cab641d872d0f20bdc7cab9352b1c88492c787dba881e"
+    },
+    {
+      "path": "code/python/sim/gdmath.py",
+      "sha256": "d36769d3bdf8fa3d01c3010ae1631870aebe7f2152e2b3587b62de3b67a0c4d8"
+    },
+    {
+      "path": "code/python/sim/generate.py",
+      "sha256": "1e369a0dd4bc2c8184b280205df8561b5b6cef6e7e25784ec64c50abad4e6d65"
+    },
+    {
+      "path": "code/python/sim/generate_buy.py",
+      "sha256": "ddffb2e6782fd96a1a9228b3ae9bc947a263d4bb9958979e7bc12c191ef082bc"
+    },
+    {
+      "path": "code/python/sim/generate_context.py",
+      "sha256": "fadd37494a7f277a525d1e76b1d6538760285237d12d61709a1a34d9ed7ce1ff"
+    },
+    {
+      "path": "code/python/sim/generate_craft.py",
+      "sha256": "2e9b00bab3d898e0792dbd10d455761b230cb2a63a238abf6d311397de876c20"
+    },
+    {
+      "path": "code/python/sim/generate_pool.py",
+      "sha256": "b331f2a83da84ab0b370c077478e7f2633e256f47d61ff139b760294d6d5eafb"
+    },
+    {
+      "path": "code/python/sim/generate_sites.py",
+      "sha256": "df6bea07afa4b473d967df4d9e94a6ba13a99d1ba780c0bebd5d11c4e9c2b9d4"
+    },
+    {
+      "path": "code/python/sim/generate_trade.py",
+      "sha256": "a0ffe896303a9f91849ce2f288fda68b8526d12bfaa516bae38470f887b9aee7"
+    },
+    {
+      "path": "code/python/sim/inventory_hooks.py",
+      "sha256": "b93f22a33690a50c090abce4f356cfd3d8639bfc3dce23241fec7080dcd8e17a"
+    },
+    {
+      "path": "code/python/sim/item.py",
+      "sha256": "b4d65d9635e6c6e89528e41e14973325fbec468248dfcc170b2d28991499c7e5"
+    },
+    {
+      "path": "code/python/sim/item_actions.py",
+      "sha256": "a6a5b0bd6778f41de4be1aeecc780f586ca06b8053a9ca43d46f640e00d6178a"
+    },
+    {
+      "path": "code/python/sim/joint_face.py",
+      "sha256": "5f6a102a845f284cde55ad719ae54c01fec7c4fbe31b72861486fef0506d568f"
+    },
+    {
+      "path": "code/python/sim/l3_selfplay.py",
+      "sha256": "177e5a1c2c917bb3b45e6293938170d924586115edf8a70807f18740189b6c56"
+    },
+    {
+      "path": "code/python/sim/layout_ir.py",
+      "sha256": "85007e298ed1e575aaa68b0a39d75bf58fb7b0135ed4707f9fb82705f638cdd2"
+    },
+    {
+      "path": "code/python/sim/league.py",
+      "sha256": "3c58439f0c7e4501dce850cd6453d94e657e907d1ad882cc1ab7d8e898474bd7"
+    },
+    {
+      "path": "code/python/sim/lineup_std.py",
+      "sha256": "a7a51c23fcece66e537b39e9fba6ef47444a639de4acb4983f512d43e0b6c033"
+    },
+    {
+      "path": "code/python/sim/m5_dryrun.py",
+      "sha256": "146e64a1ffc4a5e2aa0aeca249549589db95e7dd84443bd662bc4b10c23382ef"
+    },
+    {
+      "path": "code/python/sim/m5_game_run.py",
+      "sha256": "86b3bc1782ab9e9c25be1c025d0d654baa1aea5c1c39b3b3b48f3764c15f30b1"
+    },
+    {
+      "path": "code/python/sim/m5_pick_pairs.py",
+      "sha256": "4d7c664f2400bbc0076ab487278932ee813be8b7aa5e6a5d33737dc74ea4b720"
+    },
+    {
+      "path": "code/python/sim/m5_real_table.py",
+      "sha256": "4071223b152c76021fb59340d4cfe1d903a308bacbafbb9cc33e6fc18040687d"
+    },
+    {
+      "path": "code/python/sim/matchmaking.py",
+      "sha256": "510022d82d38e14c70e2b101c552dce9843758586ebd83e503aef23cdf97ca67"
+    },
+    {
+      "path": "code/python/sim/mutable_state.py",
+      "sha256": "a60c43e66bb4f6dc621974434a729c4545431f04ea23d9af7ff25fe92c8551b5"
+    },
+    {
+      "path": "code/python/sim/obs.py",
+      "sha256": "4ae6ccb3a9e401afca322513bdb3bc799dd00cfcaf2148eebfa0da4c861fcc2f"
+    },
+    {
+      "path": "code/python/sim/obs_board.py",
+      "sha256": "09554b6375d7b32fb3df7ecd63015e4292f38ed8c399934af8b8b864a7605727"
+    },
+    {
+      "path": "code/python/sim/obs_encode.py",
+      "sha256": "5cafc4e33f7c6c8b4bb7e42a12084b8d637a967361fb0d131bb30b7c2c779ece"
+    },
+    {
+      "path": "code/python/sim/obs_encode_craft.py",
+      "sha256": "669650723748555233a230ad62e78cae958ef64ab74935038971d98a72b98011"
+    },
+    {
+      "path": "code/python/sim/obs_encode_feats.py",
+      "sha256": "6ee41da3217864e5e8327877d807095b61539582b979f34ff047a42d31dcab4e"
+    },
+    {
+      "path": "code/python/sim/obs_encode_geom.py",
+      "sha256": "a1e8181e4ff981dfffe4162adb5a907d028c1042dbe3470f70d6525fb3bea5df"
+    },
+    {
+      "path": "code/python/sim/obs_encode_incremental.py",
+      "sha256": "a814a17d558b87ded539552afb4512da94df579413eafee037f6134dd698f615"
+    },
+    {
+      "path": "code/python/sim/obs_encode_l2.py",
+      "sha256": "c72722c6355f129321d9480fa924887c26e2a3bc79be43f993b79901d7238c74"
+    },
+    {
+      "path": "code/python/sim/obs_encode_patch.py",
+      "sha256": "0c1b101fb30590548644f10406763e5f084e24e6eb415b428bb3e22d724fde8c"
+    },
+    {
+      "path": "code/python/sim/obs_encode_patch_face.py",
+      "sha256": "2f0f97fd59f1ba739ab435dec8eb2f78570d2cc6a37e3c5e2f768696f02fece2"
+    },
+    {
+      "path": "code/python/sim/obs_encode_points.py",
+      "sha256": "1da3d8609cfdc121eac33095fecd2679826cb224fb296cf391ebce8e00b53a20"
+    },
+    {
+      "path": "code/python/sim/obs_encode_rows.py",
+      "sha256": "8cdc03b39742d0565dd3d18e087d14d7802b56675eeb98c35587759a90e2701c"
+    },
+    {
+      "path": "code/python/sim/obs_encode_schema.py",
+      "sha256": "2a51d7f6041d208eb795b4f6afd38d5fd64769c139719629e9e622850a614f15"
+    },
+    {
+      "path": "code/python/sim/obs_encode_tokens.py",
+      "sha256": "b2bbca1512646e49007ddcc99f12ec6443483a57538242d32fbcf7346c28962d"
+    },
+    {
+      "path": "code/python/sim/obs_encode_trade.py",
+      "sha256": "b97bc40c0fa21e28a2a55fda3c3918ddbd43310d754b29cad7f82f88deb62618"
+    },
+    {
+      "path": "code/python/sim/obs_global.py",
+      "sha256": "252c82dd69de71113d53a0a9c13a9b02083d7e5c88870b61f2932c5c26b2255f"
+    },
+    {
+      "path": "code/python/sim/obs_layout.py",
+      "sha256": "4fecc98ff09ab279ff43ccc0fa2141d2a7c0651abb37eeb4cc4b2d9b98e76ca6"
+    },
+    {
+      "path": "code/python/sim/obs_opponent.py",
+      "sha256": "35e9e722be8b83699dbef8f352482a238721f7f4864b4f7e56f43e160c1b690d"
+    },
+    {
+      "path": "code/python/sim/obs_tensor.py",
+      "sha256": "718849c4c02805b93191a6cdc5fb37ed9bc4bfd14335b214416853c709443f6e"
+    },
+    {
+      "path": "code/python/sim/obs_tensor_bitmap.py",
+      "sha256": "03f2daa5d3fa9b68fec9ad32f97ae85a8f16c709a674fe6c93eb37e3bd2cf0ee"
+    },
+    {
+      "path": "code/python/sim/player_state.py",
+      "sha256": "2aad8df9c1a2a712449203e352da8c3225a1656ae4210976c6e671758fa1d694"
+    },
+    {
+      "path": "code/python/sim/pool_recon.py",
+      "sha256": "dd21b51f727583dbe17182e664f864330cbafccc829f5d86a9fdd56ffc7f5d05"
+    },
+    {
+      "path": "code/python/sim/prices.py",
+      "sha256": "2b9494070bc7f2afd1634761abbe26dec0d77b5c775ac203080bbeadafdf87af"
+    },
+    {
+      "path": "code/python/sim/real_pool.py",
+      "sha256": "ada2d46f4ca5973244d974c0cbbe05bd16d83861aabe8b8db4b74b871b95a5da"
+    },
+    {
+      "path": "code/python/sim/reconcile.py",
+      "sha256": "3c74eb2c8f1fee1e46cee98d40a4d7a6b1923d30fa677196bbb98eac0fb5eaf0"
+    },
+    {
+      "path": "code/python/sim/rel_channels.py",
+      "sha256": "1b320fe8bce8d2276a5662380ab2973b464c5f52e2879a4fc4c62d3a5f2ff769"
+    },
+    {
+      "path": "code/python/sim/replay_viz.py",
+      "sha256": "8f79e1d30a40c1b352449a95b3c51161faf7838b19a33b7f96002c0029bde907"
+    },
+    {
+      "path": "code/python/sim/rng.py",
+      "sha256": "e3da50e7d104b0afca3d7fd48ca6eecd7d5d2ef52b1be5acf1e2e0742008b9e6"
+    },
+    {
+      "path": "code/python/sim/room_league.py",
+      "sha256": "af265b788d0931871164a30304f6d5bb9cbaa1e42db3422d8ad685e781c41612"
+    },
+    {
+      "path": "code/python/sim/roster_value.py",
+      "sha256": "f9939c20e039a1ebd5dc25f062758f7d9b0200fc1c74f9ae175f9cb932ddac1c"
+    },
+    {
+      "path": "code/python/sim/run_codec.py",
+      "sha256": "42ed0de92255a2df86c3d2cfbca381ec822680ca1a6837b74b0904a34887642a"
+    },
+    {
+      "path": "code/python/sim/run_config.py",
+      "sha256": "a037b8cc13b6a04068b0ecc25e014df1e6d04cdab8634a43d9a4079bb5ca525a"
+    },
+    {
+      "path": "code/python/sim/run_engine.py",
+      "sha256": "be044d8c2af1a0919fc9275b96bca58e93d4c57f12c9a46eaa4b0c0c6b5cea00"
+    },
+    {
+      "path": "code/python/sim/run_face.py",
+      "sha256": "086584d0efd0454ceb73a29847de34c6c9e3b6814b69965a3813fc14f4702044"
+    },
+    {
+      "path": "code/python/sim/run_host.py",
+      "sha256": "f1ed184469dc44da3c5969963bd863aa15d87e5ef2e5c62dfcb7f3d73ae04fed"
+    },
+    {
+      "path": "code/python/sim/run_loadout.py",
+      "sha256": "10c2065cb52118e23ce24bf33b5bc2a5ea095e70e6580a5edea6685e61b37a21"
+    },
+    {
+      "path": "code/python/sim/run_round.py",
+      "sha256": "ab227b78bbcd115fd40772b5b76f623c82b20ace2ccbdec80ec6939559f4a828"
+    },
+    {
+      "path": "code/python/sim/run_rules.py",
+      "sha256": "cd482eb21587ef2931f47b0cd48f62487ab650660bde20a30a6ec57170d6b3d5"
+    },
+    {
+      "path": "code/python/sim/run_state_io.py",
+      "sha256": "01c3e1ef9ed59f6e8fc0ef75cdc88bb20f3d3e3e44bc9fdfc22e6d44cc712386"
+    },
+    {
+      "path": "code/python/sim/run_turn.py",
+      "sha256": "49672d0a0395fcdd6d187bc1bd475e4863fba11c5b21c1408fea1cb3424aea97"
+    },
+    {
+      "path": "code/python/sim/s5182_g1_l2.py",
+      "sha256": "517125a7740816ef5a07683fa067d2ab5e4892e7d73ef53fce2a9cc48f8b3570"
+    },
+    {
+      "path": "code/python/sim/sandbag.py",
+      "sha256": "1254b7676f9a18981f441b86bb27ef6bae456cebd647f52cc86b80f7960ce50a"
+    },
+    {
+      "path": "code/python/sim/shield_readout.py",
+      "sha256": "8ad0c9ddc6ad9814841d7c15f44ae680971612c0758544842b3873a830aa2975"
+    },
+    {
+      "path": "code/python/sim/shop.py",
+      "sha256": "b33edbc12eb85b2e05f303c2d42c47395ec2c3345ff1ff41e3b80cb38a0ab9ac"
+    },
+    {
+      "path": "code/python/sim/shop_data.py",
+      "sha256": "68e8f65547b5f780b9157560113026e0411bee2b644910c36a2f34397e817783"
+    },
+    {
+      "path": "code/python/sim/shop_dev_recon.py",
+      "sha256": "3705d30dc80e2408d4edaebc47b14d46ba0a05dcc4cf4173ee897be7b2828691"
+    },
+    {
+      "path": "code/python/sim/shop_sampler.py",
+      "sha256": "e86dc593074348909dd1a3f9651b2364f734cd5be8d20d34e79798c9ecc59e0f"
+    },
+    {
+      "path": "code/python/sim/state_face.py",
+      "sha256": "47b8a90be8626104a3fd3530866a382373809abaeb98101111a2550e0a1ada76"
+    },
+    {
+      "path": "code/python/sim/synth_capture.py",
+      "sha256": "7b62e12dc63af8be0ecffa72543f4e7c40de226efabed610efd68f799cf11ba7"
+    },
+    {
+      "path": "code/python/sim/trade.py",
+      "sha256": "3ed5a41906da95bbc57e58e372be79efc2614969f180322e0deb6f3e1573edad"
+    },
+    {
+      "path": "code/python/sim/traj_shop.py",
+      "sha256": "f4c8136a568d6811d60f3692f4d521ab0e336a4fe101052ec2e64cfcbb49a479"
+    },
+    {
+      "path": "code/python/sim/versioning.py",
+      "sha256": "92be61aa3791d36e8183ad71c63669814efddd00dfd28b73f0432fa8fb330116"
+    },
+    {
+      "path": "code/python/sim/weapon.py",
+      "sha256": "2b5ca25ba0ba266a257aa1d3d733a495e5c97766117dbacb9acf0a4cab7a5dcf"
+    },
+    {
+      "path": "code/python/sim/whole_recon.py",
+      "sha256": "79dc655020667fe589c02f40e32695fc83c338ff90ac5d674cd884f000f86a5e"
+    },
+    {
+      "path": "data/catalogs/ItemData_e.csv",
+      "sha256": "f06a0793df454f1a255a786055fe50aa45fb254460e9e60291e0fd3482350884"
+    },
+    {
+      "path": "data/catalogs/bpb_gid_mapping.json",
+      "sha256": "0b3315e63ff9852d523d98d5f8d38e5b5d3004557e81b4ad0d07da8c9e17c4fc"
+    },
+    {
+      "path": "data/catalogs/item_catalog.json",
+      "sha256": "ec710e96966dc6bc37a41272fe6ab85b05b6d7ce840e030c36f2a6a6f2f87927"
+    },
+    {
+      "path": "data/catalogs/item_master.json",
+      "sha256": "d511e23a4f7f9cb7b68709b727dbb5f2a4db56711c8a4fdef0be541c26338774"
+    },
+    {
+      "path": "data/catalogs/item_name_map.json",
+      "sha256": "9b7351abb47df12702849458edbc181bbaabebbb1e77d4a5b1bbd7c25b708520"
+    },
+    {
+      "path": "data/catalogs/star_truth_table.json",
+      "sha256": "07f5c9857607de0e45daefe509ffabe2fbe8e76d11f70e242478f9730951f92d"
+    },
+    {
+      "path": "examples/01_battle.py",
+      "sha256": "9eafde955f47c2d5390e12c507cd1099550901a04fd93419cc8241eb6a4577f8"
+    },
+    {
+      "path": "examples/02_run.py",
+      "sha256": "b753956c2dd5be3bd17ccac817c9a732e03dce1c4e989c8376740190842b9966"
+    },
+    {
+      "path": "examples/03_obs.py",
+      "sha256": "19e49ce19833aa0390e6ac96a40312844f93cf4ab8ea0f2bd984d6fc9448184d"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "6974d53e16d62ce5fe519019316a5bc136aa850d77960c164910fdccb16adb6d"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "7e09cf0c2895d9ced7ca9c660a309e8bf455fe0dcec2b7a9dbd2f8394434f125"
+    },
+    {
+      "path": "tests/test_battle.py",
+      "sha256": "e46ba7eb0a63c612a22f46e07bd062b36087b3c243767a553df9676d38847cf7"
+    },
+    {
+      "path": "tests/test_examples.py",
+      "sha256": "64e1b8a6c534cf411142740444154480317a3bdec9048c9e032171895cb19577"
+    },
+    {
+      "path": "tests/test_imports.py",
+      "sha256": "f2c80bc4b37c5aa014d7b0d0703336b7d756fddaa9ed2430bd1b7e17d8d91f24"
+    },
+    {
+      "path": "tests/test_obs.py",
+      "sha256": "02610fd192250a506e02fc33fc34225c2d3bbc138c8676b518dcdc543b93e281"
+    },
+    {
+      "path": "tests/test_run.py",
+      "sha256": "d58a6ffea425711121e8ce5443ee2ca6ce8bdb1e52371505d373eee4e6f693a0"
+    },
+    {
+      "path": "tools/check_tree.py",
+      "sha256": "fc66b59861e7f0ff0f04ad4861670a9c282ffff5f00b4dd0ca2bb578244f23ab"
+    }
+  ]
+}

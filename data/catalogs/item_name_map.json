@@ -1,0 +1,5827 @@
+{
+ "schema": "item-name-map-v2",
+ "built_at": "2026-09-16T12:34:01+00:00",
+ "built_by": "gen_item_name_map.py",
+ "sources": {
+  "csv": "data/catalogs/ItemData_e.csv（官方明文 46 列 × 519 行 id 0..518）",
+  "master": "data/catalogs/item_master.json（几何权威库；name/type 外显层）"
+ },
+ "rule": "identifier=CSV name=运行时唯一键（descriptor.getName/场景路径/items 字典/配方引用/触发词匹配均用此键）；display 名不可作键——gid→identifier 用 layout.item_data_csv.identifier_of(gid)（或 row_by_id(gid)[\"name\"]），名→行用 row_by_name(identifier)。display_name=item_master 外显名（UI/日志/人工核对专用，101 处与 identifier 不同）。type_csv=Item.Type 枚举键（运行时唯一 type 词汇：Gem/Playing Card；type_display=master 显示词 Card↔Playing Card ×8 / Gem↔Gemstone ×34 同义词，仅显示层）。by_display 仅用于把误用 display 名诊断回 identifier；aliases=其它已登记名（display 变体 + 场景 mapping 名，仅诊断）。",
+ "diff_stats": {
+  "total": 519,
+  "name_same": 418,
+  "name_diff": 101,
+  "type_same": 477,
+  "type_diff": 42,
+  "with_alias": 518,
+  "name_and_type_diff": [
+   156,
+   241,
+   245
+  ]
+ },
+ "items": {
+  "0": {
+   "identifier": "Stone",
+   "display_name": "Stone",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "stone"
+   ]
+  },
+  "1": {
+   "identifier": "Wooden Sword",
+   "display_name": "Wooden Sword",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "wooden_sword"
+   ]
+  },
+  "2": {
+   "identifier": "Pan",
+   "display_name": "Pan",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "pan"
+   ]
+  },
+  "3": {
+   "identifier": "Broom",
+   "display_name": "Broom",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "broom"
+   ]
+  },
+  "4": {
+   "identifier": "Wooden Buckler",
+   "display_name": "Wooden Buckler",
+   "type_csv": "Shield",
+   "type_display": "Shield",
+   "aliases": [
+    "wooden_buckler"
+   ]
+  },
+  "5": {
+   "identifier": "Banana",
+   "display_name": "Banana",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "banana"
+   ]
+  },
+  "6": {
+   "identifier": "Garlic",
+   "display_name": "Garlic",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "garlic"
+   ]
+  },
+  "7": {
+   "identifier": "Healing Herbs",
+   "display_name": "Healing Herbs",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "healing_herbs"
+   ]
+  },
+  "8": {
+   "identifier": "Walrus Tusk",
+   "display_name": "Walrus Tusk",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "walrus_tusk"
+   ]
+  },
+  "9": {
+   "identifier": "Piggybank",
+   "display_name": "Piggybank",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "piggybank"
+   ]
+  },
+  "10": {
+   "identifier": "Whetstone",
+   "display_name": "Whetstone",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "whetstone"
+   ]
+  },
+  "20": {
+   "identifier": "Pocket Sand",
+   "display_name": "Pocket Sand",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "pocket_sand"
+   ]
+  },
+  "191": {
+   "identifier": "Lump of Coal",
+   "display_name": "Lump of Coal",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "lump_of_coal"
+   ]
+  },
+  "275": {
+   "identifier": "Shiny Shell",
+   "display_name": "Shiny Shell",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "shiny_shell"
+   ]
+  },
+  "11": {
+   "identifier": "Leather Bag",
+   "display_name": "Leather Bag",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "leather_bag"
+   ]
+  },
+  "12": {
+   "identifier": "Hammer",
+   "display_name": "Hammer",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "hammer"
+   ]
+  },
+  "14": {
+   "identifier": "Spear",
+   "display_name": "Spear",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "spear"
+   ]
+  },
+  "15": {
+   "identifier": "Dagger",
+   "display_name": "Dagger",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "dagger"
+   ]
+  },
+  "16": {
+   "identifier": "Spiked Shield",
+   "display_name": "Spiked Shield",
+   "type_csv": "Shield",
+   "type_display": "Shield",
+   "aliases": [
+    "spiked_shield"
+   ]
+  },
+  "17": {
+   "identifier": "Leather Armor",
+   "display_name": "Leather Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "leather_armor"
+   ]
+  },
+  "18": {
+   "identifier": "Gloves of Haste",
+   "display_name": "Gloves of Haste",
+   "type_csv": "Gloves",
+   "type_display": "Gloves",
+   "aliases": [
+    "gloves_of_haste"
+   ]
+  },
+  "19": {
+   "identifier": "Health Potion",
+   "display_name": "Health Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "health_potion"
+   ]
+  },
+  "22": {
+   "identifier": "Blueberries",
+   "display_name": "Blueberries",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "blueberries"
+   ]
+  },
+  "23": {
+   "identifier": "Goobert",
+   "display_name": "Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "goobert"
+   ]
+  },
+  "13": {
+   "identifier": "Bag of Stones",
+   "display_name": "Bag of Stones",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "bag_of_stones"
+   ]
+  },
+  "25": {
+   "identifier": "Customer Card",
+   "display_name": "Customer Card",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "customer_card"
+   ]
+  },
+  "263": {
+   "identifier": "Amulet Unidentified",
+   "display_name": "Unidentified Amulet",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Unidentified Amulet",
+    "unidentified_amulet"
+   ]
+  },
+  "264": {
+   "identifier": "Amulet of Life",
+   "display_name": "Amulet of Life",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "amulet_of_life"
+   ]
+  },
+  "265": {
+   "identifier": "Amulet of Steel",
+   "display_name": "Amulet of Steel",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "amulet_of_steel"
+   ]
+  },
+  "266": {
+   "identifier": "Amulet of Feasting",
+   "display_name": "Amulet of Feasting",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "amulet_of_feasting"
+   ]
+  },
+  "267": {
+   "identifier": "Amulet of Darkness",
+   "display_name": "Amulet of Darkness",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "amulet_of_darkness"
+   ]
+  },
+  "268": {
+   "identifier": "Amulet of Agility",
+   "display_name": "Amulet of Energy",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Amulet of Energy",
+    "amulet_of_energy"
+   ]
+  },
+  "269": {
+   "identifier": "Amulet of the Wild",
+   "display_name": "Amulet of the Wild",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "amulet_of_the_wild"
+   ]
+  },
+  "270": {
+   "identifier": "Amulet of Alchemy",
+   "display_name": "Amulet of Alchemy",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "amulet_of_alchemy"
+   ]
+  },
+  "437": {
+   "identifier": "Amulet of Fortune",
+   "display_name": "Amulet of Fortune",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "amulet_of_fortune"
+   ]
+  },
+  "510": {
+   "identifier": "Amulet of Light",
+   "display_name": "Amulet of Light",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "amulet_of_light"
+   ]
+  },
+  "26": {
+   "identifier": "Fanny Pack",
+   "display_name": "Fanny Pack",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "fanny_pack"
+   ]
+  },
+  "126": {
+   "identifier": "Coins",
+   "display_name": "Bunch of Coins",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Bunch of Coins",
+    "bunch_of_coins"
+   ]
+  },
+  "183": {
+   "identifier": "Shovel",
+   "display_name": "Shovel",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "shovel"
+   ]
+  },
+  "207": {
+   "identifier": "Burning Coal",
+   "display_name": "Burning Coal",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "burning_coal"
+   ]
+  },
+  "208": {
+   "identifier": "Torch",
+   "display_name": "Torch",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "torch"
+   ]
+  },
+  "276": {
+   "identifier": "Shell Totem",
+   "display_name": "Shell Totem",
+   "type_csv": "Weapon",
+   "type_display": "Weapon",
+   "aliases": [
+    "shell_totem"
+   ]
+  },
+  "374": {
+   "identifier": "Shelly",
+   "display_name": "Shelly",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "shelly"
+   ]
+  },
+  "351": {
+   "identifier": "Shepherds Crook",
+   "display_name": "Shepherd’s Crook",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Shepherd’s Crook"
+   ]
+  },
+  "27": {
+   "identifier": "Thorn Whip",
+   "display_name": "Thorn Whip",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "thorn_whip"
+   ]
+  },
+  "28": {
+   "identifier": "Hungry Blade",
+   "display_name": "Hungry Blade",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "hungry_blade"
+   ]
+  },
+  "34": {
+   "identifier": "Leather Boots",
+   "display_name": "Leather Boots",
+   "type_csv": "Shoes",
+   "type_display": "Shoes",
+   "aliases": [
+    "leather_boots"
+   ]
+  },
+  "127": {
+   "identifier": "Leather Helm",
+   "display_name": "Cap of Resilience",
+   "type_csv": "Helmet",
+   "type_display": "Helmet",
+   "aliases": [
+    "Cap of Resilience",
+    "cap_of_resilience"
+   ]
+  },
+  "36": {
+   "identifier": "Pestilence Flask",
+   "display_name": "Pestilence Flask",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "pestilence_flask"
+   ]
+  },
+  "37": {
+   "identifier": "Stone Skin Potion",
+   "display_name": "Stone Skin Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "stone_skin_potion"
+   ]
+  },
+  "40": {
+   "identifier": "Flute",
+   "display_name": "Flute",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "flute"
+   ]
+  },
+  "41": {
+   "identifier": "Mana Orb",
+   "display_name": "Mana Orb",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "mana_orb"
+   ]
+  },
+  "160": {
+   "identifier": "Corrupted Crystal",
+   "display_name": "Corrupted Crystal",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "corrupted_crystal"
+   ]
+  },
+  "277": {
+   "identifier": "Oil Lamp",
+   "display_name": "Oil Lamp",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "oil_lamp"
+   ]
+  },
+  "280": {
+   "identifier": "Unstable Recombobulator",
+   "display_name": "Unstable Recombobulator",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "unstable_recombobulator"
+   ]
+  },
+  "353": {
+   "identifier": "Snowman",
+   "display_name": "Wonky Snowman",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Wonky Snowman",
+    "wonky_snowman"
+   ]
+  },
+  "352": {
+   "identifier": "Snowball",
+   "display_name": "Snowball",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "snowball"
+   ]
+  },
+  "42": {
+   "identifier": "Stamina Sack",
+   "display_name": "Stamina Sack",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "stamina_sack"
+   ]
+  },
+  "29": {
+   "identifier": "Hero Sword",
+   "display_name": "Hero Sword",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "hero_sword"
+   ]
+  },
+  "32": {
+   "identifier": "Magic Staff",
+   "display_name": "Magic Staff",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "magic_staff"
+   ]
+  },
+  "35": {
+   "identifier": "Strong Health Potion",
+   "display_name": "Strong Health Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "strong_health_potion"
+   ]
+  },
+  "30": {
+   "identifier": "Poison Dagger",
+   "display_name": "Poison Dagger",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "poison_dagger"
+   ]
+  },
+  "118": {
+   "identifier": "Claws of Attack",
+   "display_name": "Claws of Attack",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "claws_of_attack"
+   ]
+  },
+  "209": {
+   "identifier": "Burning Torch",
+   "display_name": "Burning Torch",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "burning_torch"
+   ]
+  },
+  "216": {
+   "identifier": "Platin Customer Card",
+   "display_name": "Platinum Customer Card",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Platinum Customer Card",
+    "platinum_customer_card"
+   ]
+  },
+  "172": {
+   "identifier": "Mana Potion",
+   "display_name": "Mana Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "mana_potion"
+   ]
+  },
+  "391": {
+   "identifier": "Sandbag",
+   "display_name": "Sir Sand",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Sir Sand",
+    "sir_sand"
+   ]
+  },
+  "278": {
+   "identifier": "Box of Prosperity",
+   "display_name": "Box of Prosperity",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "box_of_prosperity"
+   ]
+  },
+  "372": {
+   "identifier": "Holdall",
+   "display_name": "Holdall",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "holdall"
+   ]
+  },
+  "43": {
+   "identifier": "Rib Saw Blade",
+   "display_name": "Ripsaw Blade",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "Ripsaw Blade",
+    "ripsaw_blade"
+   ]
+  },
+  "58": {
+   "identifier": "Holy Armor",
+   "display_name": "Holy Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "holy_armor"
+   ]
+  },
+  "51": {
+   "identifier": "Shield of Valor",
+   "display_name": "Shield of Valor",
+   "type_csv": "Shield",
+   "type_display": "Shield",
+   "aliases": [
+    "shield_of_valor"
+   ]
+  },
+  "59": {
+   "identifier": "Heroic Potion",
+   "display_name": "Heroic Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "heroic_potion"
+   ]
+  },
+  "60": {
+   "identifier": "Pineapple",
+   "display_name": "Pineapple",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "pineapple"
+   ]
+  },
+  "48": {
+   "identifier": "Blood Amulet",
+   "display_name": "Blood Amulet",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "blood_amulet"
+   ]
+  },
+  "62": {
+   "identifier": "Ruby Egg",
+   "display_name": "Ruby Egg",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "ruby_egg"
+   ]
+  },
+  "81": {
+   "identifier": "Jynx torquilla",
+   "display_name": "Jynx torquilla",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "jynx_torquilla"
+   ]
+  },
+  "174": {
+   "identifier": "Vampiric Potion",
+   "display_name": "Vampiric Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "vampiric_potion"
+   ]
+  },
+  "273": {
+   "identifier": "Lucky Cat",
+   "display_name": "Maneki-neko",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Maneki-neko",
+    "maneki_neko"
+   ]
+  },
+  "85": {
+   "identifier": "Potion Belt",
+   "display_name": "Potion Belt",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "potion_belt"
+   ]
+  },
+  "45": {
+   "identifier": "Bloody Dagger",
+   "display_name": "Bloody Dagger",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "bloody_dagger"
+   ]
+  },
+  "55": {
+   "identifier": "Strong Heroic Potion",
+   "display_name": "Strong Heroic Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "strong_heroic_potion"
+   ]
+  },
+  "46": {
+   "identifier": "Strong Stone Skin Potion",
+   "display_name": "Strong Stone Skin Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "strong_stone_skin_potion"
+   ]
+  },
+  "50": {
+   "identifier": "Vampiric Armor",
+   "display_name": "Vampiric Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "vampiric_armor"
+   ]
+  },
+  "54": {
+   "identifier": "Blood Goobert",
+   "display_name": "Blood Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "blood_goobert"
+   ]
+  },
+  "52": {
+   "identifier": "Steel Goobert",
+   "display_name": "Steel Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "steel_goobert"
+   ]
+  },
+  "125": {
+   "identifier": "Eggscalibur",
+   "display_name": "Eggscalibur",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "eggscalibur"
+   ]
+  },
+  "69": {
+   "identifier": "Manathirst",
+   "display_name": "Manathirst",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "manathirst"
+   ]
+  },
+  "70": {
+   "identifier": "Spectral Dagger",
+   "display_name": "Spectral Dagger",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "spectral_dagger"
+   ]
+  },
+  "82": {
+   "identifier": "Hero Longsword",
+   "display_name": "Hero Longsword",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "hero_longsword"
+   ]
+  },
+  "83": {
+   "identifier": "Falcon Blade",
+   "display_name": "Falcon Blade",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "falcon_blade"
+   ]
+  },
+  "161": {
+   "identifier": "Pandamonium",
+   "display_name": "Pandamonium",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "pandamonium"
+   ]
+  },
+  "206": {
+   "identifier": "Evil Cap",
+   "display_name": "Cap of Discomfort",
+   "type_csv": "Helmet",
+   "type_display": "Helmet",
+   "aliases": [
+    "Cap of Discomfort",
+    "cap_of_discomfort"
+   ]
+  },
+  "215": {
+   "identifier": "Magic Torch",
+   "display_name": "Magic Torch",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "magic_torch"
+   ]
+  },
+  "173": {
+   "identifier": "Strong Mana Potion",
+   "display_name": "Strong Mana Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "reaper_strong_mana_potion"
+   ]
+  },
+  "237": {
+   "identifier": "Stone Armor",
+   "display_name": "Stone Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "stone_armor"
+   ]
+  },
+  "238": {
+   "identifier": "Stone Helm",
+   "display_name": "Stone Helm",
+   "type_csv": "Helmet",
+   "type_display": "Helmet",
+   "aliases": [
+    "stone_helm"
+   ]
+  },
+  "239": {
+   "identifier": "Stone Gloves",
+   "display_name": "Gloves of Power",
+   "type_csv": "Gloves",
+   "type_display": "Gloves",
+   "aliases": [
+    "Gloves of Power",
+    "gloves_of_power"
+   ]
+  },
+  "258": {
+   "identifier": "Serpent Staff",
+   "display_name": "Serpent Staff",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "serpent_staff"
+   ]
+  },
+  "354": {
+   "identifier": "Stone Shoes",
+   "display_name": "Stone Shoes",
+   "type_csv": "Shoes",
+   "type_display": "Shoes",
+   "aliases": [
+    "stone_shoes"
+   ]
+  },
+  "373": {
+   "identifier": "Poison Spear",
+   "display_name": "Poison Spear",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "poison_spear"
+   ]
+  },
+  "366": {
+   "identifier": "Snow Stick",
+   "display_name": "Snow Stick",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "snow_stick"
+   ]
+  },
+  "61": {
+   "identifier": "Fanfare",
+   "display_name": "Fanfare",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "fanfare"
+   ]
+  },
+  "63": {
+   "identifier": "Lightsaber",
+   "display_name": "Lightsaber",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "lightsaber"
+   ]
+  },
+  "66": {
+   "identifier": "Protective Purse",
+   "display_name": "Protective Purse",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "protective_purse"
+   ]
+  },
+  "71": {
+   "identifier": "Fancy Fencing Rapier",
+   "display_name": "Fancy Fencing Rapier",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "fancy_fencing_rapier"
+   ]
+  },
+  "73": {
+   "identifier": "Djinn Lamp",
+   "display_name": "Djinn Lamp",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "djinn_lamp"
+   ]
+  },
+  "128": {
+   "identifier": "Greatsword",
+   "display_name": "Impractically Large Greatsword",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "Impractically Large Greatsword",
+    "impractically_large_greatsword"
+   ]
+  },
+  "217": {
+   "identifier": "Crown",
+   "display_name": "Glowing Crown",
+   "type_csv": "Helmet",
+   "type_display": "Helmet",
+   "aliases": [
+    "Glowing Crown",
+    "glowing_crown"
+   ]
+  },
+  "231": {
+   "identifier": "Wolpertinger",
+   "display_name": "Wolpertinger",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "wolpertinger"
+   ]
+  },
+  "232": {
+   "identifier": "Heart Container",
+   "display_name": "Heart Container",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "heart_container"
+   ]
+  },
+  "176": {
+   "identifier": "Divine Potion",
+   "display_name": "Divine Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "divine_potion"
+   ]
+  },
+  "272": {
+   "identifier": "Rainbow Orb",
+   "display_name": "Prismatic Orb",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Prismatic Orb",
+    "prismatic_orb"
+   ]
+  },
+  "47": {
+   "identifier": "Bloodthorne",
+   "display_name": "Bloodthorne",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "bloodthorne"
+   ]
+  },
+  "84": {
+   "identifier": "Crossblades",
+   "display_name": "Crossblades",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "crossblades"
+   ]
+  },
+  "64": {
+   "identifier": "Ruby Whelp",
+   "display_name": "Ruby Whelp",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "ruby_whelp"
+   ]
+  },
+  "49": {
+   "identifier": "Vampiric Gloves",
+   "display_name": "Vampiric Gloves",
+   "type_csv": "Gloves",
+   "type_display": "Gloves",
+   "aliases": [
+    "vampiric_gloves"
+   ]
+  },
+  "72": {
+   "identifier": "Darksaber",
+   "display_name": "Darksaber",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "darksaber"
+   ]
+  },
+  "53": {
+   "identifier": "Light Goobert",
+   "display_name": "Light Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "light_goobert"
+   ]
+  },
+  "218": {
+   "identifier": "Holy Spear",
+   "display_name": "Holy Spear",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "holy_spear"
+   ]
+  },
+  "227": {
+   "identifier": "Moon Shield",
+   "display_name": "Moon Shield",
+   "type_csv": "Shield",
+   "type_display": "Shield",
+   "aliases": [
+    "moon_shield"
+   ]
+  },
+  "229": {
+   "identifier": "Corrupted Armor",
+   "display_name": "Corrupted Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "corrupted_armor"
+   ]
+  },
+  "226": {
+   "identifier": "Moon Armor",
+   "display_name": "Moon Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "moon_armor"
+   ]
+  },
+  "244": {
+   "identifier": "Heart of Darkness",
+   "display_name": "Heart of Darkness",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "heart_of_darkness"
+   ]
+  },
+  "260": {
+   "identifier": "Thornbloom",
+   "display_name": "Thornbloom",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "thornbloom"
+   ]
+  },
+  "261": {
+   "identifier": "King Crown",
+   "display_name": "King Crown",
+   "type_csv": "Helmet",
+   "type_display": "Helmet",
+   "aliases": [
+    "king_crown"
+   ]
+  },
+  "262": {
+   "identifier": "King Goobert",
+   "display_name": "King Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "king_goobert"
+   ]
+  },
+  "271": {
+   "identifier": "Stone Golem",
+   "display_name": "Stone Golem",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "stone_golem"
+   ]
+  },
+  "257": {
+   "identifier": "Prismatic Sword",
+   "display_name": "Prismatic Sword",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "prismatic_sword"
+   ]
+  },
+  "355": {
+   "identifier": "Katana",
+   "display_name": "Katana",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "katana"
+   ]
+  },
+  "384": {
+   "identifier": "Winged Boots",
+   "display_name": "Winged Boots",
+   "type_csv": "Shoes",
+   "type_display": "Shoes",
+   "aliases": [
+    "winged_boots"
+   ]
+  },
+  "392": {
+   "identifier": "Paradise Birb",
+   "display_name": "Paradise Birb",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "paradise_birb"
+   ]
+  },
+  "281": {
+   "identifier": "Random Loadout Bag",
+   "display_name": "Sack of Surprises",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "Sack of Surprises",
+    "sack_of_surprises"
+   ]
+  },
+  "282": {
+   "identifier": "Star of Courage",
+   "display_name": "Star of Courage",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "unknown_star_of_courage"
+   ]
+  },
+  "250": {
+   "identifier": "Rainbow Badge",
+   "display_name": "Rainbow Badge",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "rainbow_badge"
+   ]
+  },
+  "251": {
+   "identifier": "Stone Badge",
+   "display_name": "Stone Badge",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "stone_badge"
+   ]
+  },
+  "246": {
+   "identifier": "Leaf Badge",
+   "display_name": "Leaf Badge",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "leaf_badge"
+   ]
+  },
+  "247": {
+   "identifier": "Skull Badge",
+   "display_name": "Skull Badge",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "skull_badge"
+   ]
+  },
+  "248": {
+   "identifier": "Wolf Badge",
+   "display_name": "Wolf Badge",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "wolf_badge"
+   ]
+  },
+  "249": {
+   "identifier": "Flame Badge",
+   "display_name": "Flame Badge",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "flame_badge"
+   ]
+  },
+  "409": {
+   "identifier": "Puzzle Badge",
+   "display_name": "Puzzle Badge",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "puzzle_badge"
+   ]
+  },
+  "350": {
+   "identifier": "Magic Badge",
+   "display_name": "Magic Badge",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "unknown_magic_badge"
+   ]
+  },
+  "411": {
+   "identifier": "Twine Badge",
+   "display_name": "Twine Badge",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "unknown_twine_badge"
+   ]
+  },
+  "138": {
+   "identifier": "Artifact Stone Cold",
+   "display_name": "Artifact Stone: Cold",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Artifact Stone: Cold",
+    "artifact_stone_cold"
+   ]
+  },
+  "139": {
+   "identifier": "Vampiric Scythe",
+   "display_name": "Blood Harvester",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "Blood Harvester",
+    "blood_harvester"
+   ]
+  },
+  "140": {
+   "identifier": "Villain Sword",
+   "display_name": "Villain Sword",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "villain_sword"
+   ]
+  },
+  "156": {
+   "identifier": "Skull",
+   "display_name": "Tim",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "Tim",
+    "tim"
+   ]
+  },
+  "210": {
+   "identifier": "Artifact Stone Heat",
+   "display_name": "Artifact Stone: Heat",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Artifact Stone: Heat",
+    "artifact_stone_heat"
+   ]
+  },
+  "213": {
+   "identifier": "Present",
+   "display_name": "Present",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "present"
+   ]
+  },
+  "214": {
+   "identifier": "Gingerbread Man",
+   "display_name": "Gingerbread Jerry",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "Gingerbread Jerry",
+    "gingerbread_jerry"
+   ]
+  },
+  "157": {
+   "identifier": "Pumpkin",
+   "display_name": "Pumpkin",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "pumpkin"
+   ]
+  },
+  "230": {
+   "identifier": "Dancing Dragon",
+   "display_name": "Dancing Dragon",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "dancing_dragon"
+   ]
+  },
+  "256": {
+   "identifier": "Cubert",
+   "display_name": "Cubert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "cubert"
+   ]
+  },
+  "279": {
+   "identifier": "Stable Recombobulator",
+   "display_name": "Stable Recombobulator",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "stable_recombobulator"
+   ]
+  },
+  "283": {
+   "identifier": "Artifact Stone Death",
+   "display_name": "Artifact Stone: Death",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Artifact Stone: Death",
+    "artifact_stone_death"
+   ]
+  },
+  "284": {
+   "identifier": "Ghost",
+   "display_name": "Unsettling Presence",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Unsettling Presence",
+    "unsettling_presence"
+   ]
+  },
+  "285": {
+   "identifier": "Time Dilator",
+   "display_name": "Time Dilator",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "time_dilator"
+   ]
+  },
+  "308": {
+   "identifier": "Pop",
+   "display_name": "Pop",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "pop"
+   ]
+  },
+  "309": {
+   "identifier": "Cthulhu",
+   "display_name": "Cthulhu",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "cthulhu"
+   ]
+  },
+  "367": {
+   "identifier": "Snowcake",
+   "display_name": "Snowcake",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "snowcake"
+   ]
+  },
+  "371": {
+   "identifier": "Little Mimic",
+   "display_name": "Lil Chestnut",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Lil Chestnut",
+    "lil_chestnut"
+   ]
+  },
+  "387": {
+   "identifier": "Bomb",
+   "display_name": "Happy Bomb",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Happy Bomb",
+    "happy_bomb"
+   ]
+  },
+  "393": {
+   "identifier": "Repeater",
+   "display_name": "Repeater",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "repeater"
+   ]
+  },
+  "112": {
+   "identifier": "Box of Riches",
+   "display_name": "Box of Riches",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "box_of_riches"
+   ]
+  },
+  "86": {
+   "identifier": "Chipped Ruby",
+   "display_name": "Chipped Ruby",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_chipped_ruby"
+   ]
+  },
+  "87": {
+   "identifier": "Flawed Ruby",
+   "display_name": "Flawed Ruby",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_flawed_ruby"
+   ]
+  },
+  "88": {
+   "identifier": "Regular Ruby",
+   "display_name": "Regular Ruby",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_regular_ruby"
+   ]
+  },
+  "89": {
+   "identifier": "Flawless Ruby",
+   "display_name": "Flawless Ruby",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_flawless_ruby"
+   ]
+  },
+  "90": {
+   "identifier": "Perfect Ruby",
+   "display_name": "Perfect Ruby",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_perfect_ruby"
+   ]
+  },
+  "91": {
+   "identifier": "Chipped Sapphire",
+   "display_name": "Chipped Sapphire",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_chipped_sapphire"
+   ]
+  },
+  "92": {
+   "identifier": "Flawed Sapphire",
+   "display_name": "Flawed Sapphire",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_flawed_sapphire"
+   ]
+  },
+  "93": {
+   "identifier": "Regular Sapphire",
+   "display_name": "Regular Sapphire",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_regular_sapphire"
+   ]
+  },
+  "94": {
+   "identifier": "Flawless Sapphire",
+   "display_name": "Flawless Sapphire",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_flawless_sapphire"
+   ]
+  },
+  "95": {
+   "identifier": "Perfect Sapphire",
+   "display_name": "Perfect Sapphire",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_perfect_sapphire"
+   ]
+  },
+  "101": {
+   "identifier": "Chipped Emerald",
+   "display_name": "Chipped Emerald",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_chipped_emerald"
+   ]
+  },
+  "102": {
+   "identifier": "Flawed Emerald",
+   "display_name": "Flawed Emerald",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_flawed_emerald"
+   ]
+  },
+  "103": {
+   "identifier": "Regular Emerald",
+   "display_name": "Regular Emerald",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_regular_emerald"
+   ]
+  },
+  "104": {
+   "identifier": "Flawless Emerald",
+   "display_name": "Flawless Emerald",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_flawless_emerald"
+   ]
+  },
+  "105": {
+   "identifier": "Perfect Emerald",
+   "display_name": "Perfect Emerald",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_perfect_emerald"
+   ]
+  },
+  "96": {
+   "identifier": "Chipped Topaz",
+   "display_name": "Chipped Topaz",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_chipped_topaz"
+   ]
+  },
+  "97": {
+   "identifier": "Flawed Topaz",
+   "display_name": "Flawed Topaz",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_flawed_topaz"
+   ]
+  },
+  "98": {
+   "identifier": "Regular Topaz",
+   "display_name": "Regular Topaz",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_regular_topaz"
+   ]
+  },
+  "99": {
+   "identifier": "Flawless Topaz",
+   "display_name": "Flawless Topaz",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_flawless_topaz"
+   ]
+  },
+  "100": {
+   "identifier": "Perfect Topaz",
+   "display_name": "Perfect Topaz",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_perfect_topaz"
+   ]
+  },
+  "106": {
+   "identifier": "Chipped Amethyst",
+   "display_name": "Chipped Amethyst",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_chipped_amethyst"
+   ]
+  },
+  "107": {
+   "identifier": "Flawed Amethyst",
+   "display_name": "Flawed Amethyst",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_flawed_amethyst"
+   ]
+  },
+  "108": {
+   "identifier": "Regular Amethyst",
+   "display_name": "Regular Amethyst",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_regular_amethyst"
+   ]
+  },
+  "109": {
+   "identifier": "Flawless Amethyst",
+   "display_name": "Flawless Amethyst",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_flawless_amethyst"
+   ]
+  },
+  "110": {
+   "identifier": "Perfect Amethyst",
+   "display_name": "Perfect Amethyst",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_perfect_amethyst"
+   ]
+  },
+  "67": {
+   "identifier": "Ranger Bag",
+   "display_name": "Ranger Bag",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "ranger_bag"
+   ]
+  },
+  "252": {
+   "identifier": "Vineweave Basket",
+   "display_name": "Vineweave Basket",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "vineweave_basket"
+   ]
+  },
+  "24": {
+   "identifier": "Lucky Clover",
+   "display_name": "Lucky Clover",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "lucky_clover"
+   ]
+  },
+  "124": {
+   "identifier": "Carrot",
+   "display_name": "Carrot",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "carrot"
+   ]
+  },
+  "182": {
+   "identifier": "Shortbow",
+   "display_name": "Shortbow",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "shortbow"
+   ]
+  },
+  "39": {
+   "identifier": "Acorn Collar",
+   "display_name": "Acorn Collar",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "acorn_collar"
+   ]
+  },
+  "31": {
+   "identifier": "Bow and Arrow",
+   "display_name": "Bow and Arrow",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "bow_and_arrow"
+   ]
+  },
+  "233": {
+   "identifier": "Thorn Shortbow",
+   "display_name": "Tusk Poker",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Tusk Poker",
+    "tusk_poker"
+   ]
+  },
+  "234": {
+   "identifier": "Lucky Shortbow",
+   "display_name": "Fortuna's Hope",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Fortuna's Hope",
+    "fortunas_hope"
+   ]
+  },
+  "235": {
+   "identifier": "Poison Shortbow",
+   "display_name": "Belladonna's Shade",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Belladonna's Shade",
+    "belladonnas_shade"
+   ]
+  },
+  "119": {
+   "identifier": "Lucky Piggy",
+   "display_name": "Lucky Piggy",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "lucky_piggy"
+   ]
+  },
+  "168": {
+   "identifier": "Carrot Goobert",
+   "display_name": "Carrot Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "carrot_goobert"
+   ]
+  },
+  "192": {
+   "identifier": "Thorn Bow",
+   "display_name": "Tusk Piercer",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Tusk Piercer",
+    "tusk_piercer"
+   ]
+  },
+  "193": {
+   "identifier": "Lucky Bow",
+   "display_name": "Fortuna's Grace",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Fortuna's Grace",
+    "fortunas_grace"
+   ]
+  },
+  "194": {
+   "identifier": "Poison Bow",
+   "display_name": "Belladonna's Whisper",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Belladonna's Whisper",
+    "belladonnas_whisper"
+   ]
+  },
+  "33": {
+   "identifier": "Critwood Staff",
+   "display_name": "Critwood Staff",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "critwood_staff"
+   ]
+  },
+  "424": {
+   "identifier": "Snowmaster",
+   "display_name": "Snowmaster",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "snowmaster"
+   ]
+  },
+  "429": {
+   "identifier": "Vampiric Collar",
+   "display_name": "Red Orchid Collar",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Red Orchid Collar",
+    "red_orchid_collar"
+   ]
+  },
+  "430": {
+   "identifier": "Magic Collar",
+   "display_name": "Blue Sage Collar",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Blue Sage Collar",
+    "blue_sage_collar"
+   ]
+  },
+  "431": {
+   "identifier": "Holy Collar",
+   "display_name": "White Lily Collar",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "White Lily Collar",
+    "white_lily_collar"
+   ]
+  },
+  "169": {
+   "identifier": "Rainbow Goobert Ranger",
+   "display_name": "Rainbow Goobert Megasludge Alphapuddle",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Rainbow Goobert Megasludge Alphapuddle",
+    "rainbow_goobert_megasludge_alphapuddle"
+   ]
+  },
+  "141": {
+   "identifier": "Piercing Arrow",
+   "display_name": "Piercing Arrow",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "piercing_arrow"
+   ]
+  },
+  "142": {
+   "identifier": "Yggdrasil Leaf",
+   "display_name": "Yggdrasil Leaf",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "yggdrasil_leaf"
+   ]
+  },
+  "145": {
+   "identifier": "Poison Ivy",
+   "display_name": "Poison Ivy",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "poison_ivy"
+   ]
+  },
+  "159": {
+   "identifier": "Mega Clover",
+   "display_name": "Mega Clover",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "mega_clover"
+   ]
+  },
+  "162": {
+   "identifier": "Bowl of Treats",
+   "display_name": "Big Bowl of Treats",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "Big Bowl of Treats",
+    "big_bowl_of_treats"
+   ]
+  },
+  "163": {
+   "identifier": "Rat",
+   "display_name": "Rat",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "rat"
+   ]
+  },
+  "164": {
+   "identifier": "Squirrel",
+   "display_name": "Squirrel",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "squirrel"
+   ]
+  },
+  "165": {
+   "identifier": "Hedgehog",
+   "display_name": "Hedgehog",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "hedgehog"
+   ]
+  },
+  "310": {
+   "identifier": "Squirrel Archer",
+   "display_name": "Squirrel Archer",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "squirrel_archer"
+   ]
+  },
+  "311": {
+   "identifier": "Rat Chef",
+   "display_name": "Rat Chef",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "rat_chef"
+   ]
+  },
+  "423": {
+   "identifier": "Hyper Hedgehog",
+   "display_name": "Hyper Hedgehog",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "unknown_hyper_hedgehog"
+   ]
+  },
+  "68": {
+   "identifier": "Storage Coffin",
+   "display_name": "Storage Coffin",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "reaper_storage_coffin"
+   ]
+  },
+  "253": {
+   "identifier": "Relic Case",
+   "display_name": "Relic Case",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "reaper_relic_case"
+   ]
+  },
+  "21": {
+   "identifier": "Fly Agaric",
+   "display_name": "Fly Agaric",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "reaper_fly_agaric"
+   ]
+  },
+  "75": {
+   "identifier": "Deck of Cards",
+   "display_name": "Deck of Cards",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "reaper_deck_of_cards"
+   ]
+  },
+  "77": {
+   "identifier": "The Lovers",
+   "display_name": "The Lovers",
+   "type_csv": "Card",
+   "type_display": "Playing Card",
+   "aliases": [
+    "reaper_the_lovers"
+   ]
+  },
+  "76": {
+   "identifier": "Ace of Spades",
+   "display_name": "Ace of Spades",
+   "type_csv": "Card",
+   "type_display": "Playing Card",
+   "aliases": [
+    "reaper_ace_of_spades"
+   ]
+  },
+  "241": {
+   "identifier": "Reverse",
+   "display_name": "Reverse!",
+   "type_csv": "Card",
+   "type_display": "Playing Card",
+   "aliases": [
+    "Reverse!",
+    "reaper_reverse"
+   ]
+  },
+  "78": {
+   "identifier": "White-Eyes Blue Dragon",
+   "display_name": "White-Eyes Blue Dragon",
+   "type_csv": "Card",
+   "type_display": "Playing Card",
+   "aliases": [
+    "reaper_white_eyes_blue_dragon"
+   ]
+  },
+  "240": {
+   "identifier": "The Fool",
+   "display_name": "The Fool",
+   "type_csv": "Card",
+   "type_display": "Playing Card",
+   "aliases": [
+    "reaper_the_fool"
+   ]
+  },
+  "79": {
+   "identifier": "Holo Fire Lizard",
+   "display_name": "Holo Fire Lizard",
+   "type_csv": "Card",
+   "type_display": "Playing Card",
+   "aliases": [
+    "reaper_holo_fire_lizard"
+   ]
+  },
+  "245": {
+   "identifier": "Joker",
+   "display_name": "Jimbo",
+   "type_csv": "Card",
+   "type_display": "Playing Card",
+   "aliases": [
+    "Jimbo",
+    "reaper_jimbo"
+   ]
+  },
+  "80": {
+   "identifier": "Darkest Lotus",
+   "display_name": "Darkest Lotus",
+   "type_csv": "Card",
+   "type_display": "Playing Card",
+   "aliases": [
+    "reaper_darkest_lotus"
+   ]
+  },
+  "274": {
+   "identifier": "Toad",
+   "display_name": "Toad",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "reaper_toad"
+   ]
+  },
+  "44": {
+   "identifier": "Death Scythe",
+   "display_name": "Death Scythe",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "reaper_death_scythe"
+   ]
+  },
+  "65": {
+   "identifier": "Demonic Flask",
+   "display_name": "Demonic Flask",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "reaper_demonic_flask"
+   ]
+  },
+  "38": {
+   "identifier": "Poison Goobert",
+   "display_name": "Poison Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "reaper_poison_goobert"
+   ]
+  },
+  "56": {
+   "identifier": "Staff of Unhealing",
+   "display_name": "Staff of Unhealing",
+   "type_csv": "Weapon",
+   "type_display": "Weapon",
+   "aliases": [
+    "reaper_staff_of_unhealing"
+   ]
+  },
+  "170": {
+   "identifier": "Strong Pestilence Flask",
+   "display_name": "Strong Pestilence Flask",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "reaper_strong_pestilence_flask"
+   ]
+  },
+  "111": {
+   "identifier": "Ruby Chonk",
+   "display_name": "Ruby Chonk",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "reaper_ruby_chonk"
+   ]
+  },
+  "295": {
+   "identifier": "Doom Cap",
+   "display_name": "Doom Cap",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "reaper_doom_cap"
+   ]
+  },
+  "421": {
+   "identifier": "Crow",
+   "display_name": "Crow",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "reaper_crow"
+   ]
+  },
+  "427": {
+   "identifier": "Poison Frog",
+   "display_name": "Poison Frog",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "reaper_poison_frog"
+   ]
+  },
+  "74": {
+   "identifier": "Rainbow Goobert",
+   "display_name": "Rainbow Goobert Omegaooze Primeslime",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Rainbow Goobert Omegaooze Primeslime",
+    "reaper_rainbow_goobert_omegaooze_primeslime"
+   ]
+  },
+  "143": {
+   "identifier": "Cursed Hair Comb",
+   "display_name": "Nocturnal Lock Lifter",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Nocturnal Lock Lifter",
+    "reaper_nocturnal_lock_lifter"
+   ]
+  },
+  "144": {
+   "identifier": "Mr Struggles",
+   "display_name": "Mr. Struggles",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Mr. Struggles",
+    "reaper_mr_struggles"
+   ]
+  },
+  "146": {
+   "identifier": "Cursed Dagger",
+   "display_name": "Cursed Dagger",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "reaper_cursed_dagger"
+   ]
+  },
+  "166": {
+   "identifier": "Snake",
+   "display_name": "Snake",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "reaper_snake"
+   ]
+  },
+  "167": {
+   "identifier": "Cauldron",
+   "display_name": "Cauldron",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "reaper_cauldron"
+   ]
+  },
+  "242": {
+   "identifier": "Mrs Struggles",
+   "display_name": "Mrs. Struggles",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Mrs. Struggles",
+    "reaper_mrs_struggles"
+   ]
+  },
+  "243": {
+   "identifier": "Miss Fortune",
+   "display_name": "Miss Fortune",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "reaper_miss_fortune"
+   ]
+  },
+  "171": {
+   "identifier": "Strong Demonic Flask",
+   "display_name": "Strong Demonic Flask",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "reaper_strong_demonic_flask"
+   ]
+  },
+  "175": {
+   "identifier": "Strong Vampiric Potion",
+   "display_name": "Strong Vampiric Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "reaper_strong_vampiric_potion"
+   ]
+  },
+  "177": {
+   "identifier": "Strong Divine Potion",
+   "display_name": "Strong Divine Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "reaper_strong_divine_potion"
+   ]
+  },
+  "113": {
+   "identifier": "Fire Pit",
+   "display_name": "Fire Pit",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "pyromancer_fire_pit"
+   ]
+  },
+  "254": {
+   "identifier": "Portable Altar",
+   "display_name": "Offering Bowl",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "Offering Bowl",
+    "pyromancer_offering_bowl"
+   ]
+  },
+  "114": {
+   "identifier": "Flame",
+   "display_name": "Flame",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "pyromancer_flame"
+   ]
+  },
+  "117": {
+   "identifier": "Chili Pepper",
+   "display_name": "Chili Pepper",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "pyromancer_chili_pepper"
+   ]
+  },
+  "120": {
+   "identifier": "Draconic Orb",
+   "display_name": "Draconic Orb",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "pyromancer_draconic_orb"
+   ]
+  },
+  "115": {
+   "identifier": "Phoenix",
+   "display_name": "Phoenix",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "pyromancer_phoenix"
+   ]
+  },
+  "228": {
+   "identifier": "Burning Sword",
+   "display_name": "Burning Sword",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "pyromancer_burning_sword"
+   ]
+  },
+  "116": {
+   "identifier": "Burning Blade",
+   "display_name": "Burning Blade",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "pyromancer_burning_blade"
+   ]
+  },
+  "224": {
+   "identifier": "Sun Armor",
+   "display_name": "Sun Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "pyromancer_sun_armor"
+   ]
+  },
+  "225": {
+   "identifier": "Sun Shield",
+   "display_name": "Sun Shield",
+   "type_csv": "Shield",
+   "type_display": "Shield",
+   "aliases": [
+    "pyromancer_sun_shield"
+   ]
+  },
+  "211": {
+   "identifier": "Molten Dagger",
+   "display_name": "Molten Dagger",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "pyromancer_molten_dagger"
+   ]
+  },
+  "212": {
+   "identifier": "Molten Spear",
+   "display_name": "Molten Spear",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "pyromancer_molten_spear"
+   ]
+  },
+  "121": {
+   "identifier": "Staff of Fire",
+   "display_name": "Staff of Fire",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "pyromancer_staff_of_fire"
+   ]
+  },
+  "122": {
+   "identifier": "Flame Whip",
+   "display_name": "Flame Whip",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "pyromancer_flame_whip"
+   ]
+  },
+  "205": {
+   "identifier": "Chili Goobert",
+   "display_name": "Chili Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "pyromancer_chili_goobert"
+   ]
+  },
+  "123": {
+   "identifier": "Obsidian Dragon",
+   "display_name": "Obsidian Dragon",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "pyromancer_obsidian_dragon"
+   ]
+  },
+  "425": {
+   "identifier": "Molten Greatsword",
+   "display_name": "Molten Greatsword",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "unknown_molten_greatsword"
+   ]
+  },
+  "426": {
+   "identifier": "Fire Shelly",
+   "display_name": "Turbo-Shelly",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Turbo-Shelly",
+    "pyromancer_turbo_shelly"
+   ]
+  },
+  "219": {
+   "identifier": "Rainbow Goobert Pyromancer",
+   "display_name": "Rainbow Goobert Epicglob Uberviscous",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Rainbow Goobert Epicglob Uberviscous",
+    "pyromancer_rainbow_goobert_epicglob_uberviscous"
+   ]
+  },
+  "154": {
+   "identifier": "Friendly Fire",
+   "display_name": "Friendly Fire",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "pyromancer_friendly_fire"
+   ]
+  },
+  "155": {
+   "identifier": "Burning Banner",
+   "display_name": "Burning Banner",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "pyromancer_burning_banner"
+   ]
+  },
+  "158": {
+   "identifier": "Dark Lantern",
+   "display_name": "Dark Lantern",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "pyromancer_dark_lantern"
+   ]
+  },
+  "185": {
+   "identifier": "Frozen Flame",
+   "display_name": "Frozen Flame",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "pyromancer_frozen_flame"
+   ]
+  },
+  "195": {
+   "identifier": "Dragon Nest",
+   "display_name": "Dragon Nest",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "pyromancer_dragon_nest"
+   ]
+  },
+  "178": {
+   "identifier": "Spell Scroll Frostbolt",
+   "display_name": "Spell Scroll: Frostbolt",
+   "type_csv": "Spell",
+   "type_display": "Spell",
+   "aliases": [
+    "Spell Scroll: Frostbolt",
+    "pyromancer_spell_scroll_frostbolt"
+   ]
+  },
+  "180": {
+   "identifier": "Ice Armor",
+   "display_name": "Ice Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "ice_armor"
+   ]
+  },
+  "181": {
+   "identifier": "Frozen Buckler",
+   "display_name": "Frozen Buckler",
+   "type_csv": "Shield",
+   "type_display": "Shield",
+   "aliases": [
+    "frozen_buckler"
+   ]
+  },
+  "184": {
+   "identifier": "Frostbite",
+   "display_name": "Frostbite",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "frostbite"
+   ]
+  },
+  "236": {
+   "identifier": "Ice Dragon",
+   "display_name": "Ice Dragon",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "reaper_ice_dragon"
+   ]
+  },
+  "196": {
+   "identifier": "Emerald Egg",
+   "display_name": "Emerald Egg",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "pyromancer_emerald_egg"
+   ]
+  },
+  "197": {
+   "identifier": "Emerald Whelp",
+   "display_name": "Emerald Whelp",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "pyromancer_emerald_whelp"
+   ]
+  },
+  "198": {
+   "identifier": "Sapphire Egg",
+   "display_name": "Sapphire Egg",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "pyromancer_sapphire_egg"
+   ]
+  },
+  "199": {
+   "identifier": "Sapphire Whelp",
+   "display_name": "Sapphire Whelp",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "pyromancer_sapphire_whelp"
+   ]
+  },
+  "200": {
+   "identifier": "Amethyst Egg",
+   "display_name": "Amethyst Egg",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "pyromancer_amethyst_egg"
+   ]
+  },
+  "201": {
+   "identifier": "Amethyst Whelp",
+   "display_name": "Amethyst Whelp",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "pyromancer_amethyst_whelp"
+   ]
+  },
+  "129": {
+   "identifier": "Berserker Bag",
+   "display_name": "Duffle Bag",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "Duffle Bag",
+    "berserker_duffle_bag"
+   ]
+  },
+  "255": {
+   "identifier": "Toolbox",
+   "display_name": "Utility Pouch",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "Utility Pouch",
+    "berserker_utility_pouch"
+   ]
+  },
+  "130": {
+   "identifier": "Forging Hammer",
+   "display_name": "Forging Hammer",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "berserker_forging_hammer"
+   ]
+  },
+  "132": {
+   "identifier": "Axe",
+   "display_name": "Axe",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "berserker_axe"
+   ]
+  },
+  "131": {
+   "identifier": "Spiked Collar",
+   "display_name": "Spiked Collar",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "berserker_spiked_collar"
+   ]
+  },
+  "203": {
+   "identifier": "Cheese",
+   "display_name": "Cheese",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "berserker_cheese"
+   ]
+  },
+  "133": {
+   "identifier": "Double Axe",
+   "display_name": "Double Axe",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "berserker_double_axe"
+   ]
+  },
+  "134": {
+   "identifier": "Chain Whip",
+   "display_name": "Chain Whip",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "berserker_chain_whip"
+   ]
+  },
+  "135": {
+   "identifier": "Dragonscale Armor",
+   "display_name": "Dragonscale Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "berserker_dragonscale_armor"
+   ]
+  },
+  "136": {
+   "identifier": "Dragon Claws",
+   "display_name": "Dragon Claws",
+   "type_csv": "Gloves",
+   "type_display": "Gloves",
+   "aliases": [
+    "berserker_dragon_claws"
+   ]
+  },
+  "153": {
+   "identifier": "Dragonskin Boots",
+   "display_name": "Dragonskin Boots",
+   "type_csv": "Shoes",
+   "type_display": "Shoes",
+   "aliases": [
+    "berserker_dragonskin_boots"
+   ]
+  },
+  "152": {
+   "identifier": "Busted Blade",
+   "display_name": "Busted Blade",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "berserker_busted_blade"
+   ]
+  },
+  "259": {
+   "identifier": "Spiked Staff",
+   "display_name": "Spiked Staff",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "berserker_spiked_staff"
+   ]
+  },
+  "204": {
+   "identifier": "Cheese Goobert",
+   "display_name": "Cheese Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "berserker_cheese_goobert"
+   ]
+  },
+  "428": {
+   "identifier": "Spiked Wall",
+   "display_name": "Spiked Wall",
+   "type_csv": "Shield",
+   "type_display": "Shield",
+   "aliases": [
+    "unknown_spiked_wall"
+   ]
+  },
+  "220": {
+   "identifier": "Rainbow Goobert Berserker",
+   "display_name": "Rainbow Goobert Deathslushy Mansquisher",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Rainbow Goobert Deathslushy Mansquisher",
+    "berserker_rainbow_goobert_deathslushy_mansquisher"
+   ]
+  },
+  "147": {
+   "identifier": "Anvil",
+   "display_name": "Anvil",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "berserker_anvil"
+   ]
+  },
+  "148": {
+   "identifier": "Deer Totem",
+   "display_name": "Deerwood Guardian",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Deerwood Guardian",
+    "berserker_deerwood_guardian"
+   ]
+  },
+  "137": {
+   "identifier": "Wolf Emblem",
+   "display_name": "Wolf Emblem",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "berserker_wolf_emblem"
+   ]
+  },
+  "186": {
+   "identifier": "Shaman Mask",
+   "display_name": "Shaman Mask",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "berserker_shaman_mask"
+   ]
+  },
+  "202": {
+   "identifier": "Brass Knuckles",
+   "display_name": "Brass Knuckles",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "berserker_brass_knuckles"
+   ]
+  },
+  "149": {
+   "identifier": "Courage Puppy",
+   "display_name": "Courage Puppy",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "berserker_courage_puppy"
+   ]
+  },
+  "150": {
+   "identifier": "Wisdom Puppy",
+   "display_name": "Wisdom Puppy",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "berserker_wisdom_puppy"
+   ]
+  },
+  "151": {
+   "identifier": "Power Puppy",
+   "display_name": "Power Puppy",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "berserker_power_puppy"
+   ]
+  },
+  "221": {
+   "identifier": "Armored Courage Puppy",
+   "display_name": "Armored Courage Puppy",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "berserker_armored_courage_puppy"
+   ]
+  },
+  "222": {
+   "identifier": "Armored Wisdom Puppy",
+   "display_name": "Armored Wisdom Puppy",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "berserker_armored_wisdom_puppy"
+   ]
+  },
+  "223": {
+   "identifier": "Armored Power Puppy",
+   "display_name": "Armored Power Puppy",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "berserker_armored_power_puppy"
+   ]
+  },
+  "187": {
+   "identifier": "Badger Rune",
+   "display_name": "Badger Rune",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "berserker_badger_rune"
+   ]
+  },
+  "188": {
+   "identifier": "Elephant Rune",
+   "display_name": "Elephant Rune",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "berserker_elephant_rune"
+   ]
+  },
+  "189": {
+   "identifier": "Hawk Rune",
+   "display_name": "Hawk Rune",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "berserker_hawk_rune"
+   ]
+  },
+  "190": {
+   "identifier": "Tiger Rune",
+   "display_name": "Tiger Rune",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "unknown_tiger_rune"
+   ]
+  },
+  "439": {
+   "identifier": "Unidentified Skill",
+   "display_name": "Unidentified Skill",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "unidentified_skill"
+   ]
+  },
+  "362": {
+   "identifier": "Just Stats",
+   "display_name": "Just Stats",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "just_stats"
+   ]
+  },
+  "287": {
+   "identifier": "Spicy Banana",
+   "display_name": "Spicy Banana",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "spicy_banana"
+   ]
+  },
+  "288": {
+   "identifier": "Smelly Barrier",
+   "display_name": "Smelly Wall",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "Smelly Wall",
+    "smelly_wall"
+   ]
+  },
+  "290": {
+   "identifier": "Piggy Pinata",
+   "display_name": "Piggy Pinata",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "piggy_pinata"
+   ]
+  },
+  "291": {
+   "identifier": "Investment Opportunity",
+   "display_name": "Investment Opportunity",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "investment_opportunity"
+   ]
+  },
+  "297": {
+   "identifier": "Slime Time",
+   "display_name": "It’s Slime Time!",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "It’s Slime Time!"
+   ]
+  },
+  "296": {
+   "identifier": "Goobling",
+   "display_name": "Goobling",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "goobling"
+   ]
+  },
+  "307": {
+   "identifier": "Smithing For Dummies",
+   "display_name": "Smithing For Dummies",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "smithing_for_dummies"
+   ]
+  },
+  "364": {
+   "identifier": "Uniquely Unique",
+   "display_name": "Uniquely Unique",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "uniquely_unique"
+   ]
+  },
+  "369": {
+   "identifier": "Dig Deeper",
+   "display_name": "Dig Deeper",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "dig_deeper"
+   ]
+  },
+  "370": {
+   "identifier": "Knife to Meet You",
+   "display_name": "Knife to Meet You",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "knife_to_meet_you"
+   ]
+  },
+  "292": {
+   "identifier": "Extra Bags",
+   "display_name": "Superspacious",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "Superspacious",
+    "superspacious"
+   ]
+  },
+  "299": {
+   "identifier": "Shielded",
+   "display_name": "Shielded",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "shielded"
+   ]
+  },
+  "300": {
+   "identifier": "Stoned",
+   "display_name": "Stoned",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "stoned"
+   ]
+  },
+  "365": {
+   "identifier": "Thornburst",
+   "display_name": "Thornburst",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "thornburst"
+   ]
+  },
+  "356": {
+   "identifier": "Heavy Drinking",
+   "display_name": "Heavy Drinking",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "heavy_drinking"
+   ]
+  },
+  "305": {
+   "identifier": "Mana Mastery",
+   "display_name": "Mana Mastery",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "mana_mastery"
+   ]
+  },
+  "306": {
+   "identifier": "Power of the Moon",
+   "display_name": "Power of the Moon",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "power_of_the_moon"
+   ]
+  },
+  "359": {
+   "identifier": "Girl Power",
+   "display_name": "Girl Power",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "girl_power"
+   ]
+  },
+  "360": {
+   "identifier": "Blood Manipulation",
+   "display_name": "Blood Manipulation",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "blood_manipulation"
+   ]
+  },
+  "383": {
+   "identifier": "Echoing Battlecry",
+   "display_name": "Echoing Battlecry",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "echoing_battlecry"
+   ]
+  },
+  "385": {
+   "identifier": "Enchanted Weapons",
+   "display_name": "Enchanted Weapons",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "enchanted_weapons"
+   ]
+  },
+  "386": {
+   "identifier": "No Rush Please",
+   "display_name": "No Rush Please",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "no_rush_please"
+   ]
+  },
+  "388": {
+   "identifier": "Double Rainbow",
+   "display_name": "Double Rainbow",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "double_rainbow"
+   ]
+  },
+  "390": {
+   "identifier": "False Life",
+   "display_name": "False Life",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "false_life"
+   ]
+  },
+  "438": {
+   "identifier": "Fortunas Kiss",
+   "display_name": "Fortuna’s Kiss",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "Fortuna’s Kiss"
+   ]
+  },
+  "363": {
+   "identifier": "More Stats",
+   "display_name": "More Stats",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "more_stats"
+   ]
+  },
+  "361": {
+   "identifier": "Bagtacular",
+   "display_name": "Bagtacular",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "bagtacular"
+   ]
+  },
+  "357": {
+   "identifier": "Buy the Holy Light",
+   "display_name": "Buy the Holy Light",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "buy_the_holy_light"
+   ]
+  },
+  "301": {
+   "identifier": "Hardwood",
+   "display_name": "Hardwood",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "hardwood"
+   ]
+  },
+  "382": {
+   "identifier": "Time Melting",
+   "display_name": "Time Melting",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "time_melting"
+   ]
+  },
+  "389": {
+   "identifier": "Full Body Protection",
+   "display_name": "Full Body Protection",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "full_body_protection"
+   ]
+  },
+  "294": {
+   "identifier": "Markswoman",
+   "display_name": "Markswoman",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "markswoman"
+   ]
+  },
+  "286": {
+   "identifier": "Acorn Ace",
+   "display_name": "Acorn Ace",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "acorn_ace"
+   ]
+  },
+  "289": {
+   "identifier": "Mushroom Farm",
+   "display_name": "Mushroom Farm",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "reaper_mushroom_farm"
+   ]
+  },
+  "358": {
+   "identifier": "Heart of the Cards",
+   "display_name": "Heart of the Cards",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "reaper_heart_of_the_cards"
+   ]
+  },
+  "304": {
+   "identifier": "Dark Ritual",
+   "display_name": "Dark Ritual",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "reaper_dark_ritual"
+   ]
+  },
+  "293": {
+   "identifier": "Extra Angy",
+   "display_name": "Extra Angy",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "berserker_extra_angy"
+   ]
+  },
+  "303": {
+   "identifier": "Dragon Set",
+   "display_name": "Dragon Set",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "berserker_dragon_set"
+   ]
+  },
+  "298": {
+   "identifier": "Everburning",
+   "display_name": "Everburning",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "pyromancer_everburning"
+   ]
+  },
+  "302": {
+   "identifier": "Solaris",
+   "display_name": "Solaris",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "pyromancer_solaris"
+   ]
+  },
+  "414": {
+   "identifier": "Arcane Intellect",
+   "display_name": "Arcane Vision",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "Arcane Vision",
+    "mage_arcane_vision"
+   ]
+  },
+  "415": {
+   "identifier": "Ultima",
+   "display_name": "Ultima Ascension",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "Ultima Ascension",
+    "mage_ultima_ascension"
+   ]
+  },
+  "412": {
+   "identifier": "Level Up",
+   "display_name": "Level Up",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "adventurer_level_up"
+   ]
+  },
+  "413": {
+   "identifier": "Dual Wielding",
+   "display_name": "Dual Wielding",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "adventurer_dual_wielding"
+   ]
+  },
+  "347": {
+   "identifier": "Scholar Bag",
+   "display_name": "Scholar Bag",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "mage_scholar_bag"
+   ]
+  },
+  "403": {
+   "identifier": "Puzzlebox",
+   "display_name": "Puzzlebox",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "mage_puzzlebox"
+   ]
+  },
+  "312": {
+   "identifier": "Chess Board",
+   "display_name": "Chess Board",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "mage_chess_board"
+   ]
+  },
+  "313": {
+   "identifier": "White Pawn",
+   "display_name": "White Pawn",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "mage_white_pawn"
+   ]
+  },
+  "314": {
+   "identifier": "Black Pawn",
+   "display_name": "Black Pawn",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "mage_black_pawn"
+   ]
+  },
+  "315": {
+   "identifier": "White Knight",
+   "display_name": "White Knight",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "mage_white_knight"
+   ]
+  },
+  "316": {
+   "identifier": "Black Knight",
+   "display_name": "Black Knight",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "mage_black_knight"
+   ]
+  },
+  "317": {
+   "identifier": "White Bishop",
+   "display_name": "White Bishop",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "mage_white_bishop"
+   ]
+  },
+  "318": {
+   "identifier": "Black Bishop",
+   "display_name": "Black Bishop",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "mage_black_bishop"
+   ]
+  },
+  "319": {
+   "identifier": "White Rook",
+   "display_name": "White Rook",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "mage_white_rook"
+   ]
+  },
+  "320": {
+   "identifier": "Black Rook",
+   "display_name": "Black Rook",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "mage_black_rook"
+   ]
+  },
+  "321": {
+   "identifier": "White Queen",
+   "display_name": "White Queen",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "unknown_white_queen"
+   ]
+  },
+  "322": {
+   "identifier": "Black Queen",
+   "display_name": "Black Queen",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "unknown_black_queen"
+   ]
+  },
+  "323": {
+   "identifier": "White King",
+   "display_name": "White King",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "unknown_white_king"
+   ]
+  },
+  "324": {
+   "identifier": "Black King",
+   "display_name": "Black King",
+   "type_csv": "Chess Piece",
+   "type_display": "Chess Piece",
+   "aliases": [
+    "unknown_black_king"
+   ]
+  },
+  "422": {
+   "identifier": "Wand",
+   "display_name": "Wand of Equilibrium",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Wand of Equilibrium",
+    "mage_wand_of_equilibrium"
+   ]
+  },
+  "435": {
+   "identifier": "Book of Basics",
+   "display_name": "Magic For Dummies",
+   "type_csv": "Book",
+   "type_display": "Book",
+   "aliases": [
+    "Magic For Dummies",
+    "mage_magic_for_dummies"
+   ]
+  },
+  "339": {
+   "identifier": "Cupcake",
+   "display_name": "Cupcake",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "cupcake"
+   ]
+  },
+  "325": {
+   "identifier": "Spell Scroll Ice",
+   "display_name": "Spell Scroll: Ice Block ",
+   "type_csv": "Spell",
+   "type_display": "Spell",
+   "aliases": [
+    "Spell Scroll: Ice Block "
+   ]
+  },
+  "326": {
+   "identifier": "Spell Scroll Nature",
+   "display_name": "Spell Scroll: Regrowth",
+   "type_csv": "Spell",
+   "type_display": "Spell",
+   "aliases": [
+    "Spell Scroll: Regrowth",
+    "mage_spell_scroll_regrowth"
+   ]
+  },
+  "327": {
+   "identifier": "Spell Scroll Light",
+   "display_name": "Spell Scroll: Blessing of Purity",
+   "type_csv": "Spell",
+   "type_display": "Spell",
+   "aliases": [
+    "Spell Scroll: Blessing of Purity",
+    "mage_spell_scroll_blessing_of_purity"
+   ]
+  },
+  "328": {
+   "identifier": "Spell Scroll Dark",
+   "display_name": "Spell Scroll: Dark Frenzy",
+   "type_csv": "Spell",
+   "type_display": "Spell",
+   "aliases": [
+    "Spell Scroll: Dark Frenzy",
+    "mage_spell_scroll_dark_frenzy"
+   ]
+  },
+  "329": {
+   "identifier": "Book of Nature",
+   "display_name": "Nature Chronicles: Trees",
+   "type_csv": "Book",
+   "type_display": "Book",
+   "aliases": [
+    "Nature Chronicles: Trees",
+    "mage_nature_chronicles_trees"
+   ]
+  },
+  "330": {
+   "identifier": "Book of Darkness",
+   "display_name": "Encyclopspedia of Darkness",
+   "type_csv": "Book",
+   "type_display": "Book",
+   "aliases": [
+    "Encyclopspedia of Darkness",
+    "mage_encyclopspedia_of_darkness"
+   ]
+  },
+  "57": {
+   "identifier": "Book of Light",
+   "display_name": "Scripture of Light ",
+   "type_csv": "Book",
+   "type_display": "Book",
+   "aliases": [
+    "Scripture of Light "
+   ]
+  },
+  "179": {
+   "identifier": "Book of Ice",
+   "display_name": "Frieren’s Guide to Ice",
+   "type_csv": "Book",
+   "type_display": "Book",
+   "aliases": [
+    "Frieren’s Guide to Ice"
+   ]
+  },
+  "331": {
+   "identifier": "Book of Ice New",
+   "display_name": "Book of Ice New",
+   "type_csv": "Book",
+   "type_display": "Book",
+   "aliases": []
+  },
+  "332": {
+   "identifier": "Magic Mirror",
+   "display_name": "Cold Mirror",
+   "type_csv": "Spell",
+   "type_display": "Spell",
+   "aliases": [
+    "Cold Mirror",
+    "mage_cold_mirror"
+   ]
+  },
+  "333": {
+   "identifier": "Ice Flower",
+   "display_name": "Ice Flower",
+   "type_csv": "Spell",
+   "type_display": "Spell",
+   "aliases": [
+    "unknown_ice_flower"
+   ]
+  },
+  "334": {
+   "identifier": "Light Flower",
+   "display_name": "Lantern Berry",
+   "type_csv": "Spell",
+   "type_display": "Spell",
+   "aliases": [
+    "Lantern Berry",
+    "unknown_lantern_berry"
+   ]
+  },
+  "335": {
+   "identifier": "Death Lotus",
+   "display_name": "Death Lotus",
+   "type_csv": "Spell",
+   "type_display": "Spell",
+   "aliases": [
+    "unknown_death_lotus"
+   ]
+  },
+  "348": {
+   "identifier": "Null Blade",
+   "display_name": "Null Blade",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "unknown_null_blade"
+   ]
+  },
+  "420": {
+   "identifier": "Devouring Sphere",
+   "display_name": "Devouring Sphere",
+   "type_csv": "Spell",
+   "type_display": "Spell",
+   "aliases": [
+    "unknown_devouring_sphere"
+   ]
+  },
+  "336": {
+   "identifier": "Cat Spirit",
+   "display_name": "Cat Spirit Companion",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Cat Spirit Companion",
+    "unknown_cat_spirit_companion"
+   ]
+  },
+  "337": {
+   "identifier": "Owl Spirit",
+   "display_name": "Owl Spirit Companion",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Owl Spirit Companion",
+    "unknown_owl_spirit_companion"
+   ]
+  },
+  "338": {
+   "identifier": "Badger Spirit",
+   "display_name": "Badger Spirit Companion",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Badger Spirit Companion",
+    "unknown_badger_spirit_companion"
+   ]
+  },
+  "436": {
+   "identifier": "Prismatic Wand",
+   "display_name": "Prismatic Wand",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "mage_prismatic_wand"
+   ]
+  },
+  "340": {
+   "identifier": "Cupcake Goobert",
+   "display_name": "Cupcake Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "unknown_cupcake_goobert"
+   ]
+  },
+  "416": {
+   "identifier": "Rainbow Goobert Mage",
+   "display_name": "Rainbow Goobert Omnicolor Sugargoo ",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Rainbow Goobert Omnicolor Sugargoo "
+   ]
+  },
+  "349": {
+   "identifier": "Cupcake Staff",
+   "display_name": "Cupcake Staff",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "unknown_cupcake_staff"
+   ]
+  },
+  "341": {
+   "identifier": "Mage Hat",
+   "display_name": "Mage Hat",
+   "type_csv": "Helmet",
+   "type_display": "Helmet",
+   "aliases": [
+    "mage_mage_hat"
+   ]
+  },
+  "404": {
+   "identifier": "Puzzlebag L",
+   "display_name": "Puzzlebag of Love",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "Puzzlebag of Love",
+    "mage_puzzlebag_of_love"
+   ]
+  },
+  "405": {
+   "identifier": "Puzzlebag S",
+   "display_name": "Puzzlebag of Improvement",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "Puzzlebag of Improvement",
+    "mage_puzzlebag_of_improvement"
+   ]
+  },
+  "406": {
+   "identifier": "Puzzlebag Z",
+   "display_name": "Puzzlebag of Ruin",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "Puzzlebag of Ruin",
+    "mage_puzzlebag_of_ruin"
+   ]
+  },
+  "407": {
+   "identifier": "Puzzlebag T",
+   "display_name": "Puzzlebag of Energy",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "Puzzlebag of Energy",
+    "mage_puzzlebag_of_energy"
+   ]
+  },
+  "408": {
+   "identifier": "Puzzlebag J",
+   "display_name": "Puzzlebag of Endurance",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "Puzzlebag of Endurance",
+    "mage_puzzlebag_of_endurance"
+   ]
+  },
+  "342": {
+   "identifier": "Shiny Mantle",
+   "display_name": "Shiny Mantle",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "mage_shiny_mantle"
+   ]
+  },
+  "343": {
+   "identifier": "Spirit Bells",
+   "display_name": "Spirit Bells",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "mage_spirit_bells"
+   ]
+  },
+  "344": {
+   "identifier": "Water Elemental",
+   "display_name": "Water Elemental",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "mage_water_elemental"
+   ]
+  },
+  "345": {
+   "identifier": "Evil Hat",
+   "display_name": "Harold, the Hateful Hat",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Harold, the Hateful Hat",
+    "mage_harold_the_hateful_hat"
+   ]
+  },
+  "346": {
+   "identifier": "Rainbow Potion",
+   "display_name": "Rainbow Potion",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "mage_rainbow_potion"
+   ]
+  },
+  "368": {
+   "identifier": "Bag of Giving",
+   "display_name": "Bag of Giving",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "adventurer_bag_of_giving"
+   ]
+  },
+  "410": {
+   "identifier": "Sewing Case",
+   "display_name": "Sewing Case",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "adventurer_sewing_case"
+   ]
+  },
+  "380": {
+   "identifier": "Twine",
+   "display_name": "Twine",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "adventurer_twine"
+   ]
+  },
+  "381": {
+   "identifier": "Rope",
+   "display_name": "Rope",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "rope"
+   ]
+  },
+  "434": {
+   "identifier": "Hero Shield",
+   "display_name": "Hero Shield",
+   "type_csv": "Shield",
+   "type_display": "Shield",
+   "aliases": [
+    "hero_shield"
+   ]
+  },
+  "395": {
+   "identifier": "Boomerang",
+   "display_name": "Boomerang",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "adventurer_boomerang"
+   ]
+  },
+  "396": {
+   "identifier": "Piggy of Riches",
+   "display_name": "Piggy of Riches",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "adventurer_piggy_of_riches"
+   ]
+  },
+  "433": {
+   "identifier": "Employee Uniform",
+   "display_name": "Employee Uniform",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "adventurer_employee_uniform"
+   ]
+  },
+  "394": {
+   "identifier": "Big Bloodthorne",
+   "display_name": "Impractically Large Bloodthorne",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "Impractically Large Bloodthorne",
+    "unknown_impractically_large_bloodthorne"
+   ]
+  },
+  "397": {
+   "identifier": "Heart Shield",
+   "display_name": "Heart Shield",
+   "type_csv": "Shield",
+   "type_display": "Shield",
+   "aliases": [
+    "unknown_heart_shield"
+   ]
+  },
+  "398": {
+   "identifier": "Dragon Knight",
+   "display_name": "Dragon Knight",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "unknown_dragon_knight"
+   ]
+  },
+  "399": {
+   "identifier": "Broccoli",
+   "display_name": "Broccoli",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "adventurer_broccoli"
+   ]
+  },
+  "432": {
+   "identifier": "Lootbox",
+   "display_name": "Treasure Chest",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Treasure Chest",
+    "adventurer_treasure_chest"
+   ]
+  },
+  "400": {
+   "identifier": "Broccoli Goobert",
+   "display_name": "Broccoli Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "adventurer_broccoli_goobert"
+   ]
+  },
+  "401": {
+   "identifier": "Rainbow Goobert Adventurer",
+   "display_name": "Rainbow Goobert Gigabrocolomega ",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Rainbow Goobert Gigabrocolomega "
+   ]
+  },
+  "402": {
+   "identifier": "Scissorswords",
+   "display_name": "Scissorswords",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "unknown_scissorswords"
+   ]
+  },
+  "417": {
+   "identifier": "Long Spear",
+   "display_name": "Very Long Spear",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "Very Long Spear",
+    "adventurer_very_long_spear"
+   ]
+  },
+  "418": {
+   "identifier": "Daggerang",
+   "display_name": "Daggerang",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "adventurer_daggerang"
+   ]
+  },
+  "419": {
+   "identifier": "Jynx Staff",
+   "display_name": "Jynx Staff",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "unknown_jynx_staff"
+   ]
+  },
+  "375": {
+   "identifier": "Fedora",
+   "display_name": "Fedora",
+   "type_csv": "Helmet",
+   "type_display": "Helmet",
+   "aliases": [
+    "adventurer_fedora"
+   ]
+  },
+  "376": {
+   "identifier": "Scale",
+   "display_name": "Scale",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "adventurer_scale"
+   ]
+  },
+  "377": {
+   "identifier": "Mercury Elemental",
+   "display_name": "Mercury Elemental",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "adventurer_mercury_elemental"
+   ]
+  },
+  "378": {
+   "identifier": "Turtle",
+   "display_name": "Turtle",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "adventurer_turtle"
+   ]
+  },
+  "379": {
+   "identifier": "Ukulele",
+   "display_name": "Ukulele",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "adventurer_ukulele"
+   ]
+  },
+  "440": {
+   "identifier": "Engineer Box",
+   "display_name": "Port-O-Charger",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "Port-O-Charger",
+    "engineer_port_o_charger"
+   ]
+  },
+  "441": {
+   "identifier": "Engineer Bag 2",
+   "display_name": "Box of Cogs",
+   "type_csv": "Bag",
+   "type_display": "Bag",
+   "aliases": [
+    "Box of Cogs",
+    "engineer_box_of_cogs"
+   ]
+  },
+  "442": {
+   "identifier": "Battery",
+   "display_name": "Battery",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_battery"
+   ]
+  },
+  "443": {
+   "identifier": "Resistor",
+   "display_name": "Resistor",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_resistor"
+   ]
+  },
+  "444": {
+   "identifier": "Cog",
+   "display_name": "Cog",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_cog"
+   ]
+  },
+  "445": {
+   "identifier": "Coil",
+   "display_name": "Coil",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_coil"
+   ]
+  },
+  "446": {
+   "identifier": "Charge Splitter",
+   "display_name": "Charge Splitter",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_charge_splitter"
+   ]
+  },
+  "466": {
+   "identifier": "Slice of Bread",
+   "display_name": "Slice of Bread",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "engineer_slice_of_bread"
+   ]
+  },
+  "467": {
+   "identifier": "Slice of Toast",
+   "display_name": "Slice of Toast",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "engineer_slice_of_toast"
+   ]
+  },
+  "468": {
+   "identifier": "Toast Goobert",
+   "display_name": "Toast Goobert",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "engineer_toast_goobert"
+   ]
+  },
+  "469": {
+   "identifier": "Rainbow Goobert Engineer",
+   "display_name": "Rainbow Goobert Fluffyloaf Prismacrust",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Rainbow Goobert Fluffyloaf Prismacrust",
+    "engineer_rainbow_goobert_fluffyloaf_prismacrust"
+   ]
+  },
+  "447": {
+   "identifier": "Wrench",
+   "display_name": "Wrench",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "engineer_wrench"
+   ]
+  },
+  "448": {
+   "identifier": "Electric Torch",
+   "display_name": "Electric Torch",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_electric_torch"
+   ]
+  },
+  "449": {
+   "identifier": "Robodog",
+   "display_name": "Shovel-B01 3000",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "Shovel-B01 3000",
+    "engineer_shovel_b01_3000"
+   ]
+  },
+  "450": {
+   "identifier": "Mecha Bat",
+   "display_name": "Mecha Bat",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "engineer_mecha_bat"
+   ]
+  },
+  "470": {
+   "identifier": "Bazooka",
+   "display_name": "Stuff-Throwinator",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Stuff-Throwinator",
+    "engineer_stuff_throwinator"
+   ]
+  },
+  "471": {
+   "identifier": "Lightning Staff",
+   "display_name": "Lightning Staff",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "engineer_lightning_staff"
+   ]
+  },
+  "472": {
+   "identifier": "Generator",
+   "display_name": "Generator",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_generator"
+   ]
+  },
+  "473": {
+   "identifier": "Chainsaw",
+   "display_name": "Chainsaw",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "engineer_chainsaw"
+   ]
+  },
+  "474": {
+   "identifier": "Poison Grenade",
+   "display_name": "Poison Grenade",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_poison_grenade"
+   ]
+  },
+  "475": {
+   "identifier": "Con-Trap-Tron",
+   "display_name": "Con-Trap-Tron",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_con_trap_tron"
+   ]
+  },
+  "476": {
+   "identifier": "Spring Loader",
+   "display_name": "Spring Loader",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_spring_loader"
+   ]
+  },
+  "477": {
+   "identifier": "Eat-o-matic",
+   "display_name": "Eat-o-matic",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_eat_o_matic"
+   ]
+  },
+  "516": {
+   "identifier": "Thunder Drake",
+   "display_name": "Thunder Drake",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "engineer_thunder_drake"
+   ]
+  },
+  "451": {
+   "identifier": "Tesla Coil",
+   "display_name": "Tesla Coil",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_tesla_coil"
+   ]
+  },
+  "452": {
+   "identifier": "Mana Crystal",
+   "display_name": "Mana Crystal",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_mana_crystal"
+   ]
+  },
+  "453": {
+   "identifier": "Bionic Armor",
+   "display_name": "Mecha Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "Mecha Armor",
+    "engineer_mecha_armor"
+   ]
+  },
+  "454": {
+   "identifier": "Laboratory",
+   "display_name": "Laboratory",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_laboratory"
+   ]
+  },
+  "455": {
+   "identifier": "Hypercube",
+   "display_name": "Hypercube",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_hypercube"
+   ]
+  },
+  "456": {
+   "identifier": "Gold Cube",
+   "display_name": "Gold Cube",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_gold_cube"
+   ]
+  },
+  "457": {
+   "identifier": "Bismuth Cube",
+   "display_name": "Bismuth Cube",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_bismuth_cube"
+   ]
+  },
+  "458": {
+   "identifier": "Chrome Cube",
+   "display_name": "Chromium Cube",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Chromium Cube",
+    "engineer_chromium_cube"
+   ]
+  },
+  "459": {
+   "identifier": "Plastic Cube",
+   "display_name": "Plastic Cube",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "engineer_plastic_cube"
+   ]
+  },
+  "460": {
+   "identifier": "Cap of Brilliance",
+   "display_name": "Cap of Brilliance",
+   "type_csv": "Helmet",
+   "type_display": "Helmet",
+   "aliases": [
+    "engineer_cap_of_brilliance"
+   ]
+  },
+  "461": {
+   "identifier": "Magitecc Armor",
+   "display_name": "Magitecc Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "engineer_magitecc_armor"
+   ]
+  },
+  "462": {
+   "identifier": "Arcane Boots",
+   "display_name": "Arcane Boots",
+   "type_csv": "Shoes",
+   "type_display": "Shoes",
+   "aliases": [
+    "engineer_arcane_boots"
+   ]
+  },
+  "463": {
+   "identifier": "Thors Hammer",
+   "display_name": "Thor’s Hammer",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "Thor’s Hammer"
+   ]
+  },
+  "464": {
+   "identifier": "Automanaton",
+   "display_name": "Automanaton",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "engineer_automanaton"
+   ]
+  },
+  "465": {
+   "identifier": "Mananana",
+   "display_name": "Mananana",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "engineer_mananana"
+   ]
+  },
+  "478": {
+   "identifier": "Gigawatz",
+   "display_name": "Gigawatz",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "engineer_gigawatz"
+   ]
+  },
+  "479": {
+   "identifier": "Perpetuum Mobile",
+   "display_name": "Perpetuum Mobile",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "engineer_perpetuum_mobile"
+   ]
+  },
+  "480": {
+   "identifier": "Critical Poison",
+   "display_name": "Critical Poison",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "critical_poison"
+   ]
+  },
+  "481": {
+   "identifier": "Burning Spikes",
+   "display_name": "Thermal Thorns",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "Thermal Thorns",
+    "berserker_thermal_thorns"
+   ]
+  },
+  "482": {
+   "identifier": "Hogus Bogus",
+   "display_name": "Hogus Bogus",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "mage_hogus_bogus"
+   ]
+  },
+  "483": {
+   "identifier": "Spin to Win",
+   "display_name": "Spin to Win",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "adventurer_spin_to_win"
+   ]
+  },
+  "484": {
+   "identifier": "Energy Conversion",
+   "display_name": "Energy Conversion",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "pyromancer_energy_conversion"
+   ]
+  },
+  "485": {
+   "identifier": "Inner Power",
+   "display_name": "Inner Power",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "ranger_inner_power"
+   ]
+  },
+  "486": {
+   "identifier": "Bewitchment",
+   "display_name": "Bewitchment",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "reaper_bewitchment"
+   ]
+  },
+  "492": {
+   "identifier": "Chess Master",
+   "display_name": "Chess Master",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "mage_chess_master"
+   ]
+  },
+  "493": {
+   "identifier": "Speak with Animals",
+   "display_name": "Speak with Animals",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "speak_with_animals"
+   ]
+  },
+  "494": {
+   "identifier": "Seal the Deal",
+   "display_name": "Seal the Deal",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "seal_the_deal"
+   ]
+  },
+  "517": {
+   "identifier": "King of the Bling",
+   "display_name": "King of the Bling",
+   "type_csv": "Skill",
+   "type_display": "Skill",
+   "aliases": [
+    "king_of_the_bling"
+   ]
+  },
+  "495": {
+   "identifier": "Wisp",
+   "display_name": "Wisp",
+   "type_csv": "Gem",
+   "type_display": "Gemstone",
+   "aliases": [
+    "wisp"
+   ]
+  },
+  "496": {
+   "identifier": "Forest Dragon",
+   "display_name": "Forest Dragon",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "forest_dragon"
+   ]
+  },
+  "497": {
+   "identifier": "War Scythe",
+   "display_name": "War Scythe",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "reaper_war_scythe"
+   ]
+  },
+  "498": {
+   "identifier": "Frog Prince",
+   "display_name": "Frog Prince",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "reaper_frog_prince"
+   ]
+  },
+  "499": {
+   "identifier": "Molten Spear2",
+   "display_name": "Blazing Spear",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "Blazing Spear",
+    "pyromancer_blazing_spear"
+   ]
+  },
+  "500": {
+   "identifier": "Phoenix2",
+   "display_name": "Enraged Phoenix",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Enraged Phoenix",
+    "pyromancer_enraged_phoenix"
+   ]
+  },
+  "501": {
+   "identifier": "Whetstone2",
+   "display_name": "Improved Whetstone",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Improved Whetstone",
+    "berserker_improved_whetstone"
+   ]
+  },
+  "502": {
+   "identifier": "Whetstone3",
+   "display_name": "Essence of Steel",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Essence of Steel",
+    "berserker_essence_of_steel"
+   ]
+  },
+  "503": {
+   "identifier": "Steel Dragon",
+   "display_name": "Panzer Dragon",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Panzer Dragon",
+    "berserker_panzer_dragon"
+   ]
+  },
+  "504": {
+   "identifier": "Halberd",
+   "display_name": "Halberd",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "berserker_halberd"
+   ]
+  },
+  "505": {
+   "identifier": "Magic Ring",
+   "display_name": "Magic Ring",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "adventurer_magic_ring"
+   ]
+  },
+  "506": {
+   "identifier": "Superior Ring",
+   "display_name": "Superior Ring",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "adventurer_superior_ring"
+   ]
+  },
+  "507": {
+   "identifier": "Broccotree",
+   "display_name": "Broccotree",
+   "type_csv": "Food",
+   "type_display": "Food",
+   "aliases": [
+    "adventurer_broccotree"
+   ]
+  },
+  "508": {
+   "identifier": "Cupcake Dragon",
+   "display_name": "Cupdrake",
+   "type_csv": "Ranged Weapon",
+   "type_display": "Ranged Weapon",
+   "aliases": [
+    "Cupdrake",
+    "mage_cupdrake"
+   ]
+  },
+  "509": {
+   "identifier": "Wand of Dissonance",
+   "display_name": "Wand of Dissonance",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "mage_wand_of_dissonance"
+   ]
+  },
+  "511": {
+   "identifier": "Gold Armor",
+   "display_name": "Gold Armor",
+   "type_csv": "Armor",
+   "type_display": "Armor",
+   "aliases": [
+    "gold_armor"
+   ]
+  },
+  "512": {
+   "identifier": "Pine Protector",
+   "display_name": "Pine Protector",
+   "type_csv": "Shield",
+   "type_display": "Shield",
+   "aliases": [
+    "pine_protector"
+   ]
+  },
+  "513": {
+   "identifier": "Onion Cutter",
+   "display_name": "Stankus’ Toothpick",
+   "type_csv": "Melee Weapon",
+   "type_display": "Melee Weapon",
+   "aliases": [
+    "Stankus’ Toothpick"
+   ]
+  },
+  "514": {
+   "identifier": "Pot",
+   "display_name": "Boiling Pot",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Boiling Pot",
+    "boiling_pot"
+   ]
+  },
+  "515": {
+   "identifier": "Cog Badge",
+   "display_name": "Cog Badge",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "cog_badge"
+   ]
+  },
+  "487": {
+   "identifier": "Furcifer Prime",
+   "display_name": "Furcifer Prime Subscription",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "Furcifer Prime Subscription",
+    "furcifer_prime_subscription"
+   ]
+  },
+  "488": {
+   "identifier": "Angel Crystal",
+   "display_name": "Angel Crystal",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "angel_crystal"
+   ]
+  },
+  "489": {
+   "identifier": "Thorn Elemental",
+   "display_name": "Thorn Elemental",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "thorn_elemental"
+   ]
+  },
+  "490": {
+   "identifier": "Lightning Potion",
+   "display_name": "Lightning in a Bottle",
+   "type_csv": "Potion",
+   "type_display": "Potion",
+   "aliases": [
+    "Lightning in a Bottle",
+    "lightning_in_a_bottle"
+   ]
+  },
+  "491": {
+   "identifier": "Sloth",
+   "display_name": "Sloth",
+   "type_csv": "Pet",
+   "type_display": "Pet",
+   "aliases": [
+    "sloth"
+   ]
+  },
+  "518": {
+   "identifier": "Time Pendant",
+   "display_name": "Time Pendant",
+   "type_csv": "Accessory",
+   "type_display": "Accessory",
+   "aliases": [
+    "time_pendant"
+   ]
+  }
+ },
+ "by_identifier": {
+  "Stone": 0,
+  "Wooden Sword": 1,
+  "Pan": 2,
+  "Broom": 3,
+  "Wooden Buckler": 4,
+  "Banana": 5,
+  "Garlic": 6,
+  "Healing Herbs": 7,
+  "Walrus Tusk": 8,
+  "Piggybank": 9,
+  "Whetstone": 10,
+  "Pocket Sand": 20,
+  "Lump of Coal": 191,
+  "Shiny Shell": 275,
+  "Leather Bag": 11,
+  "Hammer": 12,
+  "Spear": 14,
+  "Dagger": 15,
+  "Spiked Shield": 16,
+  "Leather Armor": 17,
+  "Gloves of Haste": 18,
+  "Health Potion": 19,
+  "Blueberries": 22,
+  "Goobert": 23,
+  "Bag of Stones": 13,
+  "Customer Card": 25,
+  "Amulet Unidentified": 263,
+  "Amulet of Life": 264,
+  "Amulet of Steel": 265,
+  "Amulet of Feasting": 266,
+  "Amulet of Darkness": 267,
+  "Amulet of Agility": 268,
+  "Amulet of the Wild": 269,
+  "Amulet of Alchemy": 270,
+  "Amulet of Fortune": 437,
+  "Amulet of Light": 510,
+  "Fanny Pack": 26,
+  "Coins": 126,
+  "Shovel": 183,
+  "Burning Coal": 207,
+  "Torch": 208,
+  "Shell Totem": 276,
+  "Shelly": 374,
+  "Shepherds Crook": 351,
+  "Thorn Whip": 27,
+  "Hungry Blade": 28,
+  "Leather Boots": 34,
+  "Leather Helm": 127,
+  "Pestilence Flask": 36,
+  "Stone Skin Potion": 37,
+  "Flute": 40,
+  "Mana Orb": 41,
+  "Corrupted Crystal": 160,
+  "Oil Lamp": 277,
+  "Unstable Recombobulator": 280,
+  "Snowman": 353,
+  "Snowball": 352,
+  "Stamina Sack": 42,
+  "Hero Sword": 29,
+  "Magic Staff": 32,
+  "Strong Health Potion": 35,
+  "Poison Dagger": 30,
+  "Claws of Attack": 118,
+  "Burning Torch": 209,
+  "Platin Customer Card": 216,
+  "Mana Potion": 172,
+  "Sandbag": 391,
+  "Box of Prosperity": 278,
+  "Holdall": 372,
+  "Rib Saw Blade": 43,
+  "Holy Armor": 58,
+  "Shield of Valor": 51,
+  "Heroic Potion": 59,
+  "Pineapple": 60,
+  "Blood Amulet": 48,
+  "Ruby Egg": 62,
+  "Jynx torquilla": 81,
+  "Vampiric Potion": 174,
+  "Lucky Cat": 273,
+  "Potion Belt": 85,
+  "Bloody Dagger": 45,
+  "Strong Heroic Potion": 55,
+  "Strong Stone Skin Potion": 46,
+  "Vampiric Armor": 50,
+  "Blood Goobert": 54,
+  "Steel Goobert": 52,
+  "Eggscalibur": 125,
+  "Manathirst": 69,
+  "Spectral Dagger": 70,
+  "Hero Longsword": 82,
+  "Falcon Blade": 83,
+  "Pandamonium": 161,
+  "Evil Cap": 206,
+  "Magic Torch": 215,
+  "Strong Mana Potion": 173,
+  "Stone Armor": 237,
+  "Stone Helm": 238,
+  "Stone Gloves": 239,
+  "Serpent Staff": 258,
+  "Stone Shoes": 354,
+  "Poison Spear": 373,
+  "Snow Stick": 366,
+  "Fanfare": 61,
+  "Lightsaber": 63,
+  "Protective Purse": 66,
+  "Fancy Fencing Rapier": 71,
+  "Djinn Lamp": 73,
+  "Greatsword": 128,
+  "Crown": 217,
+  "Wolpertinger": 231,
+  "Heart Container": 232,
+  "Divine Potion": 176,
+  "Rainbow Orb": 272,
+  "Bloodthorne": 47,
+  "Crossblades": 84,
+  "Ruby Whelp": 64,
+  "Vampiric Gloves": 49,
+  "Darksaber": 72,
+  "Light Goobert": 53,
+  "Holy Spear": 218,
+  "Moon Shield": 227,
+  "Corrupted Armor": 229,
+  "Moon Armor": 226,
+  "Heart of Darkness": 244,
+  "Thornbloom": 260,
+  "King Crown": 261,
+  "King Goobert": 262,
+  "Stone Golem": 271,
+  "Prismatic Sword": 257,
+  "Katana": 355,
+  "Winged Boots": 384,
+  "Paradise Birb": 392,
+  "Random Loadout Bag": 281,
+  "Star of Courage": 282,
+  "Rainbow Badge": 250,
+  "Stone Badge": 251,
+  "Leaf Badge": 246,
+  "Skull Badge": 247,
+  "Wolf Badge": 248,
+  "Flame Badge": 249,
+  "Puzzle Badge": 409,
+  "Magic Badge": 350,
+  "Twine Badge": 411,
+  "Artifact Stone Cold": 138,
+  "Vampiric Scythe": 139,
+  "Villain Sword": 140,
+  "Skull": 156,
+  "Artifact Stone Heat": 210,
+  "Present": 213,
+  "Gingerbread Man": 214,
+  "Pumpkin": 157,
+  "Dancing Dragon": 230,
+  "Cubert": 256,
+  "Stable Recombobulator": 279,
+  "Artifact Stone Death": 283,
+  "Ghost": 284,
+  "Time Dilator": 285,
+  "Pop": 308,
+  "Cthulhu": 309,
+  "Snowcake": 367,
+  "Little Mimic": 371,
+  "Bomb": 387,
+  "Repeater": 393,
+  "Box of Riches": 112,
+  "Chipped Ruby": 86,
+  "Flawed Ruby": 87,
+  "Regular Ruby": 88,
+  "Flawless Ruby": 89,
+  "Perfect Ruby": 90,
+  "Chipped Sapphire": 91,
+  "Flawed Sapphire": 92,
+  "Regular Sapphire": 93,
+  "Flawless Sapphire": 94,
+  "Perfect Sapphire": 95,
+  "Chipped Emerald": 101,
+  "Flawed Emerald": 102,
+  "Regular Emerald": 103,
+  "Flawless Emerald": 104,
+  "Perfect Emerald": 105,
+  "Chipped Topaz": 96,
+  "Flawed Topaz": 97,
+  "Regular Topaz": 98,
+  "Flawless Topaz": 99,
+  "Perfect Topaz": 100,
+  "Chipped Amethyst": 106,
+  "Flawed Amethyst": 107,
+  "Regular Amethyst": 108,
+  "Flawless Amethyst": 109,
+  "Perfect Amethyst": 110,
+  "Ranger Bag": 67,
+  "Vineweave Basket": 252,
+  "Lucky Clover": 24,
+  "Carrot": 124,
+  "Shortbow": 182,
+  "Acorn Collar": 39,
+  "Bow and Arrow": 31,
+  "Thorn Shortbow": 233,
+  "Lucky Shortbow": 234,
+  "Poison Shortbow": 235,
+  "Lucky Piggy": 119,
+  "Carrot Goobert": 168,
+  "Thorn Bow": 192,
+  "Lucky Bow": 193,
+  "Poison Bow": 194,
+  "Critwood Staff": 33,
+  "Snowmaster": 424,
+  "Vampiric Collar": 429,
+  "Magic Collar": 430,
+  "Holy Collar": 431,
+  "Rainbow Goobert Ranger": 169,
+  "Piercing Arrow": 141,
+  "Yggdrasil Leaf": 142,
+  "Poison Ivy": 145,
+  "Mega Clover": 159,
+  "Bowl of Treats": 162,
+  "Rat": 163,
+  "Squirrel": 164,
+  "Hedgehog": 165,
+  "Squirrel Archer": 310,
+  "Rat Chef": 311,
+  "Hyper Hedgehog": 423,
+  "Storage Coffin": 68,
+  "Relic Case": 253,
+  "Fly Agaric": 21,
+  "Deck of Cards": 75,
+  "The Lovers": 77,
+  "Ace of Spades": 76,
+  "Reverse": 241,
+  "White-Eyes Blue Dragon": 78,
+  "The Fool": 240,
+  "Holo Fire Lizard": 79,
+  "Joker": 245,
+  "Darkest Lotus": 80,
+  "Toad": 274,
+  "Death Scythe": 44,
+  "Demonic Flask": 65,
+  "Poison Goobert": 38,
+  "Staff of Unhealing": 56,
+  "Strong Pestilence Flask": 170,
+  "Ruby Chonk": 111,
+  "Doom Cap": 295,
+  "Crow": 421,
+  "Poison Frog": 427,
+  "Rainbow Goobert": 74,
+  "Cursed Hair Comb": 143,
+  "Mr Struggles": 144,
+  "Cursed Dagger": 146,
+  "Snake": 166,
+  "Cauldron": 167,
+  "Mrs Struggles": 242,
+  "Miss Fortune": 243,
+  "Strong Demonic Flask": 171,
+  "Strong Vampiric Potion": 175,
+  "Strong Divine Potion": 177,
+  "Fire Pit": 113,
+  "Portable Altar": 254,
+  "Flame": 114,
+  "Chili Pepper": 117,
+  "Draconic Orb": 120,
+  "Phoenix": 115,
+  "Burning Sword": 228,
+  "Burning Blade": 116,
+  "Sun Armor": 224,
+  "Sun Shield": 225,
+  "Molten Dagger": 211,
+  "Molten Spear": 212,
+  "Staff of Fire": 121,
+  "Flame Whip": 122,
+  "Chili Goobert": 205,
+  "Obsidian Dragon": 123,
+  "Molten Greatsword": 425,
+  "Fire Shelly": 426,
+  "Rainbow Goobert Pyromancer": 219,
+  "Friendly Fire": 154,
+  "Burning Banner": 155,
+  "Dark Lantern": 158,
+  "Frozen Flame": 185,
+  "Dragon Nest": 195,
+  "Spell Scroll Frostbolt": 178,
+  "Ice Armor": 180,
+  "Frozen Buckler": 181,
+  "Frostbite": 184,
+  "Ice Dragon": 236,
+  "Emerald Egg": 196,
+  "Emerald Whelp": 197,
+  "Sapphire Egg": 198,
+  "Sapphire Whelp": 199,
+  "Amethyst Egg": 200,
+  "Amethyst Whelp": 201,
+  "Berserker Bag": 129,
+  "Toolbox": 255,
+  "Forging Hammer": 130,
+  "Axe": 132,
+  "Spiked Collar": 131,
+  "Cheese": 203,
+  "Double Axe": 133,
+  "Chain Whip": 134,
+  "Dragonscale Armor": 135,
+  "Dragon Claws": 136,
+  "Dragonskin Boots": 153,
+  "Busted Blade": 152,
+  "Spiked Staff": 259,
+  "Cheese Goobert": 204,
+  "Spiked Wall": 428,
+  "Rainbow Goobert Berserker": 220,
+  "Anvil": 147,
+  "Deer Totem": 148,
+  "Wolf Emblem": 137,
+  "Shaman Mask": 186,
+  "Brass Knuckles": 202,
+  "Courage Puppy": 149,
+  "Wisdom Puppy": 150,
+  "Power Puppy": 151,
+  "Armored Courage Puppy": 221,
+  "Armored Wisdom Puppy": 222,
+  "Armored Power Puppy": 223,
+  "Badger Rune": 187,
+  "Elephant Rune": 188,
+  "Hawk Rune": 189,
+  "Tiger Rune": 190,
+  "Unidentified Skill": 439,
+  "Just Stats": 362,
+  "Spicy Banana": 287,
+  "Smelly Barrier": 288,
+  "Piggy Pinata": 290,
+  "Investment Opportunity": 291,
+  "Slime Time": 297,
+  "Goobling": 296,
+  "Smithing For Dummies": 307,
+  "Uniquely Unique": 364,
+  "Dig Deeper": 369,
+  "Knife to Meet You": 370,
+  "Extra Bags": 292,
+  "Shielded": 299,
+  "Stoned": 300,
+  "Thornburst": 365,
+  "Heavy Drinking": 356,
+  "Mana Mastery": 305,
+  "Power of the Moon": 306,
+  "Girl Power": 359,
+  "Blood Manipulation": 360,
+  "Echoing Battlecry": 383,
+  "Enchanted Weapons": 385,
+  "No Rush Please": 386,
+  "Double Rainbow": 388,
+  "False Life": 390,
+  "Fortunas Kiss": 438,
+  "More Stats": 363,
+  "Bagtacular": 361,
+  "Buy the Holy Light": 357,
+  "Hardwood": 301,
+  "Time Melting": 382,
+  "Full Body Protection": 389,
+  "Markswoman": 294,
+  "Acorn Ace": 286,
+  "Mushroom Farm": 289,
+  "Heart of the Cards": 358,
+  "Dark Ritual": 304,
+  "Extra Angy": 293,
+  "Dragon Set": 303,
+  "Everburning": 298,
+  "Solaris": 302,
+  "Arcane Intellect": 414,
+  "Ultima": 415,
+  "Level Up": 412,
+  "Dual Wielding": 413,
+  "Scholar Bag": 347,
+  "Puzzlebox": 403,
+  "Chess Board": 312,
+  "White Pawn": 313,
+  "Black Pawn": 314,
+  "White Knight": 315,
+  "Black Knight": 316,
+  "White Bishop": 317,
+  "Black Bishop": 318,
+  "White Rook": 319,
+  "Black Rook": 320,
+  "White Queen": 321,
+  "Black Queen": 322,
+  "White King": 323,
+  "Black King": 324,
+  "Wand": 422,
+  "Book of Basics": 435,
+  "Cupcake": 339,
+  "Spell Scroll Ice": 325,
+  "Spell Scroll Nature": 326,
+  "Spell Scroll Light": 327,
+  "Spell Scroll Dark": 328,
+  "Book of Nature": 329,
+  "Book of Darkness": 330,
+  "Book of Light": 57,
+  "Book of Ice": 179,
+  "Book of Ice New": 331,
+  "Magic Mirror": 332,
+  "Ice Flower": 333,
+  "Light Flower": 334,
+  "Death Lotus": 335,
+  "Null Blade": 348,
+  "Devouring Sphere": 420,
+  "Cat Spirit": 336,
+  "Owl Spirit": 337,
+  "Badger Spirit": 338,
+  "Prismatic Wand": 436,
+  "Cupcake Goobert": 340,
+  "Rainbow Goobert Mage": 416,
+  "Cupcake Staff": 349,
+  "Mage Hat": 341,
+  "Puzzlebag L": 404,
+  "Puzzlebag S": 405,
+  "Puzzlebag Z": 406,
+  "Puzzlebag T": 407,
+  "Puzzlebag J": 408,
+  "Shiny Mantle": 342,
+  "Spirit Bells": 343,
+  "Water Elemental": 344,
+  "Evil Hat": 345,
+  "Rainbow Potion": 346,
+  "Bag of Giving": 368,
+  "Sewing Case": 410,
+  "Twine": 380,
+  "Rope": 381,
+  "Hero Shield": 434,
+  "Boomerang": 395,
+  "Piggy of Riches": 396,
+  "Employee Uniform": 433,
+  "Big Bloodthorne": 394,
+  "Heart Shield": 397,
+  "Dragon Knight": 398,
+  "Broccoli": 399,
+  "Lootbox": 432,
+  "Broccoli Goobert": 400,
+  "Rainbow Goobert Adventurer": 401,
+  "Scissorswords": 402,
+  "Long Spear": 417,
+  "Daggerang": 418,
+  "Jynx Staff": 419,
+  "Fedora": 375,
+  "Scale": 376,
+  "Mercury Elemental": 377,
+  "Turtle": 378,
+  "Ukulele": 379,
+  "Engineer Box": 440,
+  "Engineer Bag 2": 441,
+  "Battery": 442,
+  "Resistor": 443,
+  "Cog": 444,
+  "Coil": 445,
+  "Charge Splitter": 446,
+  "Slice of Bread": 466,
+  "Slice of Toast": 467,
+  "Toast Goobert": 468,
+  "Rainbow Goobert Engineer": 469,
+  "Wrench": 447,
+  "Electric Torch": 448,
+  "Robodog": 449,
+  "Mecha Bat": 450,
+  "Bazooka": 470,
+  "Lightning Staff": 471,
+  "Generator": 472,
+  "Chainsaw": 473,
+  "Poison Grenade": 474,
+  "Con-Trap-Tron": 475,
+  "Spring Loader": 476,
+  "Eat-o-matic": 477,
+  "Thunder Drake": 516,
+  "Tesla Coil": 451,
+  "Mana Crystal": 452,
+  "Bionic Armor": 453,
+  "Laboratory": 454,
+  "Hypercube": 455,
+  "Gold Cube": 456,
+  "Bismuth Cube": 457,
+  "Chrome Cube": 458,
+  "Plastic Cube": 459,
+  "Cap of Brilliance": 460,
+  "Magitecc Armor": 461,
+  "Arcane Boots": 462,
+  "Thors Hammer": 463,
+  "Automanaton": 464,
+  "Mananana": 465,
+  "Gigawatz": 478,
+  "Perpetuum Mobile": 479,
+  "Critical Poison": 480,
+  "Burning Spikes": 481,
+  "Hogus Bogus": 482,
+  "Spin to Win": 483,
+  "Energy Conversion": 484,
+  "Inner Power": 485,
+  "Bewitchment": 486,
+  "Chess Master": 492,
+  "Speak with Animals": 493,
+  "Seal the Deal": 494,
+  "King of the Bling": 517,
+  "Wisp": 495,
+  "Forest Dragon": 496,
+  "War Scythe": 497,
+  "Frog Prince": 498,
+  "Molten Spear2": 499,
+  "Phoenix2": 500,
+  "Whetstone2": 501,
+  "Whetstone3": 502,
+  "Steel Dragon": 503,
+  "Halberd": 504,
+  "Magic Ring": 505,
+  "Superior Ring": 506,
+  "Broccotree": 507,
+  "Cupcake Dragon": 508,
+  "Wand of Dissonance": 509,
+  "Gold Armor": 511,
+  "Pine Protector": 512,
+  "Onion Cutter": 513,
+  "Pot": 514,
+  "Cog Badge": 515,
+  "Furcifer Prime": 487,
+  "Angel Crystal": 488,
+  "Thorn Elemental": 489,
+  "Lightning Potion": 490,
+  "Sloth": 491,
+  "Time Pendant": 518
+ },
+ "by_display": {
+  "Stone": 0,
+  "Wooden Sword": 1,
+  "Pan": 2,
+  "Broom": 3,
+  "Wooden Buckler": 4,
+  "Banana": 5,
+  "Garlic": 6,
+  "Healing Herbs": 7,
+  "Walrus Tusk": 8,
+  "Piggybank": 9,
+  "Whetstone": 10,
+  "Pocket Sand": 20,
+  "Lump of Coal": 191,
+  "Shiny Shell": 275,
+  "Leather Bag": 11,
+  "Hammer": 12,
+  "Spear": 14,
+  "Dagger": 15,
+  "Spiked Shield": 16,
+  "Leather Armor": 17,
+  "Gloves of Haste": 18,
+  "Health Potion": 19,
+  "Blueberries": 22,
+  "Goobert": 23,
+  "Bag of Stones": 13,
+  "Customer Card": 25,
+  "Unidentified Amulet": 263,
+  "Amulet of Life": 264,
+  "Amulet of Steel": 265,
+  "Amulet of Feasting": 266,
+  "Amulet of Darkness": 267,
+  "Amulet of Energy": 268,
+  "Amulet of the Wild": 269,
+  "Amulet of Alchemy": 270,
+  "Amulet of Fortune": 437,
+  "Amulet of Light": 510,
+  "Fanny Pack": 26,
+  "Bunch of Coins": 126,
+  "Shovel": 183,
+  "Burning Coal": 207,
+  "Torch": 208,
+  "Shell Totem": 276,
+  "Shelly": 374,
+  "Shepherd’s Crook": 351,
+  "Thorn Whip": 27,
+  "Hungry Blade": 28,
+  "Leather Boots": 34,
+  "Cap of Resilience": 127,
+  "Pestilence Flask": 36,
+  "Stone Skin Potion": 37,
+  "Flute": 40,
+  "Mana Orb": 41,
+  "Corrupted Crystal": 160,
+  "Oil Lamp": 277,
+  "Unstable Recombobulator": 280,
+  "Wonky Snowman": 353,
+  "Snowball": 352,
+  "Stamina Sack": 42,
+  "Hero Sword": 29,
+  "Magic Staff": 32,
+  "Strong Health Potion": 35,
+  "Poison Dagger": 30,
+  "Claws of Attack": 118,
+  "Burning Torch": 209,
+  "Platinum Customer Card": 216,
+  "Mana Potion": 172,
+  "Sir Sand": 391,
+  "Box of Prosperity": 278,
+  "Holdall": 372,
+  "Ripsaw Blade": 43,
+  "Holy Armor": 58,
+  "Shield of Valor": 51,
+  "Heroic Potion": 59,
+  "Pineapple": 60,
+  "Blood Amulet": 48,
+  "Ruby Egg": 62,
+  "Jynx torquilla": 81,
+  "Vampiric Potion": 174,
+  "Maneki-neko": 273,
+  "Potion Belt": 85,
+  "Bloody Dagger": 45,
+  "Strong Heroic Potion": 55,
+  "Strong Stone Skin Potion": 46,
+  "Vampiric Armor": 50,
+  "Blood Goobert": 54,
+  "Steel Goobert": 52,
+  "Eggscalibur": 125,
+  "Manathirst": 69,
+  "Spectral Dagger": 70,
+  "Hero Longsword": 82,
+  "Falcon Blade": 83,
+  "Pandamonium": 161,
+  "Cap of Discomfort": 206,
+  "Magic Torch": 215,
+  "Strong Mana Potion": 173,
+  "Stone Armor": 237,
+  "Stone Helm": 238,
+  "Gloves of Power": 239,
+  "Serpent Staff": 258,
+  "Stone Shoes": 354,
+  "Poison Spear": 373,
+  "Snow Stick": 366,
+  "Fanfare": 61,
+  "Lightsaber": 63,
+  "Protective Purse": 66,
+  "Fancy Fencing Rapier": 71,
+  "Djinn Lamp": 73,
+  "Impractically Large Greatsword": 128,
+  "Glowing Crown": 217,
+  "Wolpertinger": 231,
+  "Heart Container": 232,
+  "Divine Potion": 176,
+  "Prismatic Orb": 272,
+  "Bloodthorne": 47,
+  "Crossblades": 84,
+  "Ruby Whelp": 64,
+  "Vampiric Gloves": 49,
+  "Darksaber": 72,
+  "Light Goobert": 53,
+  "Holy Spear": 218,
+  "Moon Shield": 227,
+  "Corrupted Armor": 229,
+  "Moon Armor": 226,
+  "Heart of Darkness": 244,
+  "Thornbloom": 260,
+  "King Crown": 261,
+  "King Goobert": 262,
+  "Stone Golem": 271,
+  "Prismatic Sword": 257,
+  "Katana": 355,
+  "Winged Boots": 384,
+  "Paradise Birb": 392,
+  "Sack of Surprises": 281,
+  "Star of Courage": 282,
+  "Rainbow Badge": 250,
+  "Stone Badge": 251,
+  "Leaf Badge": 246,
+  "Skull Badge": 247,
+  "Wolf Badge": 248,
+  "Flame Badge": 249,
+  "Puzzle Badge": 409,
+  "Magic Badge": 350,
+  "Twine Badge": 411,
+  "Artifact Stone: Cold": 138,
+  "Blood Harvester": 139,
+  "Villain Sword": 140,
+  "Tim": 156,
+  "Artifact Stone: Heat": 210,
+  "Present": 213,
+  "Gingerbread Jerry": 214,
+  "Pumpkin": 157,
+  "Dancing Dragon": 230,
+  "Cubert": 256,
+  "Stable Recombobulator": 279,
+  "Artifact Stone: Death": 283,
+  "Unsettling Presence": 284,
+  "Time Dilator": 285,
+  "Pop": 308,
+  "Cthulhu": 309,
+  "Snowcake": 367,
+  "Lil Chestnut": 371,
+  "Happy Bomb": 387,
+  "Repeater": 393,
+  "Box of Riches": 112,
+  "Chipped Ruby": 86,
+  "Flawed Ruby": 87,
+  "Regular Ruby": 88,
+  "Flawless Ruby": 89,
+  "Perfect Ruby": 90,
+  "Chipped Sapphire": 91,
+  "Flawed Sapphire": 92,
+  "Regular Sapphire": 93,
+  "Flawless Sapphire": 94,
+  "Perfect Sapphire": 95,
+  "Chipped Emerald": 101,
+  "Flawed Emerald": 102,
+  "Regular Emerald": 103,
+  "Flawless Emerald": 104,
+  "Perfect Emerald": 105,
+  "Chipped Topaz": 96,
+  "Flawed Topaz": 97,
+  "Regular Topaz": 98,
+  "Flawless Topaz": 99,
+  "Perfect Topaz": 100,
+  "Chipped Amethyst": 106,
+  "Flawed Amethyst": 107,
+  "Regular Amethyst": 108,
+  "Flawless Amethyst": 109,
+  "Perfect Amethyst": 110,
+  "Ranger Bag": 67,
+  "Vineweave Basket": 252,
+  "Lucky Clover": 24,
+  "Carrot": 124,
+  "Shortbow": 182,
+  "Acorn Collar": 39,
+  "Bow and Arrow": 31,
+  "Tusk Poker": 233,
+  "Fortuna's Hope": 234,
+  "Belladonna's Shade": 235,
+  "Lucky Piggy": 119,
+  "Carrot Goobert": 168,
+  "Tusk Piercer": 192,
+  "Fortuna's Grace": 193,
+  "Belladonna's Whisper": 194,
+  "Critwood Staff": 33,
+  "Snowmaster": 424,
+  "Red Orchid Collar": 429,
+  "Blue Sage Collar": 430,
+  "White Lily Collar": 431,
+  "Rainbow Goobert Megasludge Alphapuddle": 169,
+  "Piercing Arrow": 141,
+  "Yggdrasil Leaf": 142,
+  "Poison Ivy": 145,
+  "Mega Clover": 159,
+  "Big Bowl of Treats": 162,
+  "Rat": 163,
+  "Squirrel": 164,
+  "Hedgehog": 165,
+  "Squirrel Archer": 310,
+  "Rat Chef": 311,
+  "Hyper Hedgehog": 423,
+  "Storage Coffin": 68,
+  "Relic Case": 253,
+  "Fly Agaric": 21,
+  "Deck of Cards": 75,
+  "The Lovers": 77,
+  "Ace of Spades": 76,
+  "Reverse!": 241,
+  "White-Eyes Blue Dragon": 78,
+  "The Fool": 240,
+  "Holo Fire Lizard": 79,
+  "Jimbo": 245,
+  "Darkest Lotus": 80,
+  "Toad": 274,
+  "Death Scythe": 44,
+  "Demonic Flask": 65,
+  "Poison Goobert": 38,
+  "Staff of Unhealing": 56,
+  "Strong Pestilence Flask": 170,
+  "Ruby Chonk": 111,
+  "Doom Cap": 295,
+  "Crow": 421,
+  "Poison Frog": 427,
+  "Rainbow Goobert Omegaooze Primeslime": 74,
+  "Nocturnal Lock Lifter": 143,
+  "Mr. Struggles": 144,
+  "Cursed Dagger": 146,
+  "Snake": 166,
+  "Cauldron": 167,
+  "Mrs. Struggles": 242,
+  "Miss Fortune": 243,
+  "Strong Demonic Flask": 171,
+  "Strong Vampiric Potion": 175,
+  "Strong Divine Potion": 177,
+  "Fire Pit": 113,
+  "Offering Bowl": 254,
+  "Flame": 114,
+  "Chili Pepper": 117,
+  "Draconic Orb": 120,
+  "Phoenix": 115,
+  "Burning Sword": 228,
+  "Burning Blade": 116,
+  "Sun Armor": 224,
+  "Sun Shield": 225,
+  "Molten Dagger": 211,
+  "Molten Spear": 212,
+  "Staff of Fire": 121,
+  "Flame Whip": 122,
+  "Chili Goobert": 205,
+  "Obsidian Dragon": 123,
+  "Molten Greatsword": 425,
+  "Turbo-Shelly": 426,
+  "Rainbow Goobert Epicglob Uberviscous": 219,
+  "Friendly Fire": 154,
+  "Burning Banner": 155,
+  "Dark Lantern": 158,
+  "Frozen Flame": 185,
+  "Dragon Nest": 195,
+  "Spell Scroll: Frostbolt": 178,
+  "Ice Armor": 180,
+  "Frozen Buckler": 181,
+  "Frostbite": 184,
+  "Ice Dragon": 236,
+  "Emerald Egg": 196,
+  "Emerald Whelp": 197,
+  "Sapphire Egg": 198,
+  "Sapphire Whelp": 199,
+  "Amethyst Egg": 200,
+  "Amethyst Whelp": 201,
+  "Duffle Bag": 129,
+  "Utility Pouch": 255,
+  "Forging Hammer": 130,
+  "Axe": 132,
+  "Spiked Collar": 131,
+  "Cheese": 203,
+  "Double Axe": 133,
+  "Chain Whip": 134,
+  "Dragonscale Armor": 135,
+  "Dragon Claws": 136,
+  "Dragonskin Boots": 153,
+  "Busted Blade": 152,
+  "Spiked Staff": 259,
+  "Cheese Goobert": 204,
+  "Spiked Wall": 428,
+  "Rainbow Goobert Deathslushy Mansquisher": 220,
+  "Anvil": 147,
+  "Deerwood Guardian": 148,
+  "Wolf Emblem": 137,
+  "Shaman Mask": 186,
+  "Brass Knuckles": 202,
+  "Courage Puppy": 149,
+  "Wisdom Puppy": 150,
+  "Power Puppy": 151,
+  "Armored Courage Puppy": 221,
+  "Armored Wisdom Puppy": 222,
+  "Armored Power Puppy": 223,
+  "Badger Rune": 187,
+  "Elephant Rune": 188,
+  "Hawk Rune": 189,
+  "Tiger Rune": 190,
+  "Unidentified Skill": 439,
+  "Just Stats": 362,
+  "Spicy Banana": 287,
+  "Smelly Wall": 288,
+  "Piggy Pinata": 290,
+  "Investment Opportunity": 291,
+  "It’s Slime Time!": 297,
+  "Goobling": 296,
+  "Smithing For Dummies": 307,
+  "Uniquely Unique": 364,
+  "Dig Deeper": 369,
+  "Knife to Meet You": 370,
+  "Superspacious": 292,
+  "Shielded": 299,
+  "Stoned": 300,
+  "Thornburst": 365,
+  "Heavy Drinking": 356,
+  "Mana Mastery": 305,
+  "Power of the Moon": 306,
+  "Girl Power": 359,
+  "Blood Manipulation": 360,
+  "Echoing Battlecry": 383,
+  "Enchanted Weapons": 385,
+  "No Rush Please": 386,
+  "Double Rainbow": 388,
+  "False Life": 390,
+  "Fortuna’s Kiss": 438,
+  "More Stats": 363,
+  "Bagtacular": 361,
+  "Buy the Holy Light": 357,
+  "Hardwood": 301,
+  "Time Melting": 382,
+  "Full Body Protection": 389,
+  "Markswoman": 294,
+  "Acorn Ace": 286,
+  "Mushroom Farm": 289,
+  "Heart of the Cards": 358,
+  "Dark Ritual": 304,
+  "Extra Angy": 293,
+  "Dragon Set": 303,
+  "Everburning": 298,
+  "Solaris": 302,
+  "Arcane Vision": 414,
+  "Ultima Ascension": 415,
+  "Level Up": 412,
+  "Dual Wielding": 413,
+  "Scholar Bag": 347,
+  "Puzzlebox": 403,
+  "Chess Board": 312,
+  "White Pawn": 313,
+  "Black Pawn": 314,
+  "White Knight": 315,
+  "Black Knight": 316,
+  "White Bishop": 317,
+  "Black Bishop": 318,
+  "White Rook": 319,
+  "Black Rook": 320,
+  "White Queen": 321,
+  "Black Queen": 322,
+  "White King": 323,
+  "Black King": 324,
+  "Wand of Equilibrium": 422,
+  "Magic For Dummies": 435,
+  "Cupcake": 339,
+  "Spell Scroll: Ice Block ": 325,
+  "Spell Scroll: Regrowth": 326,
+  "Spell Scroll: Blessing of Purity": 327,
+  "Spell Scroll: Dark Frenzy": 328,
+  "Nature Chronicles: Trees": 329,
+  "Encyclopspedia of Darkness": 330,
+  "Scripture of Light ": 57,
+  "Frieren’s Guide to Ice": 179,
+  "Book of Ice New": 331,
+  "Cold Mirror": 332,
+  "Ice Flower": 333,
+  "Lantern Berry": 334,
+  "Death Lotus": 335,
+  "Null Blade": 348,
+  "Devouring Sphere": 420,
+  "Cat Spirit Companion": 336,
+  "Owl Spirit Companion": 337,
+  "Badger Spirit Companion": 338,
+  "Prismatic Wand": 436,
+  "Cupcake Goobert": 340,
+  "Rainbow Goobert Omnicolor Sugargoo ": 416,
+  "Cupcake Staff": 349,
+  "Mage Hat": 341,
+  "Puzzlebag of Love": 404,
+  "Puzzlebag of Improvement": 405,
+  "Puzzlebag of Ruin": 406,
+  "Puzzlebag of Energy": 407,
+  "Puzzlebag of Endurance": 408,
+  "Shiny Mantle": 342,
+  "Spirit Bells": 343,
+  "Water Elemental": 344,
+  "Harold, the Hateful Hat": 345,
+  "Rainbow Potion": 346,
+  "Bag of Giving": 368,
+  "Sewing Case": 410,
+  "Twine": 380,
+  "Rope": 381,
+  "Hero Shield": 434,
+  "Boomerang": 395,
+  "Piggy of Riches": 396,
+  "Employee Uniform": 433,
+  "Impractically Large Bloodthorne": 394,
+  "Heart Shield": 397,
+  "Dragon Knight": 398,
+  "Broccoli": 399,
+  "Treasure Chest": 432,
+  "Broccoli Goobert": 400,
+  "Rainbow Goobert Gigabrocolomega ": 401,
+  "Scissorswords": 402,
+  "Very Long Spear": 417,
+  "Daggerang": 418,
+  "Jynx Staff": 419,
+  "Fedora": 375,
+  "Scale": 376,
+  "Mercury Elemental": 377,
+  "Turtle": 378,
+  "Ukulele": 379,
+  "Port-O-Charger": 440,
+  "Box of Cogs": 441,
+  "Battery": 442,
+  "Resistor": 443,
+  "Cog": 444,
+  "Coil": 445,
+  "Charge Splitter": 446,
+  "Slice of Bread": 466,
+  "Slice of Toast": 467,
+  "Toast Goobert": 468,
+  "Rainbow Goobert Fluffyloaf Prismacrust": 469,
+  "Wrench": 447,
+  "Electric Torch": 448,
+  "Shovel-B01 3000": 449,
+  "Mecha Bat": 450,
+  "Stuff-Throwinator": 470,
+  "Lightning Staff": 471,
+  "Generator": 472,
+  "Chainsaw": 473,
+  "Poison Grenade": 474,
+  "Con-Trap-Tron": 475,
+  "Spring Loader": 476,
+  "Eat-o-matic": 477,
+  "Thunder Drake": 516,
+  "Tesla Coil": 451,
+  "Mana Crystal": 452,
+  "Mecha Armor": 453,
+  "Laboratory": 454,
+  "Hypercube": 455,
+  "Gold Cube": 456,
+  "Bismuth Cube": 457,
+  "Chromium Cube": 458,
+  "Plastic Cube": 459,
+  "Cap of Brilliance": 460,
+  "Magitecc Armor": 461,
+  "Arcane Boots": 462,
+  "Thor’s Hammer": 463,
+  "Automanaton": 464,
+  "Mananana": 465,
+  "Gigawatz": 478,
+  "Perpetuum Mobile": 479,
+  "Critical Poison": 480,
+  "Thermal Thorns": 481,
+  "Hogus Bogus": 482,
+  "Spin to Win": 483,
+  "Energy Conversion": 484,
+  "Inner Power": 485,
+  "Bewitchment": 486,
+  "Chess Master": 492,
+  "Speak with Animals": 493,
+  "Seal the Deal": 494,
+  "King of the Bling": 517,
+  "Wisp": 495,
+  "Forest Dragon": 496,
+  "War Scythe": 497,
+  "Frog Prince": 498,
+  "Blazing Spear": 499,
+  "Enraged Phoenix": 500,
+  "Improved Whetstone": 501,
+  "Essence of Steel": 502,
+  "Panzer Dragon": 503,
+  "Halberd": 504,
+  "Magic Ring": 505,
+  "Superior Ring": 506,
+  "Broccotree": 507,
+  "Cupdrake": 508,
+  "Wand of Dissonance": 509,
+  "Gold Armor": 511,
+  "Pine Protector": 512,
+  "Stankus’ Toothpick": 513,
+  "Boiling Pot": 514,
+  "Cog Badge": 515,
+  "Furcifer Prime Subscription": 487,
+  "Angel Crystal": 488,
+  "Thorn Elemental": 489,
+  "Lightning in a Bottle": 490,
+  "Sloth": 491,
+  "Time Pendant": 518
+ }
+}
